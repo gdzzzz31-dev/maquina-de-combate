@@ -340,6 +340,19 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .macro b{text-align:right}
 .meal{padding:10px 0;border-bottom:1px solid var(--ln)}
 nav.tabs button{font-size:13px;letter-spacing:-.01em}
+.map{position:relative;z-index:0;isolation:isolate;height:300px;background:#0b0d10;border:1px solid rgba(185,199,214,.35);overflow:hidden}
+.map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.5)}
+.map .leaflet-container,.map.leaflet-container{background:#0b0d10;font:13px var(--fu)}
+.map .leaflet-control-attribution{background:rgba(0,0,0,.6);color:#9ba2aa}.map .leaflet-control-attribution a{color:#b9c7d6}
+.livedot{animation:pulse 1.2s ease-in-out infinite}
+.gps{font:600 13px var(--fu);padding:4px 8px;background:var(--p3);color:var(--mu)}
+.gps.ok{background:rgba(95,214,138,.15);color:var(--ok)}.gps.wait{background:rgba(227,38,46,.15);color:var(--hot2);animation:pulse 1.4s infinite}
+.warn{background:rgba(227,38,46,.15);border-left:3px solid var(--hot);color:var(--hot2);font-weight:600;font-size:14px;padding:8px 10px;margin:6px 0}
+.trbig{text-align:center;margin:8px 0 10px}.trbig b{font:700 clamp(52px,16vw,72px)/1 var(--fu)}.trbig span{display:block;color:var(--mu)}
+.trk.live{border-color:var(--hot);box-shadow:inset 0 0 24px rgba(227,38,46,.18)}
+.actrow{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--ln);padding:10px 0;text-align:left}
+.actrow svg{width:96px;height:76px;background:#0b0d10;border:1px solid var(--ln)}
+.seg button[disabled]{opacity:.4}
 claude-share{--claude-color:#eef1f4;--claude-background:#1b2027;--claude-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.fly{display:none}#boot{display:none}}
 </style>
@@ -1049,7 +1062,7 @@ function viewBase() {
       <div class="hud-chip" style="left:14px;top:30px">Missões<b data-n="${ss.length}">0</b></div>
       <div class="hud-chip" style="right:14px;top:30px;border-left:0;border-right:2px solid var(--ice);padding:2px 8px 2px 0;text-align:right;background:linear-gradient(270deg,rgba(185,199,214,.1),transparent)">Sequência<b><span data-n="${streak(ss)}">0</span> sem</b></div>
       <div class="hud-chip" style="left:14px;bottom:24px">Carga semana<b><span data-n="${wkVol}" data-d="1">0</span> t</b></div>
-      <div class="hud-chip" style="right:14px;bottom:24px;border-left:0;border-right:2px solid var(--ice);padding:2px 8px 2px 0;text-align:right;background:linear-gradient(270deg,rgba(185,199,214,.1),transparent)">Passos hoje<b data-n="${stepsToday()}">0</b></div>
+      <div class="hud-chip" style="right:14px;bottom:24px;border-left:0;border-right:2px solid var(--ice);padding:2px 8px 2px 0;text-align:right;background:linear-gradient(270deg,rgba(185,199,214,.1),transparent)">Km hoje<b><span data-n="${kmToday()}" data-d="1">0</span></b></div>
     </div>
     <div class="armor"><div class="row"><span class="lbl">Blindagem</span><span class="sm mu">${r.next ? `${ss.length}/${r.next[0]} para <b style="color:var(--ink)">${esc(r.next[1])}</b>` : 'Patente máxima'}</span></div><div class="bar seg"><i style="width:${clamp(pct) * 100}%"></i></div></div>
   </section>
@@ -1129,64 +1142,154 @@ function viewMetas() {
 
 /* ================= campo: marcha (passos) e ração (alimentação) ================= */
 const nutri = () => ({ id: 'nutri', kind: 'n', sexo: 'm', idade: '', peso: '', altura: '', atividade: '1.55', objetivo: 'massa', menu: 'A', metaPassos: '8000', passo: '', sens: 'media', ...(S.items.get('nutri') || {}) });
-const STP = { on: false, n: 0, base: 0, f: 9.8, mean: 9.8, up: false, last: 0, t0: 0, wake: null, got: false, saveT: 0, goalHit: false };
-const SENS = { baixa: 1.7, media: 1.15, alta: 0.75 };
-const stepsDoc = (d = dkey()) => S.items.get('st-' + d);
-const stepsToday = () => STP.on ? STP.base + STP.n : (stepsDoc()?.steps || 0);
 const passoCm = n => num(n.passo) > 30 ? num(n.passo) : (num(n.altura) > 100 ? num(n.altura) * 0.415 : 72);
 const pesoKg = n => num(n.peso) > 30 ? num(n.peso) : (bodies().length ? bodies()[bodies().length - 1].kg : 75);
-function onMotion(e) {
-  const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
-  STP.got = true;
-  const m = Math.hypot(a.x, a.y, a.z);
-  STP.f += (m - STP.f) * 0.25; STP.mean += (STP.f - STP.mean) * 0.02;
-  const k = SENS[nutri().sens] || 1.15, now = performance.now();
-  if (!STP.up && STP.f > STP.mean + k) STP.up = true;
-  else if (STP.up && STP.f < STP.mean - k * 0.4) { STP.up = false; if (now - STP.last > 260) { STP.n++; STP.last = now; stepUI(); } }
+/* rastreador por GPS: distância só conta em velocidade possível para a atividade */
+const TYPES = { caminhada: { nome: 'Caminhada', vmax: 10, met: 3.8, passo: 1 }, corrida: { nome: 'Corrida', vmax: 25, met: 9.8, passo: 1.35 }, pedal: { nome: 'Pedal', vmax: 65, met: 7.5, passo: 0 } };
+const TRACK_LS = 'mdc_track_v1';
+let TR = null; try { TR = JSON.parse(localStorage.getItem(TRACK_LS) || 'null'); } catch (e) {}
+let watchId = null, wakeL = null, trTimer = null, LMAP = null, LLINE = null, LDOT = null;
+const saveTR = () => { try { TR ? localStorage.setItem(TRACK_LS, JSON.stringify(TR)) : localStorage.removeItem(TRACK_LS); } catch (e) {} };
+const hav = (a, b) => { const r = x => x * Math.PI / 180, dLa = r(b[0] - a[0]), dLo = r(b[1] - a[1]); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLo / 2) ** 2; return 2 * 6371000 * Math.asin(Math.sqrt(h)); };
+const activities = () => all('at').sort((a, b) => (b.start || 0) - (a.start || 0));
+const kmToday = () => activities().filter(x => x.date === dkey()).reduce((t, x) => t + (x.dist || 0), 0) / 1000 + (TR ? TR.dist / 1000 : 0);
+const stepsOf = (tipo, dist, n) => TYPES[tipo] && TYPES[tipo].passo ? Math.round(dist * 100 / (passoCm(n) * TYPES[tipo].passo)) : 0;
+const hms = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60); };
+const paceTxt = (tipo, dist, mov) => { if (!(dist > 30 && mov > 0)) return tipo === 'pedal' ? '0,0' : '--:--'; if (tipo === 'pedal') return fmt(dist / mov * 3.6, 1); const sk = mov / (dist / 1000); return Math.floor(sk / 60) + ':' + pad(Math.round(sk % 60)); };
+const elapsed = () => TR ? ((TR.paused ? TR.pauseAt : Date.now()) - TR.start - (TR.pausedMs || 0)) / 1000 : 0;
+function onPos(pos) {
+  if (!TR || TR.paused) return;
+  const c = pos.coords, now = pos.timestamp || Date.now(), pt = [+c.latitude.toFixed(6), +c.longitude.toFixed(6), now];
+  TR.acc = Math.round(c.accuracy); TR.fix = now;
+  if (c.accuracy > 35) { trUI(); return; }
+  const L = TR.last;
+  if (!L) { TR.last = pt; TR.pts.push(pt); saveTR(); trUI(); mapPush(pt, false); return; }
+  const dt = (now - L[2]) / 1000; if (dt <= 0) return;
+  const d = hav(L, pt);
+  if (d < Math.max(4, c.accuracy * 0.4)) { trUI(); return; }
+  const v = d / dt * 3.6, vmax = TYPES[TR.tipo].vmax, gv = c.speed != null && c.speed >= 0 ? c.speed * 3.6 : 0;
+  if (v > vmax * 1.15 || gv > vmax * 1.15) {
+    TR.flagged += dt; TR.flagM += d; TR.warn = now; TR.last = pt; TR.pts.push([pt[0], pt[1], pt[2], 1]);
+    saveTR(); trUI(); mapPush(pt, true); return;
+  }
+  TR.dist += d; TR.moving += dt; TR.last = pt; TR.pts.push(pt);
+  saveTR(); trUI(); mapPush(pt, false);
 }
-function stepUI() {
-  const n = nutri(), st = stepsToday(), goal = num(n.metaPassos) || 8000;
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  set('stN', fmt(st)); set('stKm', fmt(st * passoCm(n) / 100000, 2)); set('stKcal', fmt(st * pesoKg(n) * 0.0005)); set('stPct', fmt(clamp(st / goal) * 100) + '%');
-  const ring = document.getElementById('stRing'); if (ring) ring.setAttribute('stroke-dashoffset', (603.2 * (1 - clamp(st / goal))).toFixed(1));
-  if (st >= goal && !STP.goalHit && STP.on) { STP.goalHit = true; buzz([60, 40, 60, 40, 120]); toast('Meta de passos batida! Missão de marcha cumprida'); }
+function wakeOn() { try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => { wakeL = w; }).catch(() => {}); } catch (e) {} }
+function wakeOff() { try { wakeL && wakeL.release(); } catch (e) {} wakeL = null; }
+function trWatch() {
+  if (watchId == null) watchId = navigator.geolocation.watchPosition(onPos, err => {
+    if (err.code === 1) { toast('Permita o acesso à localização para registrar o percurso'); trUnwatch(); TR = null; saveTR(); render(); }
+    else { TR && (TR.acc = null); trUI(); }
+  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+  wakeOn(); clearInterval(trTimer); trTimer = setInterval(trUI, 1000);
 }
-function stepSave() { put({ id: 'st-' + dkey(), kind: 'st', date: dkey(), steps: STP.base + STP.n, ts: Date.now() }, true); }
-async function stepStart() {
-  if (typeof DeviceMotionEvent === 'undefined') { toast('Este aparelho não tem sensor de movimento disponível'); return; }
-  try { if (typeof DeviceMotionEvent.requestPermission === 'function' && (await DeviceMotionEvent.requestPermission()) !== 'granted') { toast('Permissão de movimento negada'); return; } } catch (e) { toast('Permissão de movimento negada'); return; }
-  Object.assign(STP, { on: true, n: 0, base: stepsDoc()?.steps || 0, t0: Date.now(), last: 0, up: false, got: false, goalHit: false });
-  window.addEventListener('devicemotion', onMotion);
-  try { STP.wake = navigator.wakeLock ? await navigator.wakeLock.request('screen') : null; } catch (e) { STP.wake = null; }
-  clearInterval(STP.saveT); STP.saveT = setInterval(() => { if (STP.n) stepSave(); }, 20000);
-  buzz(20); render();
-  setTimeout(() => { if (STP.on && !STP.got) { stepStop(); toast(IN_CLAUDE ? 'Dentro do Claude o sensor de movimento fica bloqueado. Use o app instalado.' : 'O sensor não respondeu. Use no celular, pelo app instalado.'); } }, 3500);
+function trUnwatch() { if (watchId != null) navigator.geolocation.clearWatch(watchId); watchId = null; clearInterval(trTimer); wakeOff(); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && TR && !TR.paused) wakeOn(); });
+function trStart() {
+  if (IN_CLAUDE) { toast('Dentro do Claude o GPS fica bloqueado. Use o app instalado.'); return; }
+  if (!navigator.geolocation) { toast('Este aparelho não tem GPS disponível'); return; }
+  TR = { tipo: S.trTipo || 'caminhada', start: Date.now(), pts: [], dist: 0, moving: 0, flagged: 0, flagM: 0, paused: false, pausedMs: 0, last: null, acc: null };
+  saveTR(); buzz(30); trWatch(); render();
 }
-function stepStop() {
-  window.removeEventListener('devicemotion', onMotion); clearInterval(STP.saveT);
-  try { STP.wake && STP.wake.release(); } catch (e) {} STP.wake = null;
-  if (STP.n) stepSave();
-  STP.on = false; render();
+function trPause() { if (!TR) return; if (TR.paused) { TR.pausedMs += Date.now() - TR.pauseAt; TR.paused = false; TR.last = null; trWatch(); } else { TR.paused = true; TR.pauseAt = Date.now(); trUnwatch(); } saveTR(); render(); }
+async function trFinish() {
+  if (!TR) return;
+  trUnwatch(); if (TR.paused) { TR.pausedMs += Date.now() - TR.pauseAt; TR.paused = false; }
+  const t = TR; TR = null; saveTR();
+  if (t.dist < 20) { toast('Percurso curto demais: não foi salvo'); render(); return; }
+  let pts = t.pts; if (pts.length > 1500) { const k = Math.ceil(pts.length / 1500); pts = pts.filter((_, i) => i % k === 0 || i === t.pts.length - 1); }
+  const a = { id: 'at' + t.start, kind: 'at', tipo: t.tipo, date: dkey(new Date(t.start)), start: t.start, end: Date.now(), dist: Math.round(t.dist), moving: Math.round(t.moving), total: Math.round((Date.now() - t.start - t.pausedMs) / 1000), flagged: Math.round(t.flagged), flagM: Math.round(t.flagM), pts };
+  if (await put(a)) { buzz([40, 60, 40, 60, 120]); openActivity(a, true); }
 }
-document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && STP.on && navigator.wakeLock) { try { STP.wake = await navigator.wakeLock.request('screen'); } catch (e) {} } });
-
+function trUI() {
+  if (!TR) return;
+  const n = nutri(), set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('trDist', fmt(TR.dist / 1000, 2)); set('trTime', hms(elapsed())); set('trPace', paceTxt(TR.tipo, TR.dist, TR.moving));
+  set('trKcal', fmt(TYPES[TR.tipo].met * pesoKg(n) * TR.moving / 3600)); set('trSteps', fmt(stepsOf(TR.tipo, TR.dist, n)));
+  const g = document.getElementById('trGps'); if (g) { const ok = TR.acc != null && TR.acc <= 35 && Date.now() - (TR.fix || 0) < 15000; g.textContent = TR.paused ? 'Pausado' : ok ? `GPS ±${TR.acc} m` : 'Procurando sinal de GPS…'; g.className = 'gps ' + (TR.paused ? '' : ok ? 'ok' : 'wait'); }
+  const w = document.getElementById('trWarn'); if (w) w.hidden = !(TR.warn && Date.now() - TR.warn < 20000);
+}
+let leafP = null;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (!leafP) leafP = new Promise((res, rej) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l);
+    const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = () => res(window.L); sc.onerror = () => { leafP = null; rej(); }; document.head.appendChild(sc);
+  });
+  return leafP;
+}
+const R_LINE = { color: '#ff3b3b', weight: 5, opacity: .95 }, G_LINE = { color: '#9aa3ad', weight: 4, opacity: .9, dashArray: '6 8' };
+let LFLAG = false;
+function drawRoute(L, m, pts) {
+  const lines = []; let cur = [], curF = false;
+  pts.forEach((p, i) => { const f = !!p[3]; if (i && f !== curF) { lines.push([cur, curF]); cur = [cur[cur.length - 1]]; } curF = f; cur.push([p[0], p[1]]); });
+  lines.push([cur, curF]);
+  const polys = lines.map(([ll, f]) => L.polyline(ll, f ? G_LINE : R_LINE).addTo(m));
+  LFLAG = curF;
+  return { group: L.featureGroup(polys), last: polys[polys.length - 1] };
+}
+function mountMap(el, pts, live) {
+  return loadLeaflet().then(L => {
+    if (!el.isConnected) return null;
+    const m = L.map(el, { zoomControl: false, attributionControl: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m);
+    const rt = drawRoute(L, m, pts), line = rt.last;
+    if (pts.length > 1) m.fitBounds(rt.group.getBounds(), { padding: [24, 24] }); else if (pts.length) m.setView([pts[0][0], pts[0][1]], 17); else m.setView([-15.8, -47.9], 4);
+    if (pts.length) { const p = pts[pts.length - 1]; const dot = L.circleMarker([p[0], p[1]], { radius: 8, color: '#fff', weight: 3, fillColor: '#e3262e', fillOpacity: 1, className: live ? 'livedot' : '' }).addTo(m); if (live) LDOT = dot; }
+    if (pts.length && !live) L.circleMarker([pts[0][0], pts[0][1]], { radius: 6, color: '#fff', weight: 2, fillColor: '#5fd68a', fillOpacity: 1 }).addTo(m);
+    if (live) { LMAP = m; LLINE = line; }
+    setTimeout(() => m.invalidateSize(), 200);
+    return m;
+  }).catch(() => { if (el.isConnected) el.innerHTML = '<p class="mu sm" style="padding:24px;text-align:center">Mapa indisponível sem internet. O percurso continua sendo gravado.</p>'; });
+}
+function mapPush(pt, flagged) {
+  if (!LMAP || !window.L || !LMAP.getContainer().isConnected) return;
+  if (flagged !== LFLAG) { const prev = LLINE.getLatLngs(); LLINE = window.L.polyline(prev.length ? [prev[prev.length - 1]] : [], flagged ? G_LINE : R_LINE).addTo(LMAP); LFLAG = flagged; }
+  LLINE.addLatLng([pt[0], pt[1]]);
+  if (LDOT) LDOT.setLatLng([pt[0], pt[1]]); else LDOT = window.L.circleMarker([pt[0], pt[1]], { radius: 8, color: '#fff', weight: 3, fillColor: '#e3262e', fillOpacity: 1, className: 'livedot' }).addTo(LMAP);
+  if (TR && TR.pts.length < 3) LMAP.setView([pt[0], pt[1]], 17); else LMAP.panTo([pt[0], pt[1]], { animate: true });
+}
+function miniRoute(pts, w = 96, h = 76) {
+  if (!pts || pts.length < 2) return `<svg viewBox="0 0 ${w} ${h}"></svg>`;
+  const la = pts.map(p => p[0]), lo = pts.map(p => p[1]), k = Math.cos(la[0] * Math.PI / 180);
+  const x0 = Math.min(...lo), x1 = Math.max(...lo), y0 = Math.min(...la), y1 = Math.max(...la);
+  const sc = Math.min((w - 12) / (((x1 - x0) * k) || 1e-9), (h - 12) / ((y1 - y0) || 1e-9));
+  const ox = (w - (x1 - x0) * k * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
+  const P = pts.map(p => [ox + (p[1] - x0) * k * sc, h - oy - (p[0] - y0) * sc]);
+  return `<svg viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="url(#pGrid)"/><polyline points="${P.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="none" stroke="#ff3b3b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P[0][0].toFixed(1)}" cy="${P[0][1].toFixed(1)}" r="3" fill="#5fd68a"/><circle cx="${P[P.length - 1][0].toFixed(1)}" cy="${P[P.length - 1][1].toFixed(1)}" r="3.5" fill="#e3262e"/></svg>`;
+}
+function openActivity(a, fresh) {
+  const n = nutri(), B = $('#shB');
+  B.innerHTML = `${fresh ? '<div class="win" style="padding:0 0 8px"><h1 style="opacity:1">Missão de campo cumprida</h1></div>' : ''}<div class="map" id="actMap"></div>
+  <div class="g3" style="margin:12px 0"><div class="stat"><b>${fmt(a.dist / 1000, 2)}</b><span>km</span></div><div class="stat"><b>${hms(a.moving)}</b><span>tempo em movimento</span></div><div class="stat"><b>${paceTxt(a.tipo, a.dist, a.moving)}</b><span>${a.tipo === 'pedal' ? 'km/h médio' : 'ritmo /km'}</span></div></div>
+  <div class="g2" style="margin-bottom:12px"><div class="stat"><b>${fmt(TYPES[a.tipo].met * pesoKg(n) * a.moving / 3600)}</b><span>kcal estimadas</span></div><div class="stat"><b>${a.tipo === 'pedal' ? hms(a.total) : fmt(stepsOf(a.tipo, a.dist, n))}</b><span>${a.tipo === 'pedal' ? 'tempo total' : 'passos estimados'}</span></div></div>
+  ${a.flagged ? `<p class="note">Velocidade de veículo detectada: ${fmt(a.flagM / 1000, 2)} km (${hms(a.flagged)}) não entraram na conta. Esse trecho aparece em cinza tracejado no mapa.</p>` : ''}
+  <p class="sm mu">${esc(TYPES[a.tipo].nome)} · ${new Date(a.start).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
+  <div class="row" style="margin-top:12px"><button class="btn hot" data-act="close">Fechar</button><button class="btn" data-act="atdel" data-id="${esc(a.id)}">Excluir</button></div>`;
+  S.sheetActs = { atdel: b => { if (armed(b)) { del(b.dataset.id); closeSheet(); toast('Atividade excluída'); } } };
+  openSheet(TYPES[a.tipo].nome);
+  if (!IN_CLAUDE) mountMap($('#actMap'), a.pts || [], false); else $('#actMap').innerHTML = `<div style="height:100%;display:grid;place-items:center">${miniRoute(a.pts, 240, 180)}</div>`;
+}
 function viewMarcha() {
-  const n = nutri(), st = stepsToday(), goal = num(n.metaPassos) || 8000;
-  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = dkey(d); return { k, d, v: k === dkey() ? st : (stepsDoc(k)?.steps || 0) }; });
-  const mx = Math.max(goal, ...days.map(x => x.v));
-  return `<div class="card ${STP.on ? 'step-on' : ''}">
-    <div class="ring"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="#1b2027" stroke-width="16"/><circle id="stRing" cx="110" cy="110" r="96" fill="none" stroke="#e3262e" stroke-width="16" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="${(603.2 * (1 - clamp(st / goal))).toFixed(1)}" filter="url(#glow)"/></svg>
-      <div class="in"><span class="lbl">${STP.on ? 'Marchando' : 'Passos hoje'}</span><b id="stN">${fmt(st)}</b><span class="mu sm">meta ${fmt(goal)} · <span id="stPct">${fmt(clamp(st / goal) * 100)}%</span></span></div></div>
-    <div class="g2" style="text-align:center;margin-bottom:12px"><div class="stat"><b id="stKm">${fmt(st * passoCm(n) / 100000, 2)}</b><span>km percorridos</span></div><div class="stat"><b id="stKcal">${fmt(st * pesoKg(n) * 0.0005)}</b><span>kcal estimadas</span></div></div>
-    <button class="btn ${STP.on ? '' : 'hot'} wide" data-act="steptoggle">${STP.on ? 'Parar contagem' : `${ICON.play} Iniciar marcha`}</button>
-    <p class="sm mu" style="margin-top:10px">${IN_CLAUDE ? 'Aqui dentro do Claude o celular bloqueia o sensor de movimento. Para contar passos, use o app instalado.' : 'Conta pelo acelerômetro com o app aberto. A tela fica ligada enquanto conta; se travar a tela ou sair do app, a contagem pausa.'}</p></div>
-  <div class="card"><h3 style="margin-bottom:12px">Últimos 7 dias</h3><div class="bars7">${days.map(x => `<div title="${fmt(x.v)} passos"><span class="sm" style="color:var(--ink)">${x.v >= 1000 ? fmt(x.v / 1000, 1) + 'k' : fmt(x.v)}</span><i style="height:${(x.v / mx * 100).toFixed(1)}%;${x.v >= goal ? 'background:linear-gradient(#8ff0b0,var(--ok))' : ''}"></i><span>${'DSTQQSS'[x.d.getDay()]}</span></div>`).join('')}</div></div>
-  <details class="card"><summary>Ajustes e passos manuais</summary>
-    <div class="g2" style="margin-top:8px"><label>Meta diária<input inputmode="numeric" data-nf="metaPassos" value="${esc(n.metaPassos)}"></label><label>Passada (cm)<input inputmode="numeric" data-nf="passo" value="${esc(n.passo)}" placeholder="${fmt(passoCm(n))}"></label></div>
-    <label>Sensibilidade<select data-nf="sens">${[['baixa', 'Baixa (conta menos)'], ['media', 'Média'], ['alta', 'Alta (passos leves)']].map(([v, t]) => `<option value="${v}" ${n.sens === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <form id="stAdd" class="row"><input inputmode="numeric" id="stAddN" placeholder="Somar passos do relógio" style="flex:1 1 160px" aria-label="Passos para somar"><button class="btn" type="submit">Somar</button></form></details>`;
+  const n = nutri(), acts = activities();
+  const k0 = dkey(mon(new Date())), wk = acts.filter(a => a.date >= k0);
+  const sum = t => wk.filter(a => a.tipo === t).reduce((s, a) => s + a.dist, 0) / 1000;
+  const tipo = TR ? TR.tipo : (S.trTipo || 'caminhada');
+  let html = `<div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(TYPES).map(([k, v]) => `<button data-act="trtipo" data-v="${k}" aria-pressed="${tipo === k}" ${TR && TR.tipo !== k ? 'disabled' : ''}>${v.nome}</button>`).join('')}</div>`;
+  if (IN_CLAUDE) html += `<div class="card"><h3>Use o app instalado para gravar</h3><p class="mu sm" style="margin:6px 0 12px">Dentro do Claude o celular bloqueia GPS e mapas. No app instalado você grava o percurso com mapa, distância, ritmo e proteção contra veículo.</p>${APP_URL ? `<a class="btn hot wide" href="${esc(APP_URL)}" target="_blank" rel="noopener">Abrir o app instalável</a>` : ''}</div>`;
+  else html += `<div class="card trk ${TR && !TR.paused ? 'live' : ''}"><div class="map" id="trMap"></div>
+    <div class="row" style="justify-content:space-between;margin:10px 0 4px"><span id="trGps" class="gps">${TR ? 'Procurando sinal de GPS…' : 'Pronto para sair'}</span><span class="mu sm">${esc(TYPES[tipo].nome)} · máx. ${TYPES[tipo].vmax} km/h</span></div>
+    <p id="trWarn" class="warn" hidden>Velocidade de veículo detectada: esse trecho não está contando.</p>
+    <div class="trbig"><b id="trDist">${fmt((TR ? TR.dist : 0) / 1000, 2)}</b><span>km</span></div>
+    <div class="g3"><div class="stat"><b id="trTime">${hms(elapsed())}</b><span>tempo</span></div><div class="stat"><b id="trPace">${paceTxt(tipo, TR ? TR.dist : 0, TR ? TR.moving : 0)}</b><span>${tipo === 'pedal' ? 'km/h' : 'ritmo /km'}</span></div><div class="stat"><b id="trKcal">${fmt(TR ? TYPES[TR.tipo].met * pesoKg(n) * TR.moving / 3600 : 0)}</b><span>kcal</span></div></div>
+    ${tipo !== 'pedal' ? `<p class="sm mu" style="margin-top:8px">Passos estimados pela distância: <b id="trSteps" style="color:var(--ink)">${fmt(TR ? stepsOf(TR.tipo, TR.dist, n) : 0)}</b></p>` : ''}
+    <div class="row" style="margin-top:12px">${TR ? `<button class="btn" data-act="trpause">${TR.paused ? `${ICON.play} Retomar` : 'Pausar'}</button><button class="btn hot" data-act="trfinish">Finalizar</button>` : `<button class="btn hot wide" data-act="trstart">${ICON.play} Iniciar ${esc(TYPES[tipo].nome.toLowerCase())}</button>`}</div>
+    <p class="sm mu" style="margin-top:10px">Deixe o app aberto: a tela fica ligada enquanto grava. Se a tela travar ou você sair do app, o celular pode pausar o GPS.</p></div>`;
+  html += `<div class="card"><h3 style="margin-bottom:10px">Esta semana</h3><div class="g3">${Object.entries(TYPES).map(([k, v]) => `<div class="stat"><b>${fmt(sum(k), 1)}</b><span>km de ${v.nome.toLowerCase()}</span></div>`).join('')}</div></div>
+  <div class="card"><h3 style="margin-bottom:6px">Histórico de campo</h3>${acts.length ? acts.slice(0, 30).map(a => `<button class="actrow" data-act="atopen" data-id="${esc(a.id)}">${miniRoute(a.pts)}<div><b>${esc(TYPES[a.tipo].nome)} · ${fmt(a.dist / 1000, 2)} km</b><p class="sm mu">${fdate(a.date)} · ${hms(a.moving)} · ${paceTxt(a.tipo, a.dist, a.moving)} ${a.tipo === 'pedal' ? 'km/h' : '/km'}</p>${a.flagged ? '<p class="sm" style="color:var(--hot2)">Trecho de veículo descontado</p>' : ''}</div></button>`).join('') : '<p class="mu">Nenhuma atividade ainda. Escolha o tipo e toque em Iniciar.</p>'}</div>`;
+  return html;
 }
-
 const FOOD = {
   ovo: ['Ovo inteiro', 143, 13, 1.1, 9.5, 'un', 50], pao: ['Pão integral', 253, 9.4, 49.9, 3.7, 'fatia', 25], banana: ['Banana', 98, 1.3, 26, .1, 'un', 80],
   cafe: ['Café sem açúcar', 2, .1, 0, 0, 'xícara', 100], iogurte: ['Iogurte natural', 51, 4.1, 1.9, 3, 'g'], aveia: ['Aveia em flocos', 394, 14, 67, 8, 'g'],
@@ -1251,7 +1354,7 @@ function aiMenuHTML(m) {
 }
 function viewCampo() {
   const t = S.campo === 'racao' ? 'racao' : 'marcha';
-  return `<h2>Campo</h2><p class="lead">${t === 'marcha' ? 'Marcha: conte seus passos e a distância usando o sensor do celular.' : 'Ração: calorias, macros e um cardápio de sugestão para o seu objetivo.'}</p>
+  return `<h2>Campo</h2><p class="lead">${t === 'marcha' ? 'Marcha: grave caminhada, corrida ou pedal pelo GPS, com mapa do percurso. Velocidade de veículo não conta.' : 'Ração: calorias, macros e um cardápio de sugestão para o seu objetivo.'}</p>
   <div class="seg"><button data-act="campo" data-v="marcha" aria-pressed="${t === 'marcha'}">Marcha</button><button data-act="campo" data-v="racao" aria-pressed="${t === 'racao'}">Ração</button></div>
   ${t === 'marcha' ? viewMarcha() : viewRacao()}`;
 }
@@ -1272,6 +1375,7 @@ function render() {
   if (!anim) main.querySelectorAll('.bar i').forEach(i => i.style.animation = 'none');
   if (ro) ro.disconnect();
   const svg = $('#chart'); if (svg) { ro = new ResizeObserver(drawChart); ro.observe(svg); }
+  const tm = $('#trMap'); if (tm) { LMAP = null; LDOT = null; mountMap(tm, TR ? TR.pts : [], true).then(m => { if (m && !TR && navigator.geolocation && !IN_CLAUDE) navigator.geolocation.getCurrentPosition(p => { if (m.getContainer().isConnected) m.setView([p.coords.latitude, p.coords.longitude], 16); }, () => {}, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); }); trUI(); }
 }
 function drawChart() {
   const svg = $('#chart'); if (!svg) return;
@@ -1633,7 +1737,11 @@ const ACT = {
   install: () => doInstall(),
   ranks: () => openRanks(),
   campo: b => { S.campo = b.dataset.v; S.anim = true; render(); },
-  steptoggle: () => STP.on ? stepStop() : stepStart(),
+  trstart: () => trStart(),
+  trpause: () => trPause(),
+  trfinish: b => { if (armed(b, 'Confirmar?')) trFinish(); },
+  trtipo: b => { if (TR) return; S.trTipo = b.dataset.v; render(); },
+  atopen: b => { const a = getW(b.dataset.id); if (a) openActivity(a); },
   nf: b => { const n = nutri(); n[b.dataset.k] = b.dataset.v; put(n); },
   aimenu: async b => {
     const n = nutri(), r = nutriCalc(n); if (!r || !S.sample) return;
@@ -1659,7 +1767,7 @@ document.addEventListener('input', e => { if (e.target.closest('#shB') && S.onIn
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.matches('[data-file]') && S.onFile) { S.onFile(t.files && t.files[0]); t.value = ''; }
-  if (t.matches('[data-import]') && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; f.text().then(async txt => { let d; try { d = JSON.parse(txt); } catch (e) { toast('Arquivo de backup inválido'); return; } const its = (Array.isArray(d.items) ? d.items : []).filter(x => x && typeof x.id === 'string' && /^(w|s|g|b|p|st|n)$/.test(x.kind)); for (const x of its) await put(x); toast(`${its.length} registro(s) restaurados`); }); }
+  if (t.matches('[data-import]') && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; f.text().then(async txt => { let d; try { d = JSON.parse(txt); } catch (e) { toast('Arquivo de backup inválido'); return; } const its = (Array.isArray(d.items) ? d.items : []).filter(x => x && typeof x.id === 'string' && /^(w|s|g|b|p|st|n|at)$/.test(x.kind)); for (const x of its) await put(x); toast(`${its.length} registro(s) restaurados`); }); }
   if (t.id === 'exSel') { S.chartEx = t.value; drawChart(); }
   if (t.dataset.nf) { const n = nutri(); n[t.dataset.nf] = t.value.trim(); put(n); }
   if (t.dataset.gcur) { const g = getW(t.dataset.gcur); if (g) put({ ...g, atual: t.value }); }
@@ -1667,7 +1775,6 @@ document.addEventListener('change', e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'bwForm') { const kg = num($('#bwIn').value); if (!(kg > 20 && kg < 400)) { toast('Informe um peso válido'); return; } put({ kind: 'b', id: nid(), kg, date: dkey(), ts: Date.now() }).then(ok => ok && toast('Peso registrado')); }
-  if (e.target.id === 'stAdd') { const v = Math.round(num($('#stAddN').value)); if (!(v > 0 && v < 100000)) { toast('Informe quantos passos somar'); return; } if (STP.on) { STP.base += v; stepUI(); stepSave(); } else put({ id: 'st-' + dkey(), kind: 'st', date: dkey(), steps: (stepsDoc()?.steps || 0) + v, ts: Date.now() }).then(ok => ok && toast(`${fmt(v)} passos somados`)); }
   if (e.target.id === 'idolForm') { const q = $('#idolQ').value.trim().slice(0, 60); if (q) searchIdol(q); }
 });
 document.addEventListener('keydown', e => {
@@ -1728,6 +1835,7 @@ if (!IN_CLAUDE) {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
+if (TR && !IN_CLAUDE && !TR.paused && navigator.geolocation) { TR.last = null; trWatch(); }
 /* ================= inicialização ================= */
 const boot = $('#boot');
 const endBoot = () => { if (boot.isConnected) boot.remove(); };
