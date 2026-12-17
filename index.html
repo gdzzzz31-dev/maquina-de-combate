@@ -305,6 +305,25 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .steps li{counter-increment:c;position:relative;padding:8px 0 8px 38px;border-bottom:1px solid var(--ln)}
 .steps li::before{content:counter(c);position:absolute;left:0;top:8px;width:26px;height:26px;display:grid;place-items:center;background:var(--hot);color:#fff;font-weight:700;font-size:14px}
 #instBtn{min-height:38px;padding:6px 12px}
+.rk{flex:none;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ice);font:600 13px var(--fu)}
+.rk svg{width:62px;height:72px;filter:drop-shadow(0 0 10px rgba(227,38,46,.35));animation:hover 3.6s ease-in-out infinite}
+.rk:active svg{transform:scale(.92)}
+.emb.lk{filter:grayscale(1) brightness(.6)}
+.rank-hero{text-align:center}
+.rank-hero svg{width:136px;height:158px;filter:drop-shadow(0 0 22px rgba(227,38,46,.45));animation:embin .9s cubic-bezier(.2,1.5,.4,1) both}
+.rank-hero h1{font:clamp(28px,8vw,38px)/1.05 var(--fh);margin-top:4px}
+@keyframes embin{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+.cod{color:var(--hot2);font-weight:600;font-style:italic}
+.rrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;margin-bottom:8px;background:linear-gradient(180deg,var(--p1),#0e1115);border:1px solid var(--ln);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.rrow svg{width:56px;height:65px}
+.rrow b{font:700 17px/1.15 var(--fu)}
+.rrow .cod{font-size:14px}
+.rrow.cur{border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot),inset 0 0 26px rgba(227,38,46,.25)}
+.rrow.cur svg{animation:pulse 1.8s ease-in-out infinite}
+.rrow.lock b,.rrow.lock .cod{color:var(--mu)}
+.chip{font:600 13px/1 var(--fu);padding:6px 8px;white-space:nowrap;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.chip.ok{background:rgba(95,214,138,.15);color:var(--ok)}.chip.cur{background:var(--hot);color:#fff}.chip.lock{background:var(--p3);color:var(--mu)}
+.promo svg{width:150px;height:174px;filter:drop-shadow(0 0 26px rgba(227,38,46,.6));animation:embin 1s cubic-bezier(.2,1.5,.4,1) .2s both}
 claude-share{--claude-color:#eef1f4;--claude-background:#1b2027;--claude-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.fly{display:none}#boot{display:none}}
 </style>
@@ -819,8 +838,63 @@ const initials = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).
 const mono = (n, hot) => `<svg class="mono" viewBox="0 0 54 60" aria-hidden="true"><polygon points="27,2 52,15 52,45 27,58 2,45 2,15" fill="${hot ? '#e3262e' : '#1b2027'}" stroke="${hot ? '#ff5b55' : '#b9c7d6'}" stroke-width="2"/><polygon points="27,9 46,19 46,41 27,51 8,41 8,19" fill="none" stroke="${hot ? '#fff' : '#b9c7d6'}" stroke-opacity=".35"/><text x="27" y="37" text-anchor="middle" font-family="Black Ops One, Impact" font-size="19" fill="#fff">${esc(initials(n))}</text></svg>`;
 
 /* ================= patentes ================= */
-const RANKS = [[0,'Recruta'],[5,'Soldado'],[15,'Cabo'],[30,'Sargento'],[60,'Tenente'],[100,'Capitão'],[160,'Comandante'],[250,'Máquina de Combate']];
-const rank = n => { let i = 0; RANKS.forEach((r, j) => { if (n >= r[0]) i = j; }); return { i, name: RANKS[i][1], next: RANKS[i + 1] }; };
+const RANKS = [
+  { n: 0, nome: 'Recruta', cod: 'Carne Fresca', ins: 'dash', t: 0 },
+  { n: 3, nome: 'Soldado', cod: 'Bota Suja', ins: 'c1', t: 0 },
+  { n: 8, nome: 'Cabo', cod: 'Punho de Ferro', ins: 'c2', t: 0 },
+  { n: 15, nome: '3º Sargento', cod: 'Pólvora', ins: 'c3', t: 1 },
+  { n: 25, nome: '2º Sargento', cod: 'Trovão', ins: 'c3r1', t: 1 },
+  { n: 35, nome: '1º Sargento', cod: 'Martelo de Guerra', ins: 'c3r2', t: 1 },
+  { n: 50, nome: 'Subtenente', cod: 'Lâmina Fria', ins: 'diamond', t: 1 },
+  { n: 70, nome: 'Tenente', cod: 'Cão de Guerra', ins: 'b1', t: 2 },
+  { n: 95, nome: 'Capitão', cod: 'Tempestade de Aço', ins: 'b2', t: 2 },
+  { n: 125, nome: 'Major', cod: 'Muralha Viva', ins: 's1', t: 2 },
+  { n: 160, nome: 'Tenente-Coronel', cod: 'Artilharia Pesada', ins: 's2', t: 2 },
+  { n: 200, nome: 'Coronel', cod: 'Fúria Blindada', ins: 's3', t: 2 },
+  { n: 250, nome: 'General', cod: 'Comandante Supremo', ins: 's4', t: 3 },
+  { n: 320, nome: 'Exército de Um Homem Só', cod: 'Lobo Solitário', ins: 'blades', t: 3 },
+  { n: 400, nome: 'Máquina de Combate', cod: 'Imparável', ins: 'mech', t: 3 }
+];
+const rank = n => { let i = 0; RANKS.forEach((r, j) => { if (n >= r.n) i = j; }); const nx = RANKS[i + 1]; return { i, name: RANKS[i].nome, cod: RANKS[i].cod, next: nx ? [nx.n, nx.nome] : null }; };
+const TIERS = [['#f0b27a', '#8a4f22', '#2a1a10', 'Bronze'], ['#f1f5f9', '#6b7682', '#161b21', 'Prata'], ['#ffe39a', '#a8740f', '#1c150a', 'Ouro'], ['#ff6b63', '#8e0d14', '#140607', 'Elite']];
+const starPts = (cx, cy, r) => Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; return `${(cx + Math.cos(a) * rr).toFixed(1)},${(cy + Math.sin(a) * rr).toFixed(1)}`; }).join(' ');
+function emblem(i, locked) {
+  const R = RANKS[i], [hi, lo, field] = TIERS[R.t], id = 'em' + i, M = `url(#${id}m)`;
+  const chev = (y, w = 8) => `<path d="M26 ${y + 14}L50 ${y}L74 ${y + 14}" fill="none" stroke="${M}" stroke-width="${w}" stroke-linejoin="miter"/>`;
+  const rock = y => `<path d="M28 ${y}Q50 ${y + 14} 72 ${y}" fill="none" stroke="${M}" stroke-width="6"/>`;
+  const star = (x, y, r) => `<polygon points="${starPts(x, y, r)}" fill="${M}" stroke="#000" stroke-opacity=".5" stroke-width="1"/>`;
+  const laurel = `<g fill="${M}" opacity=".9">${[0, 1, 2, 3, 4].map(k => `<ellipse cx="${22 + k * 2}" cy="${88 - k * 9}" rx="3.2" ry="6.5" transform="rotate(${-35 + k * 8} ${22 + k * 2} ${88 - k * 9})"/><ellipse cx="${78 - k * 2}" cy="${88 - k * 9}" rx="3.2" ry="6.5" transform="rotate(${35 - k * 8} ${78 - k * 2} ${88 - k * 9})"/>`).join('')}</g>`;
+  const g = {
+    dash: `<rect x="32" y="55" width="36" height="7" fill="${M}"/>`,
+    c1: chev(46), c2: chev(38) + chev(54), c3: chev(32) + chev(46) + chev(60),
+    c3r1: chev(26) + chev(40) + chev(54) + rock(76), c3r2: chev(22) + chev(35) + chev(48) + rock(68) + rock(80),
+    diamond: chev(24, 6) + `<polygon points="50,46 64,64 50,82 36,64" fill="${M}"/><polygon points="50,56 56,64 50,72 44,64" fill="${field}"/>`,
+    b1: `<rect x="40" y="34" width="20" height="50" rx="2" fill="${M}"/>`,
+    b2: `<rect x="30" y="34" width="14" height="50" rx="2" fill="${M}"/><rect x="56" y="34" width="14" height="50" rx="2" fill="${M}"/>`,
+    s1: star(50, 58, 20), s2: star(36, 58, 13) + star(64, 58, 13), s3: star(50, 42, 12) + star(34, 66, 12) + star(66, 66, 12),
+    s4: laurel + star(50, 36, 10) + star(34, 54, 9) + star(66, 54, 9) + star(50, 70, 10),
+    blades: `<g transform="rotate(40 50 60)"><rect x="47" y="22" width="6" height="56" fill="${M}"/><path d="M47 22L50 12 53 22Z" fill="${M}"/><rect x="41" y="78" width="18" height="5" fill="${hi}"/><rect x="47" y="83" width="6" height="12" fill="#2a1416"/></g><g transform="rotate(-40 50 60)"><rect x="47" y="22" width="6" height="56" fill="${M}"/><path d="M47 22L50 12 53 22Z" fill="${M}"/><rect x="41" y="78" width="18" height="5" fill="${hi}"/><rect x="47" y="83" width="6" height="12" fill="#2a1416"/></g>` + star(50, 60, 9),
+    mech: laurel + `<g transform="translate(26 18) scale(.72)"><use href="#helm" transform="translate(-77 -6)"/></g>` + star(50, 92, 7)
+  }[R.ins];
+  return `<svg class="emb${locked ? ' lk' : ''}" viewBox="0 0 100 116" role="img" aria-label="Emblema ${esc(R.nome)}"><defs><linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${lo}"/><stop offset="1" stop-color="${hi}"/></linearGradient></defs>
+    <path d="M50 3L95 17V60C95 87 74 105 50 113C26 105 5 87 5 60V17Z" fill="${M}" stroke="#000" stroke-width="2"/>
+    <path d="M50 11L87 23V60C87 82 70 97 50 104C30 97 13 82 13 60V23Z" fill="${field}"/>
+    <path d="M50 11L87 23V40C70 30 30 30 13 40V23Z" fill="#fff" opacity=".06"/>${g}
+    ${locked ? `<g><circle cx="50" cy="60" r="20" fill="#000" opacity=".55"/><rect x="40" y="58" width="20" height="15" rx="2" fill="#b9c7d6"/><path d="M44 58v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#b9c7d6" stroke-width="3.5"/></g>` : ''}</svg>`;
+}
+function openRanks() {
+  const n = sessions().length, r = rank(n), B = $('#shB');
+  const pct = r.next ? (n - RANKS[r.i].n) / (r.next[0] - RANKS[r.i].n) : 1;
+  B.innerHTML = `<div class="rank-hero">${emblem(r.i)}<span class="lbl" style="display:block;margin-top:8px">Patente atual · ${TIERS[RANKS[r.i].t][3]}</span><h1>${esc(r.name)}</h1><p class="cod">“${esc(r.cod)}”</p>
+    <div class="bar seg" style="margin:12px 0 6px"><i style="width:${clamp(pct) * 100}%"></i></div><p class="sm mu">${r.next ? `${n} de ${r.next[0]} missões para <b style="color:var(--ink)">${esc(r.next[1])}</b>` : 'Você chegou ao topo. Não existe nada acima.'}</p></div>
+    <span class="lbl" style="display:block;margin:20px 0 10px">Escala de patentes</span>
+    <div class="ladder enter">${RANKS.map((R, i) => { const st = i < r.i ? 'ok' : i === r.i ? 'cur' : 'lock';
+      return `<div class="rrow ${st}" style="--i:${Math.min(i, 14)}" ${st === 'cur' ? 'id="rkcur"' : ''}>${emblem(i, st === 'lock')}<div><b>${esc(R.nome)}</b><p class="cod">“${esc(R.cod)}”</p><p class="sm mu">${R.n ? `A partir de ${R.n} missões` : 'Ponto de partida'} · ${TIERS[R.t][3]}</p></div><span class="chip ${st}">${st === 'ok' ? 'Conquistada' : st === 'cur' ? 'Atual' : `Faltam ${R.n - n}`}</span></div>`; }).join('')}</div>
+    <p class="note">Cada treino finalizado conta 1 missão. Suba de patente treinando com constância.</p>`;
+  S.sheetActs = {};
+  openSheet('Patentes');
+  setTimeout(() => $('#rkcur')?.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }), 650);
+}
 
 /* ================= estado e armazenamento ================= */
 const S = { items: new Map(), mode: 'loading', db: null, base: '', sample: null, img: false, web: false, tab: 'base', draft: null, sheetActs: {}, onInput: null, onFile: null, anim: true };
@@ -941,7 +1015,7 @@ function viewBase() {
   const m0 = mon(new Date()), tk = dkey(), done = new Set(ss.map(s => s.date));
   const days = ['S','T','Q','Q','S','S','D'].map((l, i) => { const x = new Date(m0); x.setDate(x.getDate() + i); const k = dkey(x); return `<div class="${done.has(k) ? 'on' : ''} ${k === tk ? 'td' : ''}">${l}<small>${x.getDate()}</small></div>`; }).join('');
   const k0 = dkey(m0), wk = ss.filter(s => s.date >= k0);
-  const pct = r.next ? (ss.length - RANKS[r.i][0]) / (r.next[0] - RANKS[r.i][0]) : 1;
+  const pct = r.next ? (ss.length - RANKS[r.i].n) / (r.next[0] - RANKS[r.i].n) : 1;
   const localN = S.mode === 'cloud' ? readLocal().filter(x => !S.items.has(x.id)).length : 0;
   const wkVol = wk.reduce((a, s) => a + (s.vol || 0), 0) / 1000;
   let mission;
@@ -950,7 +1024,7 @@ function viewBase() {
   else mission = `<div class="mission"><svg class="mini" viewBox="0 0 90 28"><use href="#flyer"/></svg><span class="lbl">Primeira missão</span><h3>Monte seu arsenal</h3><p style="margin-bottom:12px">Crie um treino, fotografe a ficha do seu personal ou copie a rotina de um ídolo.</p><div class="row"><button class="btn" data-act="scan">${ICON.cam} Escanear ficha</button><button class="btn" data-act="new">${ICON.plus} Criar treino</button></div></div>`;
   return `
   <section class="hero"><div class="hz"></div>
-    <div class="hero-top"><div><span class="lbl">Patente</span><h1>${esc(r.name)}</h1><p class="pilot">Piloto: <b>${esc(p.codinome || 'sem codinome')}</b> <button class="link" data-act="codinome">editar</button></p></div></div>
+    <div class="hero-top"><div><span class="lbl">Patente · “${esc(r.cod)}”</span><h1>${esc(r.name)}</h1><p class="pilot">Piloto: <b>${esc(p.codinome || 'sem codinome')}</b> <button class="link" data-act="codinome">editar</button></p></div><button class="rk" data-act="ranks" aria-label="Ver patentes">${emblem(r.i)}<span>Patentes</span></button></div>
     <div class="stage">
       <div class="fly" style="top:10%">${FLYER}</div><div class="fly r s" style="top:52%;animation-delay:-4s">${FLYER}</div><div class="fly s" style="top:78%;animation-delay:-7s">${FLYER}</div>
       <div class="radar"></div>
@@ -1201,10 +1275,10 @@ function openSession() {
       const nr = rank(sessions().length), sets = entries.reduce((a, e) => a + e.sets.length, 0), up = nr.i > prevRank.i;
       S.sheetActs = {}; S.onInput = null; clearInterval(S.clockT);
       openSheet(up ? 'Promoção' : 'Missão cumprida');
-      B.innerHTML = `<div class="win">${Array.from({ length: 14 }, (_, i) => `<i class="spark" style="--r:${i * 360 / 14}deg"></i>`).join('')}${MECH()}<h1>${up ? `Promovido a ${esc(nr.name)}!` : 'Missão cumprida'}</h1><p class="mu" style="margin-bottom:14px">${esc(sess.nome)}</p></div>
+      B.innerHTML = `<div class="win">${Array.from({ length: 14 }, (_, i) => `<i class="spark" style="--r:${i * 360 / 14}deg"></i>`).join('')}${up ? `<div class="promo">${emblem(nr.i)}<p class="cod">“${esc(nr.cod)}”</p></div>` : MECH()}<h1>${up ? `Promovido a ${esc(nr.name)}!` : 'Missão cumprida'}</h1><p class="mu" style="margin-bottom:14px">${esc(sess.nome)}</p></div>
       <div class="stats"><div class="stat"><b data-n="${sess.dur}">0</b><span>minutos</span></div><div class="stat"><b data-n="${sets}">0</b><span>séries</span></div><div class="stat"><b data-n="${sess.vol / 1000}" data-d="2">0</b><span>toneladas</span></div></div>
       ${prs.length ? `<div class="card"><span class="lbl">Novos recordes</span>${prs.map(r => `<div class="rec"><span>${esc(r.nome)}</span><b>${fmt(r.kg, 1)} kg × ${fmt(r.reps)}</b></div>`).join('')}</div>` : ''}
-      <button class="btn hot wide" data-act="close">Voltar à base</button>`;
+      ${up ? `<button class="btn wide" style="margin-bottom:10px" data-act="ranks">Ver todas as patentes</button>` : ''}<button class="btn hot wide" data-act="close">Voltar à base</button>`;
       countUp(B); S.anim = true; render();
     }
   };
@@ -1412,6 +1486,7 @@ const ACT = {
   rest15: () => { restEnd += 15000; restLen += 15; $('#rest').classList.remove('end'); clearInterval(restT); restT = setInterval(upRest, 200); upRest(); },
   restskip: () => stopRest(),
   install: () => doInstall(),
+  ranks: () => openRanks(),
   copylink: async b => { try { await navigator.clipboard.writeText(APP_URL); b.textContent = 'Link copiado'; } catch (e) { toast('Copie o link mostrado acima'); } },
   backup: () => { try { const blob = new Blob([JSON.stringify({ app: 'maquina-de-combate', v: 1, at: Date.now(), items: [...S.items.values()] })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `maquina-de-combate-backup-${dkey()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('Backup salvo'); } catch (e) { toast('Não foi possível salvar o backup aqui'); } },
   savekey: () => { const v = ($('#apiKey')?.value || '').trim(); if (!/^sk-ant-/.test(v)) { toast('Cole a chave completa, que começa com sk-ant-'); return; } try { localStorage.setItem(KEY_LS, v); } catch (e) {} S.sample = apiSampler(v); S.img = true; toast('Chave salva neste celular'); render(); },
