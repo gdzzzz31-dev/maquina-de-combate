@@ -19,6 +19,7 @@
 <style>
 :root{color-scheme:dark;--bg:#090b0e;--p1:#13171c;--p2:#1b2027;--p3:#252c35;--ln:#2c343e;--ink:#eef1f4;--mu:#909aa6;--hot:#e3262e;--hot2:#ff5b55;--ice:#b9c7d6;--ok:#5fd68a;--fh:'Black Ops One',Impact,sans-serif;--fu:'Chakra Petch',system-ui,sans-serif;--cut:14px}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fu);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 55% at 50% -8%,rgba(227,38,46,.16),transparent 60%),radial-gradient(80% 40% at 50% 110%,rgba(185,199,214,.07),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath d='M14 0l14 8v16l-14 8-14-8V8zM14 32v17' fill='none' stroke='%23ffffff' stroke-opacity='.04'/%3E%3C/svg%3E")}
@@ -539,9 +540,9 @@ const fdate = s => pd(s).toLocaleDateString('pt-BR', { day: '2-digit', month: 's
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const mmss = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
 const APP_URL = 'https://gdzzzz31-dev.github.io/maquina-de-combate/';
-const KEY_LS = 'mdc_api_key';
+const AI_URL = '';
 const IN_CLAUDE = !!(window.claude && window.claude.use);
-const STANDALONE = (() => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } })();
+const STANDALONE = (() => { try { return ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true || document.referrer.startsWith('android-app://'); } catch (e) { return false; } })();
 const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let deferredPrompt = null;
 const CREDITS = {"arnold": {"a": "Madison Square Garden Center", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Arnold_Schwarzenegger_1974.jpg"}, "ronnie": {"a": "Ciuffo", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:28-10-2000_Ronnie_Coleman_Professional_Body-Building_World_Championship_Repubblica_di_San_Marino,_Mr._Olympia_dal_1998_al_2005.JPG"}, "dorian": {"a": "Beaverino", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Dorian_yates.png"}, "cutler": {"a": "robbden", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Jay_Cutler_bodybuilder_2008.jpg"}, "cbum": {"a": "Gymshark", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Chris_Bumstead_on_Gymshark.jpg"}, "holland": {"a": "PhilipRomano", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:TomHolland-byPhilipRomano.jpg"}, "hemsworth": {"a": "Gage Skidmore from Peoria, AZ, United States of America", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Chris_Hemsworth_in_2017_by_Gage_Skidmore.jpg"}, "jackman": {"a": "Bryan Berlin", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Hugh_Jackman_Is_This_Thing_On-68_(cropped).jpg"}, "cavill": {"a": "Gage Skidmore from Peoria, AZ, United States of America", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Henry_Cavill_(48417913146)_(cropped).jpg"}};
@@ -1070,9 +1071,9 @@ function viewBase() {
   ${localN ? `<div class="card"><p>Há ${localN} registro(s) salvos só neste aparelho.</p><button class="btn wide" style="margin-top:10px" data-act="import">Enviar para minha conta</button></div>` : ''}
   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="lbl">Radar da semana</span><span class="mu sm">${wk.length} ${wk.length === 1 ? 'treino' : 'treinos'}</span></div><div class="week">${days}</div></div>
   <div class="g2" style="margin-bottom:14px"><button class="btn ice" data-act="scan">${ICON.cam} Escanear ficha</button><button class="btn ice" data-act="lib">${ICON.grid} Movimentos</button></div>
-  ${STANDALONE ? '' : `<div class="card"><div class="inst"><img src="icon-192.png" alt=""><div><h3>Instale no celular</h3><p class="mu sm">Ícone na tela inicial, abre em tela cheia e funciona sem internet.</p></div></div><button class="btn hot wide" style="margin-top:12px" data-act="install">Instalar app</button></div>`}
+  ${canInstall() ? `<div class="card"><div class="inst"><img src="icon-192.png" alt=""><div><h3>Instale no celular</h3><p class="mu sm">Ícone na tela inicial, abre em tela cheia e funciona sem internet.</p></div></div><button class="btn hot wide" style="margin-top:12px" data-act="install">Instalar app</button></div>` : ''}
   ${S.mode === 'local' && !IN_CLAUDE ? `<details class="card"><summary>Backup dos treinos</summary><p class="sm mu" style="margin:4px 0 10px">No app instalado, seus dados ficam guardados neste celular. Faça um backup de vez em quando para não perder nada ao trocar de aparelho.</p><div class="g2"><button class="btn" data-act="backup">Salvar backup</button><label class="btn file">Restaurar<input type="file" accept="application/json,.json" data-import></label></div></details>` : ''}
-  ${IN_CLAUDE ? '' : `<details class="card"><summary>Leitura de ficha por foto</summary><p class="sm mu" style="margin:4px 0 10px">No app instalado, a leitura de fotos usa a IA Claude com uma chave de API sua (cobrada por uso pela Anthropic, em console.anthropic.com). A chave fica salva só neste celular.</p><label>Chave da API<input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-..." value="${esc(getKey() ? '••••••••' : '')}"></label><div class="g2"><button class="btn hot" data-act="savekey">Salvar chave</button><button class="btn" data-act="delkey">Remover</button></div></details>`}
+  ${!IN_CLAUDE && AI_URL ? aiQuotaCard() : ''}
   <p class="foot">${S.mode === 'cloud' ? 'Dados salvos na sua conta, visíveis só para você.' : 'Modo local: dados salvos só neste aparelho.'}</p>`;
 }
 function wCard(w) {
@@ -1585,7 +1586,7 @@ const toWorkout = (t, origem) => ({ nome: String(t.nome || 'Treino').slice(0, 80
 function aiError(e) {
   if (e?.code === 'not_granted') return 'Permissão para usar a IA não concedida.';
   if (e?.code === 'rate_limited') return 'Muitas leituras seguidas. Espere um pouco e tente de novo.';
-  if (e?.code === 'bad_key') return 'Chave da API inválida. Confira em Base › Leitura de ficha por foto.';
+  if (e?.code === 'daily_limit') return `Limite diário de leituras atingido. Libera de novo em ${waitTxt(e.resetIn)}.`;
   if (e?.code === 'refusal') return 'A IA recusou essa imagem. Tente outra foto ou cole o texto.';
   if (e?.code === 'offline') return 'Sem internet. A leitura da ficha precisa de conexão.';
   return 'Não consegui ler agora. Tente uma foto mais nítida e bem iluminada.';
@@ -1596,7 +1597,7 @@ function openScan() {
   S.onInput = e => { if (e.target.dataset.f === 'txt') txt = e.target.value; };
   S.onFile = async f => { if (!f) return; try { blob = await shrink(f); if (preview) URL.revokeObjectURL(preview); preview = URL.createObjectURL(blob); result = null; draw(); } catch (e) { toast('Não consegui abrir essa imagem'); } };
   const draw = () => {
-    if (!S.sample) { B.innerHTML = `<div class="card empty">${SHEETART}<h3>Leitura indisponível aqui</h3><p class="mu" style="margin-top:6px">${IN_CLAUDE ? 'A conversão de fotos e textos usa a IA do Claude e funciona quando o app está aberto pelo Claude com a sua conta.' : 'No app instalado, a leitura de fotos precisa de uma chave da API Anthropic. Cadastre em Base › Leitura de ficha por foto.'} Enquanto isso, monte o treino manualmente.</p><button class="btn hot" style="margin-top:12px" data-act="new">Criar treino manualmente</button></div>`; return; }
+    if (!S.sample) { B.innerHTML = `<div class="card empty">${SHEETART}<h3>Leitura indisponível aqui</h3><p class="mu" style="margin-top:6px">${IN_CLAUDE ? 'A conversão de fotos e textos usa a IA e funciona quando o app está aberto com a sua conta.' : 'A leitura de fichas por foto ainda está sendo ativada neste app.'} Enquanto isso, monte o treino manualmente.</p><button class="btn hot" style="margin-top:12px" data-act="new">Criar treino manualmente</button></div>`; return; }
     B.innerHTML = `<p class="lead">Fotografe a ficha do personal, mesmo escrita à mão, ou cole o texto que ele mandou. O sistema de mira converte tudo em treino para você revisar.</p>
     ${S.img ? `<div class="scanbox ${busy ? 'busy' : ''}">${preview ? `<img src="${preview}" alt="Foto da ficha">` : SHEETART + '<p class="mu sm">Enquadre a ficha inteira, com boa luz e sem sombra.</p>'}</div>
     <div class="g2"><label class="btn hot file">${ICON.cam} Tirar foto<input type="file" accept="image/*" capture="environment" data-file></label><label class="btn file">Galeria<input type="file" accept="image/*" data-file></label></div>` : ''}
@@ -1752,8 +1753,6 @@ const ACT = {
   },
   copylink: async b => { try { await navigator.clipboard.writeText(APP_URL); b.textContent = 'Link copiado'; } catch (e) { toast('Copie o link mostrado acima'); } },
   backup: () => { try { const blob = new Blob([JSON.stringify({ app: 'maquina-de-combate', v: 1, at: Date.now(), items: [...S.items.values()] })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `maquina-de-combate-backup-${dkey()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('Backup salvo'); } catch (e) { toast('Não foi possível salvar o backup aqui'); } },
-  savekey: () => { const v = ($('#apiKey')?.value || '').trim(); if (!/^sk-ant-/.test(v)) { toast('Cole a chave completa, que começa com sk-ant-'); return; } try { localStorage.setItem(KEY_LS, v); } catch (e) {} S.sample = apiSampler(v); S.img = true; toast('Chave salva neste celular'); render(); },
-  delkey: () => { try { localStorage.removeItem(KEY_LS); } catch (e) {} S.sample = null; S.img = false; toast('Chave removida'); render(); },
   import: async b => { b.disabled = true; const loc = readLocal().filter(x => !S.items.has(x.id)); for (const x of loc) await put(x); try { localStorage.removeItem(LS); } catch (e) {} toast(`${loc.length} registro(s) enviados`); render(); }
 };
 document.addEventListener('click', e => {
@@ -1805,33 +1804,38 @@ async function doInstall() {
   }
   openInstallHelp();
 }
-const getKey = () => { try { return localStorage.getItem(KEY_LS) || ''; } catch (e) { return ''; } };
 const toB64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
-function apiSampler(key) {
+const DEV_ID = (() => { try { let d = localStorage.getItem('mdc_dev'); if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : nid() + nid()); localStorage.setItem('mdc_dev', d); } return d; } catch (e) { return 'anon'; } })();
+const waitTxt = sec => { sec = Math.max(60, Math.round(sec || 0)); const h = Math.floor(sec / 3600), m = Math.ceil(sec % 3600 / 60); return h ? `${h}h ${pad(m === 60 ? 59 : m)}min` : `${m} min`; };
+const aiBlockedFor = () => { try { return Math.max(0, (+localStorage.getItem('mdc_ai_block') || 0) - Date.now()) / 1000; } catch (e) { return 0; } };
+function aiQuotaCard() {
+  const w = aiBlockedFor();
+  return `<div class="card"><span class="lbl">Leitura de fichas por IA</span><p style="margin-top:6px">${w > 0 ? `Limite de hoje atingido. Libera de novo em <b>${waitTxt(w)}</b>.` : (S.aiLeft != null ? `Você ainda tem <b>${S.aiLeft}</b> leitura(s) hoje.` : 'Leituras de fichas liberadas, com limite diário por aparelho.')}</p></div>`;
+}
+function proxySampler() {
   const call = async (prompt, opts = {}) => {
-    const content = [];
-    for (const b of opts.images || []) content.push({ type: 'image', source: { type: 'base64', media_type: b.type || 'image/jpeg', data: await toB64(b) } });
-    content.push({ type: 'text', text: prompt });
-    let r;
-    try {
-      r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-        body: JSON.stringify({ model: 'claude-opus-5-5', max_tokens: 16000, output_config: { effort: 'medium' }, fallbacks: 'default', messages: [{ role: 'user', content }] }) });
-    } catch (e) { throw Object.assign(new Error('offline'), { code: 'offline' }); }
-    if (!r.ok) throw Object.assign(new Error('api ' + r.status), { code: r.status === 401 || r.status === 403 ? 'bad_key' : r.status === 429 || r.status === 529 ? 'rate_limited' : 'api' });
-    const j = await r.json();
-    if (j.stop_reason === 'refusal') throw Object.assign(new Error('refusal'), { code: 'refusal' });
-    return (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+    const wait = aiBlockedFor(); if (wait > 0) throw Object.assign(new Error('limit'), { code: 'daily_limit', resetIn: wait });
+    const images = []; for (const b of opts.images || []) images.push({ type: b.type || 'image/jpeg', data: await toB64(b) });
+    let r; try { r = await fetch(AI_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-device': DEV_ID }, body: JSON.stringify({ prompt, images }) }); }
+    catch (e) { throw Object.assign(new Error('offline'), { code: 'offline' }); }
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 429 && j.error === 'limit') { try { localStorage.setItem('mdc_ai_block', String(Date.now() + (j.resetIn || 3600) * 1000)); } catch (e) {} S.aiLeft = 0; throw Object.assign(new Error('limit'), { code: 'daily_limit', resetIn: j.resetIn }); }
+    if (!r.ok) throw Object.assign(new Error('api ' + r.status), { code: 'api' });
+    if (typeof j.left === 'number') S.aiLeft = j.left;
+    return String(j.text || '');
   };
   const f = (p, o) => call(p, o).then(text => ({ text, truncated: false }));
   f.json = (p, o) => call(p, o).then(parseJSON);
   f.limits = async () => ({ images: true, webSearch: false });
   return f;
 }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('#instBtn').hidden = false; });
-window.addEventListener('appinstalled', () => { deferredPrompt = null; $('#instBtn').hidden = true; toast('App instalado! Procure o ícone na tela inicial'); });
-$('#instBtn').hidden = STANDALONE;
+const canInstall = () => !STANDALONE && (IN_CLAUDE || IOS || !!deferredPrompt);
+function syncInstall() { $('#instBtn').hidden = !canInstall(); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; syncInstall(); if (S.tab === 'base') render(); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; syncInstall(); if (S.tab === 'base') render(); toast('App instalado! Procure o ícone na tela inicial'); });
+syncInstall();
 if (!IN_CLAUDE) {
-  const k = getKey(); if (k) { S.sample = apiSampler(k); S.img = true; }
+  if (AI_URL) { S.sample = proxySampler(); S.img = true; }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
