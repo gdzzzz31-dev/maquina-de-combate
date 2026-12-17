@@ -13,12 +13,12 @@ Os treinos ficam salvos no próprio celular. Use o backup na aba Base para levar
 
 As fotos dos ídolos vêm do Wikimedia Commons, com licença livre, e foram recortadas e convertidas para preto e branco no app:
 
-- Arnold Schwarzenegger: foto de Bernhard Holub, CC BY-SA 4.0, [fonte](https://commons.wikimedia.org/wiki/File:Arnold_Schwarzenegger_-_Austrian_World_Summit_2026_BHO-2906.jpg)
-- Ronnie Coleman: foto de Haribhagirath, CC BY-SA 4.0, [fonte](https://commons.wikimedia.org/wiki/File:Ronnie_Coleman_Invited_Guest.jpg)
+- Arnold Schwarzenegger: foto de Madison Square Garden Center, Public domain, [fonte](https://commons.wikimedia.org/wiki/File:Arnold_Schwarzenegger_1974.jpg)
+- Ronnie Coleman: foto de Ciuffo, CC BY-SA 4.0, [fonte](https://commons.wikimedia.org/wiki/File:28-10-2000_Ronnie_Coleman_Professional_Body-Building_World_Championship_Repubblica_di_San_Marino,_Mr._Olympia_dal_1998_al_2005.JPG)
 - Dorian Yates: foto de Beaverino, CC BY-SA 4.0, [fonte](https://commons.wikimedia.org/wiki/File:Dorian_yates.png)
-- Jay Cutler: foto de Morten Skovgaard from Copenhagen, Denmark, CC BY 2.0, [fonte](https://commons.wikimedia.org/wiki/File:Jay_Cutler_%E2%80%93_Loaded_050_(15426951276).jpg)
+- Jay Cutler: foto de robbden, CC BY 2.0, [fonte](https://commons.wikimedia.org/wiki/File:Jay_Cutler_bodybuilder_2008.jpg)
 - Chris Bumstead: foto de Gymshark, CC BY 3.0, [fonte](https://commons.wikimedia.org/wiki/File:Chris_Bumstead_on_Gymshark.jpg)
 - Tom Holland: foto de PhilipRomano, CC BY-SA 4.0, [fonte](https://commons.wikimedia.org/wiki/File:TomHolland-byPhilipRomano.jpg)
-- Chris Hemsworth: foto de Kevin Paul, CC BY 4.0, [fonte](https://commons.wikimedia.org/wiki/File:Chris_Hemsworth_-_Crime_101.jpg)
+- Chris Hemsworth: foto de Gage Skidmore from Peoria, AZ, United States of America, CC BY-SA 2.0, [fonte](https://commons.wikimedia.org/wiki/File:Chris_Hemsworth_in_2017_by_Gage_Skidmore.jpg)
 - Hugh Jackman: foto de Bryan Berlin, CC BY-SA 4.0, [fonte](https://commons.wikimedia.org/wiki/File:Hugh_Jackman_Is_This_Thing_On-68_(cropped).jpg)
 - Henry Cavill: foto de Gage Skidmore from Peoria, AZ, United States of America, CC BY-SA 2.0, [fonte](https://commons.wikimedia.org/wiki/File:Henry_Cavill_(48417913146)_(cropped).jpg)
