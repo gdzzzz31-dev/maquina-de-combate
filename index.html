@@ -1072,7 +1072,8 @@ function viewBase() {
   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="lbl">Radar da semana</span><span class="mu sm">${wk.length} ${wk.length === 1 ? 'treino' : 'treinos'}</span></div><div class="week">${days}</div></div>
   <div class="g2" style="margin-bottom:14px"><button class="btn ice" data-act="scan">${ICON.cam} Escanear ficha</button><button class="btn ice" data-act="lib">${ICON.grid} Movimentos</button></div>
   ${canInstall() ? `<div class="card"><div class="inst"><img src="icon-192.png" alt=""><div><h3>Instale no celular</h3><p class="mu sm">Ícone na tela inicial, abre em tela cheia e funciona sem internet.</p></div></div><button class="btn hot wide" style="margin-top:12px" data-act="install">Instalar app</button></div>` : ''}
-  ${S.mode === 'local' && !IN_CLAUDE ? `<details class="card"><summary>Backup dos treinos</summary><p class="sm mu" style="margin:4px 0 10px">No app instalado, seus dados ficam guardados neste celular. Faça um backup de vez em quando para não perder nada ao trocar de aparelho.</p><div class="g2"><button class="btn" data-act="backup">Salvar backup</button><label class="btn file">Restaurar<input type="file" accept="application/json,.json" data-import></label></div></details>` : ''}
+  ${IN_CLAUDE && S.items.size ? `<div class="card"><h3>Levar seus dados para o app instalado</h3><p class="mu sm" style="margin:4px 0 10px">O app instalado no celular guarda os dados nele mesmo. Copie tudo daqui e cole lá em Base › Backup › Colar dados.</p><button class="btn hot wide" data-act="copydata">Copiar meus dados</button></div>` : ''}
+  ${S.mode === 'local' && !IN_CLAUDE ? `<details class="card" ${S.items.size ? '' : 'open'}><summary>Backup dos treinos</summary><button class="btn hot wide" style="margin:6px 0 10px" data-act="pastedata">Colar dados copiados do Claude</button><p class="sm mu" style="margin:4px 0 10px">No app instalado, seus dados ficam guardados neste celular. Faça um backup de vez em quando para não perder nada ao trocar de aparelho.</p><div class="g2"><button class="btn" data-act="backup">Salvar backup</button><label class="btn file">Restaurar<input type="file" accept="application/json,.json" data-import></label></div></details>` : ''}
   ${!IN_CLAUDE && AI_URL ? aiQuotaCard() : ''}
   <p class="foot">${S.mode === 'cloud' ? 'Dados salvos na sua conta, visíveis só para você.' : 'Modo local: dados salvos só neste aparelho.'}</p>`;
 }
@@ -1086,8 +1087,8 @@ function viewTreinos() {
   const ws = workouts();
   return `<h2>Arsenal</h2><p class="lead">Seus treinos. Toque em qualquer exercício para ver a armadura executando o movimento.</p>
   <div class="g2" style="margin-bottom:10px"><button class="btn hot" data-act="new">${ICON.plus} Novo treino</button><button class="btn" data-act="scan">${ICON.cam} Foto ou texto</button></div>
-  <button class="btn ice wide" style="margin-bottom:16px" data-act="lib">${ICON.grid} Biblioteca de movimentos</button>
-  ${ws.length ? ws.map(wCard).join('') : `<div class="card empty">${SHEETART}<h3>Nenhum treino ainda</h3><p class="mu" style="margin:6px 0 14px">Tire uma foto da ficha (vale até escrita à mão) e o app monta o treino para você.</p><button class="btn hot" data-act="scan">${ICON.cam} Escanear ficha</button></div>`}`;
+  <div class="g2" style="margin-bottom:16px"><button class="btn ice" data-act="plans">${ICON.grid} Planos prontos</button><button class="btn ice" data-act="lib">${ICON.play} Movimentos</button></div>
+  ${ws.length ? ws.map(wCard).join('') : `<div class="card empty">${SHEETART}<h3>Nenhum treino ainda</h3><p class="mu" style="margin:6px 0 14px">Tire uma foto da ficha (vale até escrita à mão) e o app monta o treino para você.</p><div class="row" style="justify-content:center"><button class="btn hot" data-act="plans">${ICON.grid} Planos prontos</button><button class="btn" data-act="scan">${ICON.cam} Escanear ficha</button></div></div>`}`;
 }
 function viewIdolos() {
   return `<h2>Ídolos</h2><p class="lead">Rotinas que lendas do fisiculturismo e atores contaram em livros, revistas e entrevistas. Copie para o seu arsenal e ajuste as cargas ao seu nível.</p>
@@ -1139,6 +1140,79 @@ function viewMetas() {
     ${p.livre ? `<label style="margin:10px 0 0">Atualizar valor atual<input inputmode="decimal" data-gcur="${esc(g.id)}" value="${esc(g.atual)}"></label>` : ''}
     <div class="row" style="margin-top:8px"><button class="link" data-act="gedit" data-id="${esc(g.id)}">Editar</button><button class="link" data-act="gdel" data-id="${esc(g.id)}">Excluir</button></div></div>`; }).join('')
   : `<div class="card empty"><svg viewBox="0 0 100 100" fill="none" stroke="#b9c7d6" stroke-width="2"><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="20" stroke="#e3262e"/><path d="M50 4v22M50 74v22M4 50h22M74 50h22"/><circle cx="50" cy="50" r="4" fill="#e3262e" stroke="none"/></svg><h3>Nenhum alvo travado</h3><p class="mu" style="margin-top:6px">Exemplos: supino com 100 kg, 4 treinos por semana, chegar a 80 kg de peso corporal.</p></div>`}`;
+}
+
+/* ================= planos prontos ================= */
+const X = (nome, series, reps, descanso = 60, obs = '') => ({ nome, series: String(series), reps: String(reps), carga: '', descanso: String(descanso), obs });
+const PLANS = [
+  { id: 'adapt', nome: 'Adaptação', nivel: 'Começando agora', freq: '3x por semana, alternando A e B', desc: 'Para as primeiras 4 semanas: aprender os movimentos com carga leve e preparar articulações.', treinos: [
+    { l: 'A', foco: 'Corpo todo', ex: [X('Leg press 45°', 3, 15), X('Cadeira extensora', 2, 15, 45), X('Supino reto na máquina', 3, 12), X('Puxada frente', 3, 12), X('Desenvolvimento com halteres', 2, 12), X('Prancha', 3, '30 s', 30)] },
+    { l: 'B', foco: 'Corpo todo', ex: [X('Agachamento livre', 3, 12, 60, 'Peso do corpo ou barra leve'), X('Mesa flexora', 2, 15, 45), X('Remada baixa no cabo', 3, 12), X('Peck deck', 3, 12), X('Elevação lateral', 2, 15, 45), X('Abdominal supra', 3, 15, 30)] }] },
+  { id: 'full', nome: 'Full body iniciante', nivel: 'Iniciante', freq: '3x por semana, alternando A e B', desc: 'Depois da adaptação: básicos com barra para ganhar força no corpo todo.', treinos: [
+    { l: 'A', foco: 'Corpo todo', ex: [X('Agachamento livre', 3, 10, 90), X('Supino reto com barra', 3, 10, 90), X('Remada curvada', 3, 10, 90), X('Desenvolvimento militar', 3, 10), X('Rosca direta com barra', 2, 12), X('Tríceps pulley', 2, 12)] },
+    { l: 'B', foco: 'Corpo todo', ex: [X('Levantamento terra', 3, 8, 120), X('Supino inclinado com halteres', 3, 10), X('Puxada frente', 3, 10), X('Afundo', 3, 10), X('Elevação lateral', 3, 12, 45), X('Prancha', 3, '40 s', 30)] }] },
+  { id: 'forca', nome: 'Força 5×5', nivel: 'Iniciante a intermediário', freq: '3x por semana, alternando A e B', desc: 'Poucos exercícios pesados. Suba um pouco a carga sempre que completar as 5 séries de 5.', treinos: [
+    { l: 'A', foco: 'Força', ex: [X('Agachamento livre', 5, 5, 180), X('Supino reto com barra', 5, 5, 180), X('Remada curvada', 5, 5, 150)] },
+    { l: 'B', foco: 'Força', ex: [X('Agachamento livre', 5, 5, 180), X('Desenvolvimento militar', 5, 5, 150), X('Levantamento terra', 1, 5, 180, 'Uma série pesada depois do aquecimento')] }] },
+  { id: 'abc', nome: 'ABC', nivel: 'Intermediário', freq: '3 a 6x por semana', desc: 'Divisão clássica: cada grupo muscular treina uma ou duas vezes por semana.', treinos: [
+    { l: 'A', foco: 'Peito e tríceps', ex: [X('Supino reto com barra', 4, '8-10', 90), X('Supino inclinado com halteres', 4, 10), X('Crucifixo com halteres', 3, 12), X('Crossover no cabo', 3, 12), X('Tríceps testa', 3, 10), X('Tríceps corda', 3, 12)] },
+    { l: 'B', foco: 'Costas e bíceps', ex: [X('Barra fixa', 4, 'máx', 90), X('Remada curvada', 4, '8-10', 90), X('Puxada frente', 3, 10), X('Remada unilateral com halter', 3, 10), X('Rosca direta com barra', 3, 10), X('Rosca martelo', 3, 12)] },
+    { l: 'C', foco: 'Pernas e ombros', ex: [X('Agachamento livre', 4, '8-10', 120), X('Leg press 45°', 4, 12), X('Stiff', 3, 10), X('Cadeira extensora', 3, 12), X('Desenvolvimento com halteres', 4, 10), X('Elevação lateral', 3, 12, 45), X('Panturrilha em pé', 4, 15, 45)] }] },
+  { id: 'ul', nome: 'Superior / Inferior', nivel: 'Intermediário', freq: '4x por semana', desc: 'Dois dias de força e dois de volume, parte de cima e parte de baixo.', treinos: [
+    { l: 'A', foco: 'Superior (força)', ex: [X('Supino reto com barra', 4, 6, 120), X('Remada curvada', 4, 6, 120), X('Desenvolvimento militar', 3, 8, 90), X('Barra fixa', 3, 'máx', 90), X('Rosca direta com barra', 2, 10), X('Tríceps testa', 2, 10)] },
+    { l: 'B', foco: 'Inferior (força)', ex: [X('Agachamento livre', 4, 6, 150), X('Levantamento terra', 3, 5, 180), X('Leg press 45°', 3, 10), X('Mesa flexora', 3, 10), X('Panturrilha em pé', 4, 12, 45)] },
+    { l: 'C', foco: 'Superior (volume)', ex: [X('Supino inclinado com halteres', 4, 10), X('Puxada frente', 4, 10), X('Elevação lateral', 4, 15, 45), X('Remada baixa no cabo', 3, 12), X('Rosca martelo', 3, 12), X('Tríceps corda', 3, 12)] },
+    { l: 'D', foco: 'Inferior (volume)', ex: [X('Agachamento frontal', 4, 10, 90), X('Stiff', 4, 10), X('Afundo', 3, 12), X('Cadeira extensora', 3, 15, 45), X('Elevação pélvica', 3, 12), X('Abdominal supra', 3, 20, 30)] }] },
+  { id: 'abcd', nome: 'ABCD', nivel: 'Intermediário', freq: '4x por semana', desc: 'Um dia para cada bloco, com mais exercícios por grupo.', treinos: [
+    { l: 'A', foco: 'Peito e tríceps', ex: [X('Supino reto com barra', 4, 8, 90), X('Supino inclinado com halteres', 3, 10), X('Peck deck', 3, 12), X('Tríceps pulley', 3, 12), X('Tríceps francês', 3, 10)] },
+    { l: 'B', foco: 'Costas e bíceps', ex: [X('Puxada frente', 4, 10), X('Remada baixa no cabo', 4, 10), X('Remada cavalinho', 3, 10), X('Pullover com halter', 3, 12), X('Rosca direta com barra', 3, 10), X('Rosca alternada', 3, 12)] },
+    { l: 'C', foco: 'Pernas', ex: [X('Agachamento livre', 4, 8, 120), X('Leg press 45°', 3, 12), X('Cadeira extensora', 3, 12), X('Mesa flexora', 3, 12), X('Stiff', 3, 10), X('Panturrilha em pé', 4, 15, 45)] },
+    { l: 'D', foco: 'Ombros e abdômen', ex: [X('Desenvolvimento militar', 4, 8, 90), X('Elevação lateral', 4, 12, 45), X('Elevação frontal', 3, 12, 45), X('Crucifixo inverso', 3, 12, 45), X('Encolhimento', 3, 12, 45), X('Abdominal supra', 3, 20, 30), X('Prancha', 3, '45 s', 30)] }] },
+  { id: 'abcde', nome: 'ABCDE', nivel: 'Avançado', freq: '5x por semana', desc: 'Um grupo por dia, com volume alto. Para quem já treina há bastante tempo.', treinos: [
+    { l: 'A', foco: 'Peito', ex: [X('Supino reto com barra', 4, '6-8', 120), X('Supino inclinado com halteres', 4, '8-10', 90), X('Supino declinado', 3, 10), X('Crucifixo com halteres', 3, 12), X('Crossover no cabo', 3, 15, 45)] },
+    { l: 'B', foco: 'Costas', ex: [X('Levantamento terra', 4, 5, 180), X('Barra fixa', 4, 'máx', 90), X('Remada curvada', 4, 8, 90), X('Puxada frente', 3, 10), X('Remada unilateral com halter', 3, 10)] },
+    { l: 'C', foco: 'Pernas', ex: [X('Agachamento livre', 5, '5-8', 150), X('Leg press 45°', 4, 10), X('Agachamento hack', 3, 10), X('Stiff', 4, 8), X('Mesa flexora', 3, 12), X('Panturrilha em pé', 5, 12, 45)] },
+    { l: 'D', foco: 'Ombros e trapézio', ex: [X('Desenvolvimento militar', 4, '6-8', 120), X('Desenvolvimento com halteres', 3, 10), X('Elevação lateral', 4, '12-15', 45), X('Crucifixo inverso', 4, 12, 45), X('Encolhimento', 4, 10, 60)] },
+    { l: 'E', foco: 'Braços', ex: [X('Rosca direta com barra', 4, 8), X('Rosca Scott', 3, 10), X('Rosca martelo', 3, 12), X('Tríceps testa', 4, 8), X('Tríceps corda', 3, 12), X('Paralelas (mergulho)', 3, 'máx')] }] },
+  { id: 'ppl', nome: 'Push / Pull / Legs', nivel: 'Avançado', freq: '6x por semana (repete a sequência 2x)', desc: 'Empurrar, puxar e pernas. Cada grupo treina duas vezes por semana.', treinos: [
+    { l: 'A', foco: 'Push: peito, ombros e tríceps', ex: [X('Supino reto com barra', 4, '6-8', 120), X('Desenvolvimento com halteres', 4, 8, 90), X('Supino inclinado com halteres', 3, 10), X('Elevação lateral', 4, 15, 45), X('Tríceps corda', 3, 12), X('Tríceps francês', 3, 10)] },
+    { l: 'B', foco: 'Pull: costas e bíceps', ex: [X('Levantamento terra', 3, 5, 180), X('Barra fixa', 4, 'máx', 90), X('Remada curvada', 4, 8, 90), X('Crucifixo inverso', 3, 15, 45), X('Rosca direta com barra', 3, 10), X('Rosca martelo', 3, 12)] },
+    { l: 'C', foco: 'Legs: pernas', ex: [X('Agachamento livre', 4, '6-8', 150), X('Stiff', 4, 8, 90), X('Leg press 45°', 3, 12), X('Mesa flexora', 3, 12), X('Panturrilha em pé', 5, 12, 45), X('Prancha', 3, '60 s', 30)] }] }
+];
+function openPlans() {
+  const B = $('#shB');
+  B.innerHTML = `<p class="lead">Escolha um plano e toque em Adicionar: todos os treinos dele entram no seu arsenal, prontos para começar. Depois você pode editar cargas e exercícios.</p>` +
+    PLANS.map((pl, i) => `<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><h3>${esc(pl.nome)}</h3><p class="mu sm">${esc(pl.freq)}</p></div><span class="tag hot">${esc(pl.nivel)}</span></div>
+      <p class="sm" style="margin:8px 0">${esc(pl.desc)}</p>
+      <details><summary>Ver os ${pl.treinos.length} treinos</summary>${pl.treinos.map(t => `<p style="margin-top:10px"><b>Treino ${t.l}</b> <span class="mu sm">· ${esc(t.foco)}</span></p>${exList(t.ex)}`).join('')}</details>
+      <button class="btn hot wide" data-act="pladd" data-i="${i}">${ICON.plus} Adicionar plano ${esc(pl.nome)}</button></div>`).join('');
+  S.sheetActs = {
+    pladd: async b => {
+      const pl = PLANS[+b.dataset.i]; let n = 0;
+      for (const t of pl.treinos) { if (await put({ kind: 'w', id: nid(), created: Date.now() + n, nome: `${t.l} · ${t.foco}`, foco: pl.nome, origem: pl.nome, ex: t.ex.map(x => ({ ...x })) }, true)) n++; }
+      if (n) { render(); b.textContent = `${n} treinos adicionados`; b.disabled = true; burst(b, 16); buzz(20); toast(`Plano ${pl.nome} no seu arsenal`); }
+    }
+  };
+  openSheet('Planos prontos');
+}
+function openCopyBox(txt) {
+  const B = $('#shB');
+  B.innerHTML = `<p class="lead">Selecione todo o texto abaixo, copie e cole no app instalado em Base › Backup › Colar dados.</p><textarea readonly style="min-height:240px;font-size:13px" onclick="this.select()">${esc(txt)}</textarea>`;
+  S.sheetActs = {}; openSheet('Copiar meus dados');
+}
+function openPasteBox() {
+  const B = $('#shB');
+  B.innerHTML = `<p class="lead">No app do Claude, vá em Base e toque em Copiar meus dados. Depois cole aqui embaixo.</p><textarea id="pasteBox" placeholder="Cole aqui" style="min-height:200px;font-size:13px"></textarea><button class="btn hot wide" style="margin-top:12px" data-act="pasteimp">Restaurar meus dados</button>`;
+  S.sheetActs = {
+    pasteimp: async b => {
+      let d; try { d = JSON.parse($('#pasteBox').value); } catch (e) { toast('Esse texto não é um backup do app. Copie de novo.'); return; }
+      const its = (Array.isArray(d.items) ? d.items : []).filter(x => x && typeof x.id === 'string' && /^(w|s|g|b|p|st|n|at)$/.test(x.kind));
+      if (!its.length) { toast('Nenhum dado encontrado nesse texto'); return; }
+      b.disabled = true; for (const x of its) await put(x, true);
+      closeSheet(); S.anim = true; render(); buzz([30, 50, 30]); toast(`${its.length} registro(s) restaurados`);
+    }
+  };
+  openSheet('Colar dados');
 }
 
 /* ================= campo: marcha (passos) e ração (alimentação) ================= */
@@ -1752,6 +1826,9 @@ const ACT = {
     catch (e) { toast(aiError(e)); b.disabled = false; b.textContent = 'Montar com IA'; }
   },
   copylink: async b => { try { await navigator.clipboard.writeText(APP_URL); b.textContent = 'Link copiado'; } catch (e) { toast('Copie o link mostrado acima'); } },
+  plans: () => openPlans(),
+  copydata: async b => { const txt = JSON.stringify({ app: 'maquina-de-combate', v: 1, at: Date.now(), items: [...S.items.values()] }); try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado! Agora cole no app instalado'; buzz(20); } catch (e) { openCopyBox(txt); } },
+  pastedata: () => openPasteBox(),
   backup: () => { try { const blob = new Blob([JSON.stringify({ app: 'maquina-de-combate', v: 1, at: Date.now(), items: [...S.items.values()] })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `maquina-de-combate-backup-${dkey()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('Backup salvo'); } catch (e) { toast('Não foi possível salvar o backup aqui'); } },
   import: async b => { b.disabled = true; const loc = readLocal().filter(x => !S.items.has(x.id)); for (const x of loc) await put(x); try { localStorage.removeItem(LS); } catch (e) {} toast(`${loc.length} registro(s) enviados`); render(); }
 };
@@ -1840,6 +1917,7 @@ if (!IN_CLAUDE) {
 }
 
 if (TR && !IN_CLAUDE && !TR.paused && navigator.geolocation) { TR.last = null; trWatch(); }
+if (!IN_CLAUDE) { try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} }
 /* ================= inicialização ================= */
 const boot = $('#boot');
 const endBoot = () => { if (boot.isConnected) boot.remove(); };
