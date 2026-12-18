@@ -354,6 +354,14 @@ nav.tabs button{font-size:13px;letter-spacing:-.01em}
 .actrow{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--ln);padding:10px 0;text-align:left}
 .actrow svg{width:96px;height:76px;background:#0b0d10;border:1px solid var(--ln)}
 .seg button[disabled]{opacity:.4}
+.rkrow{width:100%;display:grid;grid-template-columns:34px 40px minmax(0,1fr) auto;gap:10px;align-items:center;background:none;border:0;border-bottom:1px solid var(--ln);padding:8px 0;text-align:left}
+.rkrow .pos{font:700 18px var(--fu);color:var(--mu);text-align:center}
+.rkrow svg{width:40px;height:46px}
+.rkrow b{font:600 16px/1.2 var(--fu)}
+.rkrow .val{font:700 15px var(--fu);color:var(--hot2);white-space:nowrap}
+.rkrow.me{background:rgba(227,38,46,.08);box-shadow:inset 3px 0 0 var(--hot)}
+.syncerr{color:var(--hot2)}
+.acc{border-color:var(--hot)}
 claude-share{--claude-color:#eef1f4;--claude-background:#1b2027;--claude-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.fly{display:none}#boot{display:none}}
 </style>
@@ -540,7 +548,8 @@ const fdate = s => pd(s).toLocaleDateString('pt-BR', { day: '2-digit', month: 's
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const mmss = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
 const APP_URL = 'https://gdzzzz31-dev.github.io/maquina-de-combate/';
-const AI_URL = '';
+const API_URL = 'https://mdc-api.gdzzzz31.workers.dev';
+const AI_URL = API_URL + '/ai';
 const IN_CLAUDE = !!(window.claude && window.claude.use);
 const STANDALONE = (() => { try { return ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true || document.referrer.startsWith('android-app://'); } catch (e) { return false; } })();
 const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -949,14 +958,13 @@ async function put(item, quiet) {
   if (S.mode === 'cloud') {
     try { await S.db.doc(S.base + '/' + item.id).set(JSON.parse(JSON.stringify(item))); }
     catch (e) { useLocal('Sem acesso à nuvem: salvando só neste aparelho'); }
-  } else saveLocal();
+  } else { saveLocal(); scheduleSync(); }
   return true;
 }
 async function del(id) {
   if (S.mode === 'loading') return;
-  S.items.delete(id); render();
-  if (S.mode === 'cloud') { try { await S.db.doc(S.base + '/' + id).delete(); } catch (e) { toast('Não foi possível excluir agora'); } }
-  else saveLocal();
+  if (S.mode === 'cloud') { S.items.delete(id); render(); try { await S.db.doc(S.base + '/' + id).delete(); } catch (e) { toast('Não foi possível excluir agora'); } }
+  else { S.items.set(id, { id, kind: 'x', updated: Date.now() }); render(); saveLocal(); scheduleSync(); }
 }
 const all = k => [...S.items.values()].filter(x => x.kind === k);
 const workouts = () => all('w').sort((a, b) => (a.created || 0) - (b.created || 0));
@@ -1072,6 +1080,8 @@ function viewBase() {
   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="lbl">Radar da semana</span><span class="mu sm">${wk.length} ${wk.length === 1 ? 'treino' : 'treinos'}</span></div><div class="week">${days}</div></div>
   <div class="g2" style="margin-bottom:14px"><button class="btn ice" data-act="scan">${ICON.cam} Escanear ficha</button><button class="btn ice" data-act="lib">${ICON.grid} Movimentos</button></div>
   ${canInstall() ? `<div class="card"><div class="inst"><img src="icon-192.png" alt=""><div><h3>Instale no celular</h3><p class="mu sm">Ícone na tela inicial, abre em tela cheia e funciona sem internet.</p></div></div><button class="btn hot wide" style="margin-top:12px" data-act="install">Instalar app</button></div>` : ''}
+  ${IN_CLAUDE ? '' : accountCard()}
+  ${IN_CLAUDE ? `<div class="card"><h3>Conta, ranking e sincronização</h3><p class="mu sm" style="margin:4px 0 10px">Ficam no app instalado: lá você cria sua conta, seus treinos ficam salvos na nuvem em qualquer celular e você aparece no ranking da tropa.</p>${APP_URL ? `<a class="btn wide" href="${esc(APP_URL)}" target="_blank" rel="noopener">Abrir o app</a>` : ''}</div>` : rankCard()}
   ${IN_CLAUDE && S.items.size ? `<div class="card"><h3>Levar seus dados para o app instalado</h3><p class="mu sm" style="margin:4px 0 10px">O app instalado no celular guarda os dados nele mesmo. Copie tudo daqui e cole lá em Base › Backup › Colar dados.</p><button class="btn hot wide" data-act="copydata">Copiar meus dados</button></div>` : ''}
   ${S.mode === 'local' && !IN_CLAUDE ? `<details class="card" ${S.items.size ? '' : 'open'}><summary>Backup dos treinos</summary><button class="btn hot wide" style="margin:6px 0 10px" data-act="pastedata">Colar dados copiados do Claude</button><p class="sm mu" style="margin:4px 0 10px">No app instalado, seus dados ficam guardados neste celular. Faça um backup de vez em quando para não perder nada ao trocar de aparelho.</p><div class="g2"><button class="btn" data-act="backup">Salvar backup</button><label class="btn file">Restaurar<input type="file" accept="application/json,.json" data-import></label></div></details>` : ''}
   ${!IN_CLAUDE && AI_URL ? aiQuotaCard() : ''}
@@ -1140,6 +1150,139 @@ function viewMetas() {
     ${p.livre ? `<label style="margin:10px 0 0">Atualizar valor atual<input inputmode="decimal" data-gcur="${esc(g.id)}" value="${esc(g.atual)}"></label>` : ''}
     <div class="row" style="margin-top:8px"><button class="link" data-act="gedit" data-id="${esc(g.id)}">Editar</button><button class="link" data-act="gdel" data-id="${esc(g.id)}">Excluir</button></div></div>`; }).join('')
   : `<div class="card empty"><svg viewBox="0 0 100 100" fill="none" stroke="#b9c7d6" stroke-width="2"><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="20" stroke="#e3262e"/><path d="M50 4v22M50 74v22M4 50h22M74 50h22"/><circle cx="50" cy="50" r="4" fill="#e3262e" stroke="none"/></svg><h3>Nenhum alvo travado</h3><p class="mu" style="margin-top:6px">Exemplos: supino com 100 kg, 4 treinos por semana, chegar a 80 kg de peso corporal.</p></div>`}`;
+}
+
+/* ================= conta, sincronização e ranking ================= */
+let AUTH = null; try { AUTH = JSON.parse(localStorage.getItem('mdc_auth') || 'null'); } catch (e) {}
+const saveAuth = () => { try { AUTH ? localStorage.setItem('mdc_auth', JSON.stringify(AUTH)) : localStorage.removeItem('mdc_auth'); } catch (e) {} };
+const SYNC = { t: 0, busy: false, again: false, last: 0, err: '' };
+try { SYNC.last = +localStorage.getItem('mdc_sync_at') || 0; } catch (e) {}
+async function api(path, opts = {}) {
+  let r;
+  try { r = await fetch(API_URL + path, { ...opts, headers: { 'content-type': 'application/json', ...(AUTH ? { authorization: 'Bearer ' + AUTH.token } : {}), ...(opts.headers || {}) } }); }
+  catch (e) { throw Object.assign(new Error('offline'), { code: 'offline' }); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || 'erro'), { code: j.error || 'erro', status: r.status });
+  return j;
+}
+function pubStats() {
+  const ss = sessions(), rec = records(ss), k0 = dkey(mon(new Date()));
+  return { m: ss.length, p: rank(ss.length).i, v: Math.round(ss.reduce((a, s) => a + (s.vol || 0), 0)), km: Math.round(activities().reduce((a, x) => a + (x.dist || 0), 0) / 100) / 10, s: streak(ss), w: ss.filter(s => s.date >= k0).length,
+    r: [...rec.values()].sort((a, b) => b.e1 - a.e1).slice(0, 5).map(r => ({ n: r.nome, kg: r.kg, reps: r.reps })) };
+}
+function scheduleSync(ms = 4000) { if (!AUTH || IN_CLAUDE) return; clearTimeout(SYNC.t); SYNC.t = setTimeout(syncNow, ms); }
+async function syncNow(full) {
+  if (!AUTH || IN_CLAUDE) return;
+  if (SYNC.busy) { SYNC.again = true; return; }
+  SYNC.busy = true; clearTimeout(SYNC.t);
+  const since = full ? 0 : SYNC.last, startedAt = Date.now();
+  try {
+    const items = [...S.items.values()].filter(x => (x.updated || 0) > since || full);
+    const res = await api('/sync', { method: 'POST', body: JSON.stringify({ items, pub: pubStats() }), keepalive: items.length < 200 });
+    let changed = false;
+    for (const it of res.items || []) {
+      if (!it || typeof it.id !== 'string') continue;
+      const cur = S.items.get(it.id);
+      if (!cur || (+it.updated || 0) > (+cur.updated || 0)) { S.items.set(it.id, it); changed = true; }
+    }
+    SYNC.last = startedAt; SYNC.err = ''; try { localStorage.setItem('mdc_sync_at', String(startedAt)); } catch (e) {}
+    saveLocal(); if (changed) render(); else updSyncLine();
+  } catch (e) {
+    SYNC.err = e.code === 'offline' ? 'Sem internet: salvo no celular, envia quando conectar' : e.code === 'sem_login' ? 'Sessão expirada: entre de novo' : 'Não foi possível sincronizar agora';
+    if (e.code === 'sem_login') { AUTH = null; saveAuth(); render(); }
+    updSyncLine();
+  }
+  SYNC.busy = false;
+  if (SYNC.again) { SYNC.again = false; scheduleSync(1500); }
+}
+function syncLine() { if (!AUTH) return ''; if (SYNC.busy) return 'Sincronizando…'; if (SYNC.err) return SYNC.err; return SYNC.last ? `Salvo na nuvem às ${new Date(SYNC.last).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : 'Sincronizando…'; }
+function updSyncLine() { const el = document.getElementById('syncLine'); if (el) { el.textContent = syncLine(); el.className = 'sm ' + (SYNC.err ? 'syncerr' : 'mu'); } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') syncNow(); else scheduleSync(800); });
+window.addEventListener('online', () => scheduleSync(500));
+function accountCard() {
+  if (AUTH) return `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><span class="lbl">Sua conta</span><h3 style="margin-top:4px">${esc(AUTH.nome)}</h3><p class="mu sm">@${esc(AUTH.usuario)}</p></div><button class="btn sm" data-act="logout">Sair</button></div><p id="syncLine" class="sm ${SYNC.err ? 'syncerr' : 'mu'}" style="margin-top:8px">${esc(syncLine())}</p></div>`;
+  return `<div class="card acc"><span class="lbl">Conta</span><h3 style="margin:4px 0 6px">Salve seus treinos na nuvem</h3><p class="mu sm" style="margin-bottom:12px">Com conta, nada some: seus dados ficam iguais em qualquer celular e você entra no ranking da tropa.</p><div class="g2"><button class="btn hot" data-act="auth" data-m="criar">Criar conta</button><button class="btn" data-act="auth" data-m="entrar">Entrar</button></div></div>`;
+}
+function openAuth(mode) {
+  const B = $('#shB'); let m = mode === 'entrar' ? 'entrar' : 'criar', busy = false;
+  const draw = () => {
+    B.innerHTML = `<div style="text-align:center">${MECH()}</div>
+    <div class="seg"><button data-act="am" data-m="criar" aria-pressed="${m === 'criar'}">Criar conta</button><button data-act="am" data-m="entrar" aria-pressed="${m === 'entrar'}">Entrar</button></div>
+    <form id="authForm">
+      ${m === 'criar' ? `<label>Nome de guerra (aparece no ranking)<input id="aNome" maxlength="30" autocomplete="nickname" placeholder="Ex.: Gabriel Tanque"></label>` : ''}
+      <label>Usuário<input id="aUser" autocapitalize="none" autocomplete="username" maxlength="20" placeholder="ex.: gabriel_tanque"></label>
+      <label>Senha<input id="aPass" type="password" autocomplete="${m === 'criar' ? 'new-password' : 'current-password'}" placeholder="${m === 'criar' ? 'mínimo 6 caracteres' : ''}"></label>
+      <button class="btn hot wide" type="submit" ${busy ? 'disabled' : ''}>${busy ? '<span class="spin"></span> Conectando…' : m === 'criar' ? 'Criar conta e entrar' : 'Entrar'}</button>
+    </form>
+    <p class="sm mu" style="margin-top:12px">${m === 'criar' ? 'Usuário: 3 a 20 letras minúsculas, números, ponto ou _. Os treinos que já estão neste celular vão junto para a sua conta.' : 'Os treinos deste celular se juntam aos da sua conta.'}</p>`;
+  };
+  S.sheetActs = { am: b => { m = b.dataset.m; draw(); } };
+  S.onAuthSubmit = async () => {
+    if (busy) return;
+    const usuario = ($('#aUser').value || '').trim().toLowerCase(), senha = $('#aPass').value || '', nome = m === 'criar' ? ($('#aNome').value || '').trim() : '';
+    if (m === 'criar' && nome.length < 2) { toast('Escreva seu nome de guerra'); return; }
+    if (!/^[a-z0-9_.]{3,20}$/.test(usuario)) { toast('Usuário: 3 a 20 letras minúsculas, números, ponto ou _'); return; }
+    if (senha.length < 6) { toast('A senha precisa ter pelo menos 6 caracteres'); return; }
+    busy = true; draw();
+    try {
+      const r = await api(m === 'criar' ? '/auth/register' : '/auth/login', { method: 'POST', body: JSON.stringify({ usuario, senha, nome }) });
+      AUTH = { token: r.token, usuario: r.usuario, nome: r.nome }; saveAuth();
+      try { localStorage.setItem('mdc_welcome', '1'); } catch (e) {}
+      closeSheet(); toast(m === 'criar' ? `Bem-vindo à tropa, ${r.nome}!` : `De volta à base, ${r.nome}!`); buzz([30, 50, 30]);
+      S.anim = true; render(); await syncNow(true);
+    } catch (e) {
+      busy = false; draw();
+      toast({ usuario_existe: 'Esse usuário já existe. Escolha outro ou entre.', login_invalido: 'Usuário ou senha errados', offline: 'Sem internet. Conecte e tente de novo.', usuario_invalido: 'Usuário inválido', senha_curta: 'Senha curta demais', nome_invalido: 'Nome de guerra inválido' }[e.code] || 'Não deu para conectar agora');
+    }
+  };
+  openSheet(m === 'criar' ? 'Criar conta' : 'Entrar'); draw();
+}
+let RANK = null, RANK_AT = 0;
+async function loadRanking(force) {
+  if (!force && RANK && Date.now() - RANK_AT < 60000) return RANK;
+  const r = await api('/ranking'); RANK = r.pessoas || []; RANK_AT = Date.now(); return RANK;
+}
+const RK_SORT = { m: ['Missões', x => x.m, x => `${fmt(x.m)} missões`], v: ['Volume', x => x.v, x => `${fmt(x.v / 1000, 1)} t`], km: ['Km', x => x.km, x => `${fmt(x.km, 1)} km`], w: ['Semana', x => x.w, x => `${fmt(x.w)} na semana`] };
+function rankRows(list, key, q) {
+  const n = norm(q || ''), f = RK_SORT[key];
+  const rows = list.slice().sort((a, b) => f[1](b) - f[1](a) || b.p - a.p);
+  return rows.map((x, i) => ({ x, i })).filter(({ x }) => !n || norm(x.nome + ' ' + x.u).includes(n)).slice(0, 100)
+    .map(({ x, i }) => `<button class="rkrow ${AUTH && x.u === AUTH.usuario ? 'me' : ''}" data-act="pview" data-u="${esc(x.u)}"><span class="pos">${i + 1}º</span>${emblem(Math.min(14, x.p || 0))}<div><b>${esc(x.nome)}</b><p class="mu sm">@${esc(x.u)} · ${esc(RANKS[Math.min(14, x.p || 0)].nome)}</p></div><span class="val">${esc(f[2](x))}</span></button>`).join('') || '<p class="mu">Ninguém encontrado.</p>';
+}
+function rankCard() {
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>Ranking da tropa</h3><button class="link" data-act="ranking">Ver tudo</button></div><div id="rkMini"><p class="mu sm"><span class="spin"></span> Carregando…</p></div></div>`;
+}
+async function fillRankMini() {
+  const el = $('#rkMini'); if (!el) return;
+  try { const l = await loadRanking(); if (el.isConnected) el.innerHTML = l.length ? rankRows(l, 'm', '').split('</button>').slice(0, 3).join('</button>') + '</button>' : '<p class="mu sm">Ainda não tem ninguém. Crie sua conta e seja o primeiro.</p>'; }
+  catch (e) { if (el.isConnected) el.innerHTML = '<p class="mu sm">Ranking indisponível sem internet.</p>'; }
+}
+function openRanking() {
+  const B = $('#shB'); let key = 'm', q = '';
+  const draw = list => {
+    B.innerHTML = `<input id="rkQ" placeholder="Pesquisar pelo nome" autocomplete="off" value="${esc(q)}" style="margin-bottom:10px">
+    <div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${Object.entries(RK_SORT).map(([k, v]) => `<button data-act="rks" data-k="${k}" aria-pressed="${k === key}">${v[0]}</button>`).join('')}</div>
+    <p class="mu sm" style="margin-bottom:6px">${list.length} combatente(s) no app</p><div id="rkList">${rankRows(list, key, q)}</div>`;
+    $('#rkQ').oninput = e => { q = e.target.value; $('#rkList').innerHTML = rankRows(list, key, q); };
+  };
+  B.innerHTML = '<p class="mu"><span class="spin"></span> Carregando ranking…</p>';
+  S.sheetActs = { rks: b => { key = b.dataset.k; draw(RANK || []); }, pview: b => openPerfil(b.dataset.u) };
+  openSheet('Ranking da tropa');
+  loadRanking(true).then(draw).catch(() => { B.innerHTML = '<p class="mu">Ranking indisponível sem internet.</p>'; });
+}
+async function openPerfil(u) {
+  const B = $('#shB');
+  B.innerHTML = '<p class="mu"><span class="spin"></span> Carregando perfil…</p>';
+  S.sheetActs = { rkback: () => openRanking() };
+  openSheet('Perfil');
+  try {
+    const x = await api('/perfil/' + encodeURIComponent(u)), p = Math.min(14, x.p || 0);
+    B.innerHTML = `<div class="rank-hero">${emblem(p)}<h1>${esc(x.nome)}</h1><p class="mu">@${esc(x.u)}</p><p class="cod" style="margin-top:4px">${esc(RANKS[p].nome)} · “${esc(RANKS[p].cod)}”</p></div>
+    <div class="g3" style="margin:16px 0 10px"><div class="stat"><b>${fmt(x.m)}</b><span>missões</span></div><div class="stat"><b>${fmt(x.v / 1000, 1)}</b><span>toneladas</span></div><div class="stat"><b>${fmt(x.km, 1)}</b><span>km de campo</span></div></div>
+    <div class="g2" style="margin-bottom:12px"><div class="stat"><b>${fmt(x.w)}</b><span>treinos nesta semana</span></div><div class="stat"><b>${fmt(x.s)}</b><span>semanas seguidas</span></div></div>
+    <div class="card"><h3>Recordes</h3>${(x.recordes || []).map(r => `<div class="rec"><span>${esc(r.n)}</span><b>${fmt(r.kg, 1)} kg × ${fmt(r.reps)}</b></div>`).join('') || '<p class="mu sm">Sem recordes ainda.</p>'}</div>
+    <button class="btn wide" data-act="rkback">Voltar ao ranking</button>`;
+  } catch (e) { B.innerHTML = '<p class="mu">Não foi possível abrir esse perfil agora.</p>'; }
 }
 
 /* ================= planos prontos ================= */
@@ -1450,6 +1593,7 @@ function render() {
   if (!anim) main.querySelectorAll('.bar i').forEach(i => i.style.animation = 'none');
   if (ro) ro.disconnect();
   const svg = $('#chart'); if (svg) { ro = new ResizeObserver(drawChart); ro.observe(svg); }
+  if ($('#rkMini')) fillRankMini();
   const tm = $('#trMap'); if (tm) { LMAP = null; LDOT = null; mountMap(tm, TR ? TR.pts : [], true).then(m => { if (m && !TR && navigator.geolocation && !IN_CLAUDE) navigator.geolocation.getCurrentPosition(p => { if (m.getContainer().isConnected) m.setView([p.coords.latitude, p.coords.longitude], 16); }, () => {}, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); }); trUI(); }
 }
 function drawChart() {
@@ -1827,6 +1971,10 @@ const ACT = {
   },
   copylink: async b => { try { await navigator.clipboard.writeText(APP_URL); b.textContent = 'Link copiado'; } catch (e) { toast('Copie o link mostrado acima'); } },
   plans: () => openPlans(),
+  auth: b => openAuth(b.dataset.m),
+  ranking: () => openRanking(),
+  pview: b => openPerfil(b.dataset.u),
+  logout: async b => { if (!armed(b, 'Sair mesmo?')) return; await syncNow(); AUTH = null; saveAuth(); S.items = new Map(); saveLocal(); try { localStorage.removeItem('mdc_sync_at'); } catch (e) {} SYNC.last = 0; S.anim = true; render(); toast('Você saiu. Seus dados ficam salvos na sua conta.'); },
   copydata: async b => { const txt = JSON.stringify({ app: 'maquina-de-combate', v: 1, at: Date.now(), items: [...S.items.values()] }); try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado! Agora cole no app instalado'; buzz(20); } catch (e) { openCopyBox(txt); } },
   pastedata: () => openPasteBox(),
   backup: () => { try { const blob = new Blob([JSON.stringify({ app: 'maquina-de-combate', v: 1, at: Date.now(), items: [...S.items.values()] })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `maquina-de-combate-backup-${dkey()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('Backup salvo'); } catch (e) { toast('Não foi possível salvar o backup aqui'); } },
@@ -1851,6 +1999,7 @@ document.addEventListener('change', e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'bwForm') { const kg = num($('#bwIn').value); if (!(kg > 20 && kg < 400)) { toast('Informe um peso válido'); return; } put({ kind: 'b', id: nid(), kg, date: dkey(), ts: Date.now() }).then(ok => ok && toast('Peso registrado')); }
+  if (e.target.id === 'authForm' && S.onAuthSubmit) S.onAuthSubmit();
   if (e.target.id === 'idolForm') { const q = $('#idolQ').value.trim().slice(0, 60); if (q) searchIdol(q); }
 });
 document.addEventListener('keydown', e => {
@@ -1893,7 +2042,7 @@ function proxySampler() {
   const call = async (prompt, opts = {}) => {
     const wait = aiBlockedFor(); if (wait > 0) throw Object.assign(new Error('limit'), { code: 'daily_limit', resetIn: wait });
     const images = []; for (const b of opts.images || []) images.push({ type: b.type || 'image/jpeg', data: await toB64(b) });
-    let r; try { r = await fetch(AI_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-device': DEV_ID }, body: JSON.stringify({ prompt, images }) }); }
+    let r; try { r = await fetch(AI_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-device': DEV_ID, ...(AUTH ? { authorization: 'Bearer ' + AUTH.token } : {}) }, body: JSON.stringify({ prompt, images }) }); }
     catch (e) { throw Object.assign(new Error('offline'), { code: 'offline' }); }
     const j = await r.json().catch(() => ({}));
     if (r.status === 429 && j.error === 'limit') { try { localStorage.setItem('mdc_ai_block', String(Date.now() + (j.resetIn || 3600) * 1000)); } catch (e) {} S.aiLeft = 0; throw Object.assign(new Error('limit'), { code: 'daily_limit', resetIn: j.resetIn }); }
@@ -1918,6 +2067,7 @@ if (!IN_CLAUDE) {
 
 if (TR && !IN_CLAUDE && !TR.paused && navigator.geolocation) { TR.last = null; trWatch(); }
 if (!IN_CLAUDE) { try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} }
+if (!IN_CLAUDE) setTimeout(() => { if (AUTH) syncNow(); else { let seen = false; try { seen = localStorage.getItem('mdc_welcome') === '1'; localStorage.setItem('mdc_welcome', '1'); } catch (e) {} if (!seen && $('#sheet').hidden) openAuth('criar'); } }, 900);
 /* ================= inicialização ================= */
 const boot = $('#boot');
 const endBoot = () => { if (boot.isConnected) boot.remove(); };
