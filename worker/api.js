@@ -69,6 +69,7 @@ export default {
         const { r, ...x } = p; return json({ ...x, recordes: r || [] });
       }
       if (path === '/ai' && req.method === 'POST') return ai(req, env, json);
+      if (path === '/foto' && req.method === 'GET') return foto(url, json);
       return json({ error: 'not_found' }, 404);
     } catch (e) {
       return json({ error: 'server', detail: String(e && e.message || e).slice(0, 160) }, 500);
@@ -155,4 +156,27 @@ async function ai(req, env, json) {
   text = String(text).replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
   const inc = await call(env, 'limits', '/count', { day, keys, inc: true });
   return json({ text, left: Math.max(0, keys[0][1] - (inc.counts[0] + 1)), resetIn });
+}
+
+/* ---------- foto pública (Wikipédia, só imagens de licença livre) ---------- */
+async function foto(url, json) {
+  const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
+  if (q.length < 2) return json({ error: 'bad_request' }, 400);
+  const cache = caches.default, key = new Request('https://cache.mdc/v2/foto?q=' + encodeURIComponent(q.toLowerCase()));
+  const hit = await cache.match(key); if (hit) return json(await hit.json());
+  let out = null; const why = [];
+  for (const lang of ['pt', 'en']) {
+    const u = `https://${lang}.wikipedia.org/w/api.php?` + new URLSearchParams({ action: 'query', format: 'json', generator: 'search', gsrsearch: q, gsrlimit: '1', prop: 'pageimages|description|info', piprop: 'thumbnail', pithumbsize: '480', pilicense: 'free', inprop: 'url' });
+    try {
+      const r = await fetch(u, { headers: { 'User-Agent': 'MaquinaDeCombate/1.0 (https://gdzzzz31-dev.github.io/maquina-de-combate/)' } });
+      if (!r.ok) { why.push(lang + ':' + r.status); continue; }
+      const j = await r.json(), pg = Object.values((j.query && j.query.pages) || {})[0];
+      if (pg && pg.thumbnail && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(pg.thumbnail.source)) { out = { img: pg.thumbnail.source, titulo: String(pg.title || '').slice(0, 80), desc: String(pg.description || '').slice(0, 140), url: /^https:\/\//.test(pg.fullurl || '') ? pg.fullurl : '' }; break; }
+      why.push(lang + ':sem-foto:' + (pg && pg.thumbnail ? pg.thumbnail.source : 'nada'));
+    } catch (e) { why.push(lang + ':erro'); }
+  }
+  if (!out) return json({ vazio: true, why });
+  const body = out;
+  await cache.put(key, new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=604800' } }));
+  return json(body);
 }
