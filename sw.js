@@ -1,4 +1,4 @@
-const V = 'mdc-v11';
+const V = 'mdc-v12';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'mech.webp', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   ...Array.from({ length: 15 }, (_, i) => 'robots/r' + i + '.webp'),
   'idols/arnold.webp', 'idols/ronnie.webp', 'idols/dorian.webp', 'idols/cutler.webp', 'idols/cbum.webp', 'idols/holland.webp', 'idols/hemsworth.webp', 'idols/jackman.webp', 'idols/cavill.webp'];

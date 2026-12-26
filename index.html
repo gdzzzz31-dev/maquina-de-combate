@@ -417,6 +417,24 @@ nav.tabs button{font-size:13px;letter-spacing:-.01em}
 .mlist div{display:grid;grid-template-columns:12px minmax(0,1fr);gap:2px 8px;align-items:center}.mlist i{width:12px;height:12px;background:var(--hot);grid-row:span 2}.mlist b{font:600 14px var(--fu)}.mlist span{font-size:13px;color:var(--mu)}
 .btn.strava{background:#fc4c02;color:#fff}
 .pwr{font:600 13px var(--fu);color:#fc4c02}
+.anat{width:100%;display:block}.anat .base{fill:#181d23;stroke:#262d35;stroke-width:1.2}
+.anat path[data-mu]{stroke:#07090b;stroke-width:1.1;stroke-linejoin:round;transition:opacity .2s}
+.anat path.on{filter:drop-shadow(0 0 3px var(--hot))}.anat path.sec{opacity:.5}.anat path.pick{stroke:#fff;stroke-width:2}
+.anat.tap path[data-mu]{cursor:pointer}.anat .ln{fill:none;stroke:#07090b;stroke-width:1.2;opacity:.8}.anat text{fill:var(--mu);font:600 13px var(--fu);letter-spacing:.08em;text-transform:uppercase}
+.atlas{max-width:380px;margin:0 auto;background:radial-gradient(ellipse at 50% 45%,rgba(227,38,46,.10),transparent 65%)}
+.alvo{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center}.alvo-fig{background:#07090b;padding:4px;border:1px solid var(--ln)}
+.atlascta{width:100%;display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:12px 14px;text-align:left;color:var(--ink);background:linear-gradient(110deg,#141a20,#0d1014);border:1px solid var(--ln);border-left:3px solid var(--hot);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.atlascta .ac-fig{width:44px;flex:none}.atlascta small{display:block;font:700 11px var(--fu);letter-spacing:.14em;text-transform:uppercase;color:var(--hot2)}.atlascta b{display:block;font:700 19px var(--fd,var(--fu))}.atlascta em{font-style:normal;font-size:13px;color:var(--mu)}
+.dtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px;background:#07090b;padding:4px;border:1px solid var(--ln)}
+.dtabs button{min-height:42px;border:0;background:none;color:var(--mu);font:700 14px var(--fu);letter-spacing:.04em;text-transform:uppercase}.dtabs button.on{background:var(--hot);color:#fff}
+.mini-loc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:6px}
+.li .loc{position:absolute;left:6px;top:6px;width:34px;background:rgba(6,8,10,.8);padding:2px}
+.ficha .flg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;font:600 13px var(--fu);color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.dotp,.dots{width:12px;height:12px;background:var(--hot);display:inline-block}.dots{opacity:.5}
+.mtag{min-height:32px;padding:4px 10px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);font:600 14px var(--fu);text-transform:none;letter-spacing:0}
+.fbox{margin-top:12px;padding:12px 14px;background:var(--p2);border-left:3px solid var(--ice)}.fbox p,.fbox li{font-size:15px}.fbox ul{margin:4px 0 0;padding-left:18px}.fbox li{margin:3px 0}
+.fbox.warn{border-left-color:var(--hot)}.fbox.tip{border-left-color:#d9a21b}
+.musc{margin-top:10px;padding:12px 14px;background:#0d1115;border:1px solid var(--hot)}.musc b{display:block;font:700 19px var(--fu)}.musc p{margin:6px 0 8px;font-size:15px}
 claude-share{--claude-color:#eef1f4;--claude-background:#1b2027;--claude-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.fly{display:none}#boot{display:none}}
 </style>
@@ -431,6 +449,11 @@ claude-share{--claude-color:#eef1f4;--claude-background:#1b2027;--claude-radius:
     <linearGradient id="gPs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e8ed"/><stop offset=".45" stop-color="#8d97a2"/><stop offset="1" stop-color="#363d45"/></linearGradient>
     <linearGradient id="gSt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a838e"/><stop offset=".25" stop-color="#3b424a"/><stop offset="1" stop-color="#0b0d10"/></linearGradient>
     <linearGradient id="gSt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#454c55"/><stop offset="1" stop-color="#0b0d10"/></linearGradient>
+    <pattern id="fibV" width="4" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="8" style="fill:var(--hot)"/><path d="M1 0V8" stroke="#000" stroke-opacity=".32" stroke-width=".8"/><path d="M3 0V8" stroke="#fff" stroke-opacity=".12" stroke-width=".5"/></pattern>
+    <pattern id="fibH" width="8" height="4" patternUnits="userSpaceOnUse"><rect width="8" height="4" style="fill:var(--hot)"/><path d="M0 1H8" stroke="#000" stroke-opacity=".32" stroke-width=".8"/><path d="M0 3H8" stroke="#fff" stroke-opacity=".12" stroke-width=".5"/></pattern>
+    <pattern id="fibD" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="5" style="fill:var(--hot)"/><path d="M1 0V5" stroke="#000" stroke-opacity=".32" stroke-width=".8"/><path d="M3.5 0V5" stroke="#fff" stroke-opacity=".12" stroke-width=".5"/></pattern>
+    <pattern id="fibD2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="5" height="5" style="fill:var(--hot)"/><path d="M1 0V5" stroke="#000" stroke-opacity=".32" stroke-width=".8"/><path d="M3.5 0V5" stroke="#fff" stroke-opacity=".12" stroke-width=".5"/></pattern>
+    <pattern id="fibG" width="4" height="6" patternUnits="userSpaceOnUse"><rect width="4" height="6" fill="#2a313a"/><path d="M1 0V6" stroke="#000" stroke-opacity=".25" stroke-width=".7"/></pattern>
     <linearGradient id="medG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#d9a21b"/><stop offset="1" stop-color="#8a5a00"/></linearGradient>
     <radialGradient id="gSpec"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -1148,6 +1171,7 @@ function viewBase() {
   ${localN ? `<div class="card"><p>Há ${localN} registro(s) salvos só neste aparelho.</p><button class="btn wide" style="margin-top:10px" data-act="import">Enviar para minha conta</button></div>` : ''}
   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="lbl">Radar da semana</span><span class="mu sm">${wk.length} de ${PREFS.metaSem} treinos</span></div><div class="week">${days}</div><div class="bar seg ${wk.length >= PREFS.metaSem ? 'ok' : ''}" style="margin-top:10px"><i style="width:${clamp(wk.length / (PREFS.metaSem || 4)) * 100}%"></i></div></div>
   ${ordemCard()}
+  ${alvoCard()}
   <div class="g2" style="margin-bottom:14px"><button class="btn ice" data-act="scan">${ICON.cam} Escanear ficha</button><button class="btn ice" data-act="lib">${ICON.grid} Movimentos</button></div>
   ${canInstall() ? `<div class="card"><div class="inst"><img src="icon-192.png" alt=""><div><h3>Instale no celular</h3><p class="mu sm">Ícone na tela inicial, abre em tela cheia e funciona sem internet.</p></div></div><button class="btn hot wide" style="margin-top:12px" data-act="install">Instalar app</button></div>` : ''}
   ${IN_CLAUDE ? '' : accountCard()}
@@ -1167,7 +1191,8 @@ function viewTreinos() {
   const ws = workouts();
   return `<h2>Arsenal</h2><p class="lead">Seus treinos. Toque em qualquer exercício para ver a armadura executando o movimento.</p>
   <div class="g2" style="margin-bottom:10px"><button class="btn hot" data-act="new">${ICON.plus} Novo treino</button><button class="btn" data-act="scan">${ICON.cam} Foto ou texto</button></div>
-  <div class="g2" style="margin-bottom:16px"><button class="btn ice" data-act="plans">${ICON.grid} Planos prontos</button><button class="btn ice" data-act="lib">${ICON.play} Movimentos</button></div>
+  <div class="g2" style="margin-bottom:10px"><button class="btn ice" data-act="plans">${ICON.grid} Planos prontos</button><button class="btn ice" data-act="lib">${ICON.play} Movimentos</button></div>
+  <button class="atlascta" data-act="atlas"><span class="ac-fig">${anatSVG({ p: ['peit', 'delt', 'bic', 'abd', 'quad'], s: ['obl', 'antb', 'serr'], view: 'f', mini: true })}</span><span><small>Novo</small><b>Atlas anatômico</b><em>Cada músculo: nome, função e os melhores exercícios.</em></span>${ICON.chev || ''}</button>
   ${ws.length ? ws.map(wCard).join('') : `<div class="card empty">${SHEETART}<h3>Nenhum treino ainda</h3><p class="mu" style="margin:6px 0 14px">Tire uma foto da ficha (vale até escrita à mão) e o app monta o treino para você.</p><div class="row" style="justify-content:center"><button class="btn hot" data-act="plans">${ICON.grid} Planos prontos</button><button class="btn" data-act="scan">${ICON.cam} Escanear ficha</button></div></div>`}`;
 }
 function viewIdolos() {
@@ -1538,9 +1563,168 @@ function openGpx() {
 }
 
 /* ================= grupos musculares ================= */
-const GRP = [['peito', 'Peito', /supino|crucifixo(?! inverso)|crossover|peck|flexao(?! de joelho)|voador(?! inverso)|chest/], ['costas', 'Costas', /remada(?! alta)|puxada|barra fixa|pullover|terra|pulldown/], ['ombros', 'Ombros', /desenvolvimento|elevacao lateral|elevacao frontal|crucifixo inverso|face pull|arnold|remada alta/], ['biceps', 'Bíceps', /rosca|barra fixa/], ['triceps', 'Tríceps', /triceps|testa|frances|paralela|mergulho|coice|supino|diamante/], ['quadriceps', 'Quadríceps', /agachamento|leg press|extensora|afundo|avanco|passada|bulgaro|hack/], ['posterior', 'Posterior', /stiff|flexora|terra|good morning|bom dia/], ['gluteos', 'Glúteos', /elevacao pelvica|gluteo|abdutora|ponte|agachamento|afundo|bulgaro|sumo/], ['trapezio', 'Trapézio', /encolhimento|remada alta|terra|face pull/], ['panturrilha', 'Panturrilha', /panturrilha|gemeos/], ['abdomen', 'Abdômen', /abdominal|prancha|crunch|hollow|infra|obliquo|elevacao de pernas|canivete/], ['cardio', 'Cardio', /burpee|polichinelo|corrida|esteira|bike|bicicleta|remo ergometro|kettlebell|corda|salto|caminhada/]];
+const GRP = [['peito', 'Peito', /supino|crucifixo(?! inverso)|crossover|peck|flexao(?! de joelho)|voador(?! inverso)|chest/], ['costas', 'Costas', /remada(?! alta)|puxada|barra fixa|pullover|terra|pulldown/], ['ombros', 'Ombros', /desenvolvimento|elevacao lateral|elevacao frontal|crucifixo inverso|face pull|arnold|remada alta/], ['biceps', 'Bíceps', /rosca|barra fixa/], ['triceps', 'Tríceps', /triceps|testa|frances|paralela|mergulho|coice|supino|diamante/], ['quadriceps', 'Quadríceps', /agachamento|leg press|extensora|afundo|avanco|passada|bulgaro|hack/], ['posterior', 'Posterior', /stiff|flexora|terra|good morning|bom dia/], ['gluteos', 'Glúteos', /elevacao pelvica|gluteo|abdutora|ponte|agachamento|afundo|bulgaro|sumo/], ['trapezio', 'Trapézio', /encolhimento|remada alta|terra|face pull/], ['panturrilha', 'Panturrilha', /panturrilha|gemeos/], ['abdomen', 'Abdômen', /abdominal|prancha|crunch|hollow|infra|obliquo|elevacao de pernas|canivete/], ['antebraco', 'Antebraço', /rosca martelo|rosca inversa|punho|martelo/], ['lombar', 'Lombar', /terra|stiff|hiperextensao|extensao lombar|good morning|bom dia|banco romano/], ['adutores', 'Adutores', /adutor|aducao|sumo/], ['cardio', 'Cardio', /burpee|polichinelo|corrida|esteira|bike|bicicleta|remo ergometro|kettlebell|corda|salto|caminhada/]];
 const groupsOf = n => { const k = norm(n); return GRP.filter(g => g[2].test(k)).map(g => g[0]); };
 const GNAME = Object.fromEntries(GRP.map(g => [g[0], g[1]]));
+
+/* ================= atlas anatômico ================= */
+/* músculos: id → [nome anatômico, nome popular, grupo do mapa, função, padrão das fibras] */
+const MUS = {
+  trap: ['Trapézio', 'Trapézio', 'trapezio', 'Eleva os ombros, aproxima as escápulas e estabiliza o pescoço.', 'fibD'],
+  delt: ['Deltoide (feixes anterior e médio)', 'Ombro', 'ombros', 'Leva o braço para a frente e para o lado. Dá a largura dos ombros.', 'fibV'],
+  deltp: ['Deltoide (feixe posterior)', 'Ombro de trás', 'ombros', 'Leva o braço para trás. Equilibra a postura e protege o ombro.', 'fibV'],
+  mang: ['Infraespinhal e redondos', 'Manguito', 'ombros', 'Gira o braço para fora e segura a cabeça do úmero no lugar.', 'fibH'],
+  peit: ['Peitoral maior', 'Peito', 'peito', 'Aproxima e empurra os braços à frente do corpo.', 'fibH'],
+  serr: ['Serrátil anterior', 'Serrátil', 'peito', 'Puxa a escápula para a frente; ajuda a empurrar e a elevar o braço.', 'fibD2'],
+  bic: ['Bíceps braquial e braquial', 'Bíceps', 'biceps', 'Dobra o cotovelo e gira a palma da mão para cima.', 'fibV'],
+  trc: ['Tríceps braquial', 'Tríceps', 'triceps', 'Estende o cotovelo. É dois terços do volume do braço.', 'fibV'],
+  antb: ['Braquiorradial, flexores e extensores do punho', 'Antebraço', 'antebraco', 'Fecha a mão, mexe o punho e ajuda a dobrar o cotovelo.', 'fibV'],
+  abd: ['Reto abdominal', 'Abdômen', 'abdomen', 'Enrola o tronco à frente e firma a coluna.', 'fibV'],
+  obl: ['Oblíquos externo e interno', 'Oblíquos', 'abdomen', 'Gira e inclina o tronco para os lados.', 'fibD'],
+  dors: ['Grande dorsal', 'Dorsal', 'costas', 'Puxa os braços para baixo e para trás. Forma o "V" das costas.', 'fibD2'],
+  lomb: ['Eretores da espinha', 'Lombar', 'lombar', 'Mantém a coluna reta e estende o tronco.', 'fibV'],
+  glmax: ['Glúteo máximo', 'Glúteo', 'gluteos', 'Estende o quadril: levanta do agachamento e impulsiona a corrida.', 'fibD'],
+  glmed: ['Glúteo médio', 'Glúteo lateral', 'gluteos', 'Abre a perna e mantém a bacia estável ao andar.', 'fibD2'],
+  quad: ['Quadríceps femoral', 'Quadríceps', 'quadriceps', 'Estende o joelho. É o músculo mais forte da coxa.', 'fibV'],
+  adut: ['Adutores da coxa', 'Adutores', 'adutores', 'Fecham as pernas e estabilizam o quadril.', 'fibD'],
+  isq: ['Isquiotibiais (bíceps femoral, semitendíneo, semimembranáceo)', 'Posterior de coxa', 'posterior', 'Dobram o joelho e estendem o quadril.', 'fibV'],
+  pant: ['Tríceps sural (gastrocnêmio e sóleo)', 'Panturrilha', 'panturrilha', 'Fica na ponta dos pés: empurra o chão em cada passo e salto.', 'fibV'],
+  tib: ['Tibial anterior', 'Canela', 'panturrilha', 'Levanta a ponta do pé e protege a canela na corrida.', 'fibV']
+};
+/* formas do lado esquerdo da figura (espelhadas para o outro lado), em viewBox 200×440 */
+const SHP = {
+  f: {
+    trap: 'M90 56 L72 70 L92 69 Z',
+    delt: 'M71 70 C57 70 47 80 46 96 C47 107 51 113 55 116 C58 101 64 89 77 80 Z',
+    peit: 'M98 77 L79 79 C67 85 60 96 60 109 C67 121 83 124 98 120 Z',
+    serr: 'M61 116 L71 121 L70 141 L63 138 C61 131 60 124 61 116 Z',
+    bic: 'M54 117 C45 126 43 141 46 156 C50 161 56 159 58 152 C61 139 60 126 57 118 Z',
+    antb: 'M45 160 C39 176 35 195 34 214 L43 216 C49 198 54 181 57 160 Z',
+    abd: 'M99 125 L85 125 C83 150 83 180 87 204 L99 211 Z',
+    obl: 'M83 125 L71 127 L72 143 C66 160 67 182 74 201 L86 206 C82 181 81 151 83 125 Z',
+    quad: 'M74 213 C63 240 59 271 65 306 C71 317 83 318 90 310 C94 281 94 251 91 230 Z',
+    adut: 'M92 229 C96 249 98 269 96 290 L99 291 L99 233 Z',
+    tib: 'M67 331 C61 351 61 381 67 411 L76 411 C80 381 82 351 80 331 Z'
+  },
+  b: {
+    trap: 'M100 54 L85 65 L67 73 L84 80 L100 122 Z',
+    deltp: 'M71 70 C57 70 47 80 46 96 C47 107 51 113 55 116 C58 101 64 89 77 80 Z',
+    mang: 'M79 83 C70 89 66 99 68 110 L86 104 L90 90 Z',
+    dors: 'M69 112 C65 131 70 160 84 186 L99 191 L99 130 L88 106 Z',
+    lomb: 'M99 158 L91 158 C89 175 89 193 93 204 L99 207 Z',
+    trc: 'M54 117 C45 126 44 142 47 158 L58 156 C61 140 60 125 57 118 Z',
+    antb: 'M45 160 C39 176 35 195 34 214 L43 216 C49 198 54 181 57 160 Z',
+    glmed: 'M75 203 C70 210 70 220 76 226 L87 213 Z',
+    glmax: 'M99 210 L87 210 C73 220 70 240 78 252 C86 258 96 256 99 250 Z',
+    isq: 'M75 258 C67 280 66 300 70 318 L94 318 C96 296 96 276 96 260 Z',
+    pant: 'M68 331 C62 350 64 370 70 385 C76 391 86 387 88 377 C90 360 88 344 84 331 Z'
+  }
+};
+const BODY_BASE = '<ellipse cx="100" cy="30" rx="17" ry="21"/><rect x="91" y="46" width="18" height="16" rx="4"/><path d="M72 68 L100 62 L128 68 L140 120 L134 212 L66 212 L60 120 Z"/>';
+const BODY_HALF = '<path d="M66 206 L100 206 L100 236 L97 250 L95 320 L91 418 L74 418 L72 336 L63 318 L61 250 Z"/><ellipse cx="78" cy="323" rx="12" ry="11"/><ellipse cx="38" cy="226" rx="7" ry="10"/><ellipse cx="80" cy="424" rx="12" ry="6"/>';
+function anatSVG(o = {}) {
+  const p = new Set(o.p || []), s = new Set(o.s || []), load = o.load || null, views = o.view === 'f' ? ['f'] : o.view === 'b' ? ['b'] : ['f', 'b'];
+  const fill = id => {
+    if (load) { const v = load[id] || 0; return v > 0 ? `fill="url(#${MUS[id][4]})" class="on" style="opacity:${v < 4 ? .45 : v < 10 ? .75 : 1}"` : 'fill="url(#fibG)"'; }
+    return p.has(id) ? `fill="url(#${MUS[id][4]})" class="on"` : s.has(id) ? `fill="url(#${MUS[id][4]})" class="on sec"` : 'fill="url(#fibG)"';
+  };
+  const half = v => Object.entries(SHP[v]).map(([id, d]) => `<path d="${d}" ${fill(id)} data-mu="${id}"${o.tap ? ' data-act="mus"' : ''}/>`).join('');
+  const fig = (v, ox) => `<g transform="translate(${ox},0)"><g class="base">${BODY_BASE}${BODY_HALF}<g transform="translate(200,0) scale(-1,1)">${BODY_HALF}</g></g>${half(v)}<g transform="translate(200,0) scale(-1,1)">${half(v)}</g>${v === 'f' ? '<path class="ln" d="M100 126 V208 M86 150 H114 M86 172 H114 M87 192 H113"/>' : '<path class="ln" d="M100 60 V206"/>'}${o.mini ? '' : `<text x="100" y="440" text-anchor="middle">${v === 'f' ? 'Frente' : 'Costas'}</text>`}</g>`;
+  const w = views.length * 200;
+  return `<svg class="anat ${o.mini ? 'mini' : ''} ${o.tap ? 'tap' : ''}" viewBox="0 0 ${w} ${o.mini ? 436 : 446}" role="img" aria-label="Mapa anatômico">${views.map((v, i) => fig(v, i * 200)).join('')}</svg>`;
+}
+/* ficha anatômica de cada exercício: músculos principais (p), secundários (s), respiração, erros comuns, variações e observação */
+const BR_EMP = 'Inspire na fase de descida e expire ao fazer força.';
+const KB = [
+  [/supino.*(fechad|pegada fechada)|supino fechado/, { p: ['trc', 'peit'], s: ['delt'], r: BR_EMP, e: ['Abrir os cotovelos para os lados', 'Mãos coladas demais, forçando o punho'], v: ['Mãos na largura dos ombros', 'Versão no Smith para mais estabilidade'], o: 'Quanto mais fechada a pegada, mais o tríceps trabalha.' }],
+  [/supino.*inclinad|inclinado com (barra|halter)/, { p: ['peit', 'delt'], s: ['trc', 'serr'], r: BR_EMP, e: ['Banco inclinado demais (acima de 45°) vira exercício de ombro', 'Tirar o quadril do banco'], v: ['Com halteres para mais amplitude', 'Na máquina ou no Smith'], o: 'Foca a parte de cima do peitoral (feixe clavicular), a que dá volume perto da clavícula.' }],
+  [/supino.*declinad|declinado/, { p: ['peit'], s: ['trc', 'delt'], r: BR_EMP, e: ['Descer a barra no pescoço em vez da linha do peito'], v: ['Com halteres', 'Paralelas com tronco inclinado têm efeito parecido'], o: 'Enfatiza a parte de baixo do peitoral.' }],
+  [/supino|chest press|bench/, { p: ['peit'], s: ['delt', 'trc', 'serr'], r: 'Inspire enquanto desce a carga até o peito e expire ao empurrar.', e: ['Quicar a barra no peito', 'Tirar o quadril do banco', 'Cotovelos abertos a 90° (sobrecarrega o ombro)'], v: ['Com halteres: mais amplitude e equilíbrio', 'Pegada fechada: mais tríceps', 'Na máquina: bom para iniciantes'], o: 'Pegada mais aberta concentra o esforço no peitoral; mais fechada transfere para o tríceps.' }],
+  [/crucifixo inverso|voador inverso|peck deck inverso|face pull|posterior.*(ombro|deltoide)/, { p: ['deltp', 'mang'], s: ['trap'], r: 'Expire ao abrir os braços, inspire ao voltar.', e: ['Usar carga alta e balançar o tronco', 'Juntar demais as escápulas e virar exercício de trapézio'], v: ['Inclinado com halteres', 'No peck deck invertido', 'Face pull na polia com corda'], o: 'O ombro de trás costuma ser o mais fraco. Treiná-lo equilibra a postura e protege a articulação.' }],
+  [/crucifixo|crossover|peck deck|voador|fly/, { p: ['peit'], s: ['delt', 'serr'], r: 'Inspire ao abrir os braços e expire ao fechar.', e: ['Esticar totalmente os cotovelos', 'Descer além da linha dos ombros com carga alta'], v: ['Inclinado para a parte de cima do peito', 'Na polia, cruzando as mãos no final', 'No peck deck'], o: 'É um movimento de alongamento. Use carga moderada e sinta o peitoral abrir e fechar.' }],
+  [/flexao.*diamante|diamante/, { p: ['trc', 'peit'], s: ['delt', 'abd'], r: BR_EMP, e: ['Deixar o quadril cair'], v: ['Com joelhos no chão para começar'], o: 'Mãos juntas em forma de diamante passam o esforço para o tríceps.' }],
+  [/flexao de braco|flexoes|push.?up/, { p: ['peit', 'trc'], s: ['delt', 'abd', 'serr'], r: 'Inspire ao descer o peito e expire ao empurrar o chão.', e: ['Quadril caído ou empinado', 'Descer só até a metade'], v: ['Mãos mais afastadas: mais peito', 'Pés elevados: mais parte de cima do peito', 'Joelhos no chão: versão mais leve'], o: 'O corpo inteiro trabalha como uma prancha. É o supino que você leva para qualquer lugar.' }],
+  [/paralela|mergulho(?! no banco)|dips/, { p: ['trc', 'peit'], s: ['delt'], r: BR_EMP, e: ['Descer demais e forçar o ombro', 'Balançar as pernas'], v: ['Tronco inclinado à frente: mais peito', 'Tronco reto: mais tríceps', 'Na máquina com contrapeso'], o: 'Um dos melhores exercícios com o peso do corpo para a parte de baixo do peito e o tríceps.' }],
+  [/pullover/, { p: ['peit', 'dors'], s: ['trc', 'serr'], r: 'Inspire fundo ao levar o peso para trás da cabeça e expire ao voltar.', e: ['Dobrar e esticar os cotovelos durante o movimento', 'Arquear demais a lombar'], v: ['Com barra', 'Na polia alta com braços estendidos'], o: 'Abre a caixa torácica e trabalha peito e dorsal juntos.' }],
+  [/barra fixa.*supinad|chin.?up/, { p: ['dors', 'bic'], s: ['antb', 'trap', 'mang'], r: 'Expire ao subir e inspire ao descer controlando.', e: ['Meia repetição', 'Balançar o corpo para subir'], v: ['Com elástico de ajuda', 'Negativa: só a descida, bem lenta'], o: 'Com as palmas para você, o bíceps participa muito mais.' }],
+  [/barra fixa|pull.?up/, { p: ['dors'], s: ['bic', 'antb', 'mang', 'trap'], r: 'Expire ao subir e inspire ao descer controlando.', e: ['Meia repetição', 'Balançar o corpo', 'Subir só com os braços, sem descer os ombros'], v: ['Pegada aberta: mais largura', 'Pegada supinada: mais bíceps', 'Com elástico ou na máquina com contrapeso'], o: 'O exercício rei para alargar as costas. Pense em levar os cotovelos para o bolso.' }],
+  [/puxada|pulldown|pulley costas/, { p: ['dors'], s: ['bic', 'deltp', 'trap', 'antb'], r: 'Expire ao puxar e inspire ao subir a barra.', e: ['Puxar atrás da nuca (força o ombro)', 'Jogar o tronco para trás para ajudar'], v: ['Pegada fechada no triângulo', 'Pegada supinada', 'Braços estendidos (pulldown)'], o: 'Puxe a barra até o alto do peito com o peito estufado.' }],
+  [/remada alta/, { p: ['delt', 'trap'], s: ['bic', 'antb'], r: 'Expire ao subir a barra e inspire ao descer.', e: ['Mãos muito juntas e subir acima do peito (irrita o ombro)'], v: ['Com halteres', 'Na polia baixa'], o: 'Suba a barra até a linha do peito com os cotovelos acima das mãos.' }],
+  [/remada|row|serrote|cavalinho|barra t/, { p: ['dors', 'trap'], s: ['deltp', 'bic', 'lomb', 'antb'], r: 'Expire ao puxar e inspire ao estender os braços.', e: ['Arredondar a lombar', 'Puxar com o braço sem apertar as escápulas'], v: ['Curvada com barra', 'Unilateral com halter (serrote)', 'Baixa na polia com triângulo', 'Cavalinho ou barra T'], o: 'Dá espessura às costas. Termine cada repetição apertando as escápulas uma contra a outra.' }],
+  [/stiff|romeno|good morning|bom dia/, { p: ['isq', 'glmax'], s: ['lomb', 'antb'], r: 'Inspire antes de descer, segure o abdômen firme e expire ao subir.', e: ['Arredondar as costas', 'Dobrar demais os joelhos (vira terra comum)'], v: ['Com halteres', 'Unilateral'], o: 'Desça empurrando o quadril para trás até sentir o posterior da coxa alongar.' }],
+  [/terra|deadlift/, { p: ['glmax', 'lomb', 'quad', 'isq'], s: ['trap', 'antb', 'dors', 'abd'], r: 'Encha o pulmão e trave o abdômen antes de puxar. Solte o ar só no alto.', e: ['Costas arredondadas', 'Barra longe das pernas', 'Puxar com os braços dobrados'], v: ['Sumô, com pernas afastadas', 'Com barra hexagonal', 'Romeno (stiff)'], o: 'Trabalha quase o corpo inteiro. A técnica vem antes da carga.' }],
+  [/hiperextensao|extensao lombar|banco romano|extensao do tronco/, { p: ['lomb'], s: ['glmax', 'isq'], r: 'Inspire ao descer e expire ao subir.', e: ['Subir além da linha do corpo, hiperestendendo a coluna'], v: ['Segurando uma anilha no peito'], o: 'Fortalece a lombar, que protege a coluna em todos os outros exercícios.' }],
+  [/encolhimento|shrug/, { p: ['trap'], s: ['antb'], r: 'Expire ao subir os ombros e inspire ao descer.', e: ['Girar os ombros (não ajuda e força a articulação)'], v: ['Com halteres', 'Com barra atrás do corpo'], o: 'Suba os ombros em direção às orelhas e segure um segundo no alto.' }],
+  [/elevacao lateral|lateral raise/, { p: ['delt'], s: ['trap'], r: 'Expire ao subir os braços e inspire ao descer.', e: ['Balançar o tronco para subir', 'Subir as mãos acima dos cotovelos', 'Encolher os ombros'], v: ['Na polia baixa, um braço de cada vez', 'Com o tronco inclinado: mais ombro de trás', 'Na máquina'], o: 'Melhor exercício para a parte do meio do ombro, que dá a largura. Cotovelos levemente dobrados.' }],
+  [/elevacao frontal|front raise/, { p: ['delt'], s: ['peit', 'trap'], r: 'Expire ao subir e inspire ao descer.', e: ['Subir acima da cabeça com carga', 'Embalar com o corpo'], v: ['Alternada com halteres', 'Com barra ou anilha', 'Na polia baixa'], o: 'Trabalha a frente do ombro, que já participa muito dos supinos.' }],
+  [/desenvolvimento|arnold|militar|overhead press|shoulder press/, { p: ['delt'], s: ['trc', 'trap', 'serr'], r: 'Inspire na descida e expire ao empurrar para cima.', e: ['Arquear demais a lombar', 'Descer a barra atrás da nuca sem mobilidade'], v: ['Sentado com halteres', 'Arnold: girando as palmas', 'Na máquina'], o: 'Prefira pela frente. Por trás da nuca exige muita mobilidade do ombro.' }],
+  [/rosca martelo|martelo|hammer/, { p: ['antb', 'bic'], s: [], r: 'Expire ao subir e inspire ao descer.', e: ['Balançar o tronco'], v: ['Alternada', 'Na polia com corda'], o: 'A pegada neutra (palmas se olhando) é a melhor para o braquiorradial, o músculo grosso do antebraço.' }],
+  [/rosca inversa|reverse curl/, { p: ['antb'], s: ['bic'], r: 'Expire ao subir e inspire ao descer.', e: ['Punhos dobrando para baixo'], v: ['Com barra W'], o: 'Com as palmas para baixo, o antebraço vira o motor principal.' }],
+  [/rosca punho|flexao (dos|de) punho|extensao (dos|de) punho|wrist/, { p: ['antb'], s: [], r: 'Respire normalmente, sem prender o ar.', e: ['Usar o braço todo em vez de só o punho'], v: ['Palmas para cima: flexores', 'Palmas para baixo: extensores'], o: 'Antebraço forte melhora a pegada em puxadas e terra.' }],
+  [/rosca|curl|biceps/, { p: ['bic'], s: ['antb', 'delt'], r: 'Expire ao subir o peso e inspire ao descer.', e: ['Balançar o tronco', 'Levar os cotovelos para a frente', 'Descer só até a metade'], v: ['Alternada girando o punho', 'Concentrada com o cotovelo na coxa', 'Scott (banco inclinado)', 'Na polia baixa'], o: 'O bíceps também gira a mão para cima. Girar o punho para fora durante a subida ativa mais o músculo.' }],
+  [/triceps coice|coice/, { p: ['trc'], s: ['deltp'], r: 'Expire ao estender o braço e inspire ao voltar.', e: ['Mexer o cotovelo durante o movimento'], v: ['Na polia baixa'], o: 'O braço fica parado colado ao corpo; só o antebraço se move.' }],
+  [/mergulho no banco|triceps banco/, { p: ['trc'], s: ['peit', 'delt'], r: BR_EMP, e: ['Descer demais e forçar o ombro'], v: ['Pés elevados em outro banco para ficar mais difícil'], o: 'Mantenha as costas perto do banco.' }],
+  [/testa|frances|acima da cabeca|overhead triceps/, { p: ['trc'], s: ['antb'], r: 'Inspire ao descer e expire ao estender.', e: ['Abrir os cotovelos', 'Mover o braço junto'], v: ['Com halter segurando com as duas mãos', 'Na polia com corda, de costas'], o: 'Com o braço acima da cabeça, a cabeça longa do tríceps se alonga e trabalha mais.' }],
+  [/triceps|pulley|pushdown/, { p: ['trc'], s: ['antb'], r: 'Expire ao estender e inspire ao subir.', e: ['Abrir os cotovelos', 'Jogar o peso do corpo em cima'], v: ['Com corda, abrindo as mãos no final', 'Pegada invertida (supinada)', 'Unilateral'], o: 'Cotovelos colados ao corpo do começo ao fim.' }],
+  [/leg press|hack/, { p: ['quad', 'glmax'], s: ['adut', 'isq'], r: 'Inspire ao descer e expire ao empurrar.', e: ['Tirar a lombar do encosto', 'Travar os joelhos no alto', 'Joelhos para dentro'], v: ['Pés mais altos: mais glúteo e posterior', 'Pés mais baixos: mais quadríceps', 'Unilateral'], o: 'Permite carga alta com a coluna apoiada.' }],
+  [/extensora|leg extension/, { p: ['quad'], s: [], r: 'Expire ao estender e inspire ao descer.', e: ['Soltar o peso de uma vez', 'Levantar o quadril do banco'], v: ['Unilateral', 'Segurando 2 segundos no alto'], o: 'Isola o quadríceps. Ótimo para aquecer o joelho antes do agachamento.' }],
+  [/flexora|leg curl/, { p: ['isq'], s: ['pant'], r: 'Expire ao dobrar e inspire ao voltar.', e: ['Levantar o quadril', 'Movimento rápido demais'], v: ['Deitado', 'Sentado', 'Em pé, uma perna de cada vez'], o: 'Treine o posterior de coxa para equilibrar o quadríceps e proteger o joelho.' }],
+  [/afundo|avanco|passada|bulgaro|lunge/, { p: ['quad', 'glmax'], s: ['isq', 'adut', 'glmed'], r: BR_EMP, e: ['Joelho da frente para dentro', 'Tronco caindo para a frente'], v: ['Passo longo: mais glúteo', 'Passo curto: mais quadríceps', 'Búlgaro: pé de trás no banco'], o: 'Trabalha uma perna de cada vez e corrige diferença de força entre os lados.' }],
+  [/agachamento.*(sumo|afastad)|sumo/, { p: ['quad', 'adut', 'glmax'], s: ['isq', 'lomb'], r: 'Encha o abdômen de ar antes de descer e solte ao terminar a subida.', e: ['Joelhos para dentro'], v: ['Com halter ou kettlebell'], o: 'Pernas bem afastadas e pontas para fora: mais adutores e glúteos.' }],
+  [/agachamento|squat|goblet/, { p: ['quad', 'glmax'], s: ['adut', 'isq', 'lomb', 'abd'], r: 'Encha o abdômen de ar antes de descer e solte ao terminar a subida.', e: ['Joelhos entrando', 'Calcanhar saindo do chão', 'Lombar arredondando no fundo'], v: ['Frontal: tronco mais reto, mais quadríceps', 'Goblet com halter: ótimo para aprender', 'No Smith'], o: 'O rei dos exercícios de perna. Desça até onde mantém a coluna neutra.' }],
+  [/elevacao pelvica|hip thrust|ponte|gluteo bridge/, { p: ['glmax'], s: ['isq', 'adut'], r: 'Expire ao subir o quadril e inspire ao descer.', e: ['Arquear a lombar no alto em vez de contrair o glúteo'], v: ['No chão (ponte)', 'Unilateral', 'Com barra apoiada no banco'], o: 'Aperte o glúteo 1 segundo no alto de cada repetição.' }],
+  [/gluteo|coice|extensao do quadril|kickback/, { p: ['glmax'], s: ['isq'], r: 'Expire ao estender a perna e inspire ao voltar.', e: ['Arquear a lombar para subir mais'], v: ['Na polia baixa', 'Na máquina', 'Quatro apoios no solo'], o: 'Movimento curto e controlado: quem trabalha é o glúteo, não a coluna.' }],
+  [/abdutora|abducao/, { p: ['glmed'], s: ['glmax'], r: 'Expire ao abrir e inspire ao fechar.', e: ['Fechar rápido, sem controle'], v: ['Deitado de lado', 'Em pé na polia', 'Com miniband'], o: 'O glúteo médio estabiliza a bacia ao andar e correr.' }],
+  [/adutora|aducao|adutor/, { p: ['adut'], s: [], r: 'Expire ao fechar e inspire ao abrir.', e: ['Abrir além do confortável com carga alta'], v: ['Na polia baixa', 'Deitado de lado'], o: 'Fortalece a parte de dentro da coxa e estabiliza o joelho.' }],
+  [/panturrilha.*sentad|soleo/, { p: ['pant'], s: [], r: 'Respire de forma contínua.', e: ['Amplitude curta', 'Quicar no fundo'], v: ['Unilateral'], o: 'Com o joelho dobrado, o trabalho se concentra no sóleo, a parte de baixo da panturrilha.' }],
+  [/panturrilha|gemeos|calf/, { p: ['pant'], s: ['tib'], r: 'Respire de forma contínua.', e: ['Amplitude curta', 'Quicar no fundo'], v: ['Sentado: mais sóleo', 'No leg press', 'Unilateral em um degrau'], o: 'Suba até a ponta máxima, segure, e desça até alongar bem.' }],
+  [/obliquo|rotacao|twist|lateral do tronco|russian/, { p: ['obl'], s: ['abd'], r: 'Expire ao girar ou inclinar e inspire ao voltar.', e: ['Girar rápido com impulso'], v: ['Rotação com bastão', 'Flexão lateral com halter', 'Russian twist'], o: 'Os oblíquos dão firmeza à cintura e força nos giros (chutes, socos, arremessos).' }],
+  [/prancha|plank|hollow/, { p: ['abd'], s: ['obl', 'delt', 'glmax'], r: 'Respire curto e contínuo, sem prender o ar.', e: ['Quadril caído', 'Quadril alto demais'], v: ['Prancha lateral', 'Com elevação de perna'], o: 'Treina o abdômen a fazer o que ele mais faz: segurar a coluna firme.' }],
+  [/infra|elevacao de pernas|elevacao dos joelhos|joelhos na barra|canivete|leg raise/, { p: ['abd'], s: ['obl'], r: 'Expire ao subir as pernas e inspire ao descer.', e: ['Balançar o corpo', 'Só levantar as pernas sem enrolar a pelve'], v: ['Deitado no solo', 'Na cadeira abdominal (paralela)', 'Pendurado na barra'], o: 'O que trabalha o abdômen é enrolar a pelve para cima, não só levantar as pernas.' }],
+  [/abdominal|crunch|supra/, { p: ['abd'], s: ['obl'], r: 'Expire ao contrair (subir) e inspire ao voltar.', e: ['Puxar o pescoço com as mãos', 'Subir o tronco todo com impulso'], v: ['Com pés apoiados num banco', 'Na polia alta, ajoelhado', 'No banco declinado'], o: 'Enrole a coluna como se aproximasse as costelas da bacia. Movimento curto e forte.' }],
+  [/burpee|polichinelo|corrida|esteira|bike|bicicleta|corda|salto|caminhada|remo ergometro|kettlebell/, { p: ['quad', 'pant'], s: ['glmax', 'isq', 'abd'], r: 'Respire de forma ritmada, pelo nariz quando der.', e: ['Começar forte demais e quebrar no meio'], v: ['Intervalado (Kit tático › Intervalos)'], o: 'Condicionamento: coração forte aguenta treinos mais pesados.' }]
+];
+const kbCache = new Map();
+function kbFor(name) { const n = norm(name); if (kbCache.has(n)) return kbCache.get(n); const hit = KB.find(([re]) => re.test(n)); const r = hit ? hit[1] : null; kbCache.set(n, r); return r; }
+const CAPS = [['bracos', 'Braços', ['bic', 'trc', 'antb']], ['ombros', 'Ombros', ['delt', 'deltp', 'mang', 'trap']], ['peito', 'Peitorais', ['peit', 'serr']], ['costas', 'Costas', ['dors', 'lomb']], ['pernas', 'Pernas', ['quad', 'isq', 'adut', 'pant', 'tib']], ['gluteos', 'Glúteos', ['glmax', 'glmed']], ['abd', 'Abdominais', ['abd', 'obl']]];
+const capOf = name => { const k = kbFor(name); if (!k) return null; const m = k.p[0]; const c = CAPS.find(c => c[2].includes(m)); return c ? c[0] : null; };
+const PEGADAS = [['Pronada', 'Palmas para baixo ou para trás. Ex.: barra fixa, rosca inversa.'], ['Supinada', 'Palmas para cima ou para você. Ex.: rosca direta, barra fixa supinada.'], ['Neutra (martelo)', 'Palmas se olhando. Ex.: rosca martelo, remada no triângulo.'], ['Mista', 'Uma mão de cada jeito. Usada no levantamento terra pesado para a barra não escapar.']];
+function fichaHTML(name) {
+  const k = kbFor(name); if (!k) return '';
+  const nm = ids => ids.map(id => `<button class="mtag" data-act="mus" data-mu="${id}">${esc(MUS[id][1])}</button>`).join('');
+  return `<div class="ficha">
+    <div class="fhead"><div>${anatSVG({ p: k.p, s: k.s, tap: true })}</div></div>
+    <div class="flg"><span class="dotp"></span>Principais ${nm(k.p)}</div>${k.s.length ? `<div class="flg"><span class="dots"></span>Auxiliares ${nm(k.s)}</div>` : ''}
+    <div id="musInfo"></div>
+    <div class="fbox"><span class="lbl">Respiração</span><p>${esc(k.r)}</p></div>
+    <div class="fbox warn"><span class="lbl">Erros comuns</span><ul>${k.e.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="fbox"><span class="lbl">Variações</span><ul>${k.v.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="fbox tip"><span class="lbl">Observação do instrutor</span><p>${esc(k.o)}</p></div></div>`;
+}
+function musInfoHTML(id) {
+  const m = MUS[id]; if (!m) return '';
+  const exs = [...new Set([...EXS, ...workouts().flatMap(w => (w.ex || []).map(x => x.nome))])].filter(x => { const k = kbFor(x); return k && k.p.includes(id); }).slice(0, 12);
+  return `<div class="musc"><b>${esc(m[1])}</b><span class="mu sm">${esc(m[0])}</span><p>${esc(m[3])}</p>${exs.length ? `<span class="lbl">Melhores exercícios</span><div class="chips">${exs.map(x => `<button class="chip2" data-act="demo" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}</div>`;
+}
+function alvoCard() {
+  const L = musLoad(), cand = ['peit', 'dors', 'delt', 'quad', 'isq', 'glmax', 'bic', 'trc', 'abd', 'deltp', 'pant'];
+  const id = cand.slice().sort((a, b) => (L[a] || 0) - (L[b] || 0) || (cand.indexOf(a) + dayN()) % cand.length - (cand.indexOf(b) + dayN()) % cand.length)[0], m = MUS[id];
+  const exs = EXS.filter(x => { const k = kbFor(x); return k && k.p[0] === id; }).slice(0, 3);
+  return `<div class="card alvo"><div class="alvo-fig">${anatSVG({ p: [id], mini: true })}</div><div><span class="lbl">Ponto fraco da semana</span><h3 style="margin:4px 0 2px">${esc(m[1])}</h3><p class="mu sm">${L[id] ? fmt(L[id], 1) + ' séries em 7 dias' : 'Nenhuma série em 7 dias'} · ${esc(m[3])}</p><div class="chips" style="margin-bottom:0">${exs.map(x => `<button class="chip2" data-act="demo" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div></div></div>`;
+}
+function openAtlas(sel) {
+  const B = $('#shB');
+  const draw = id => {
+    B.innerHTML = `<p class="lead">Toque em um músculo para ver o nome, a função e os exercícios que mais trabalham ele.</p>
+      <div class="atlas">${anatSVG({ p: id ? [id] : [], tap: true })}</div>
+      <div id="atlasInfo">${id ? musInfoHTML(id) : '<p class="mu sm" style="text-align:center">Nenhum músculo selecionado.</p>'}</div>
+      <div class="chips" style="margin-top:12px">${Object.entries(MUS).map(([k, m]) => `<button class="chip2 ${k === id ? 'on' : ''}" data-act="atm" data-mu="${k}">${esc(m[1])}</button>`).join('')}</div>
+      <div class="card" style="margin-top:14px"><h3>Tipos de pegada</h3>${PEGADAS.map(([a, b]) => `<div class="rec" style="display:block"><b style="color:var(--ink)">${a}</b><p class="mu sm">${b}</p></div>`).join('')}</div>
+      <div class="card"><h3>Regra de ouro da respiração</h3><p class="sm">Solte o ar na hora do esforço (subir, empurrar, puxar) e puxe o ar na volta. Em cargas muito pesadas, encha o abdômen de ar e trave antes de começar a repetição.</p></div>`;
+  };
+  S.sheetActs = { mus: b => { const top = B.scrollTop; draw(b.dataset.mu); B.scrollTop = top; buzz(8); }, atm: b => { const top = B.scrollTop; draw(b.dataset.mu); B.scrollTop = top; buzz(8); } };
+  openSheet('Atlas anatômico'); draw(sel || null);
+}
 
 /* ================= montador de treino ================= */
 const REPS_OPC = ['6-8', '8-10', '10-12', '12-15', '15-20', 'falha'], DESC_OPC = [30, 60, 90, 120, 180];
@@ -1634,6 +1818,11 @@ function relatorioCard() {
   const rows = [['Treinos', cur.length, prev.length, 0], ['Toneladas', cur.reduce((t, s) => t + (s.vol || 0), 0) / 1000, prev.reduce((t, s) => t + (s.vol || 0), 0) / 1000, 1], ['Km de campo', km(ac.filter(a => a.date >= k0)), km(ac.filter(a => a.date >= k1 && a.date < k0)), 1], ['Calorias dos treinos', cur.reduce((t, s) => t + (s.kcal || 0), 0), prev.reduce((t, s) => t + (s.kcal || 0), 0), 0]];
   return `<div class="card"><h3>Relatório de batalha</h3><p class="mu sm" style="margin-bottom:8px">Esta semana comparada com a anterior.</p>${rows.map(([n, a, b, d]) => { const df = b ? Math.round((a - b) / b * 100) : (a ? 100 : 0); return `<div class="rec"><span>${n}</span><b style="color:var(--ink)">${fmt(a, d)} <small class="${df > 0 ? 'up' : df < 0 ? 'dn' : 'mu'}">${df > 0 ? '▲' : df < 0 ? '▼' : '='} ${df ? Math.abs(df) + '%' : ''}</small></b></div>`; }).join('')}</div>`;
 }
+function musLoad() {
+  const lim = Date.now() - 7 * 864e5, load = {};
+  for (const s0 of sessions()) { if ((s0.ts || 0) < lim) continue; for (const e of s0.entries || []) { const n = (e.sets || []).length; if (!n) continue; const k = kbFor(e.nome); if (k) { k.p.forEach(id => load[id] = (load[id] || 0) + n); k.s.forEach(id => load[id] = (load[id] || 0) + n * .5); } else groupsOf(e.nome).forEach(g => Object.keys(MUS).filter(id => MUS[id][2] === g).forEach(id => load[id] = (load[id] || 0) + n * .5)); } }
+  return load;
+}
 function muscleLoad() {
   const lim = Date.now() - 7 * 864e5, load = {}, last = {};
   for (const s of sessions()) { if ((s.ts || 0) < lim) continue; for (const e of s.entries || []) { const g = groupsOf(e.nome), n = (e.sets || []).length; g.forEach((k, j) => { load[k] = (load[k] || 0) + (j === 0 ? n : n * .5); last[k] = Math.max(last[k] || 0, s.ts || 0); }); } }
@@ -1648,7 +1837,7 @@ function mapaCard() {
   const back = body(130) + R2('trapezio', '<path d="M178 36 L190 31 L202 36 L196 52 L184 52 Z"/>') + R2('ombros', '<ellipse cx="166" cy="46" rx="9" ry="8"/><ellipse cx="214" cy="46" rx="9" ry="8"/>') + R2('costas', '<path d="M173 54 L207 54 L203 96 L190 104 L177 96 Z"/>') + R2('triceps', '<ellipse cx="158" cy="68" rx="6" ry="13"/><ellipse cx="222" cy="68" rx="6" ry="13"/>') + R2('gluteos', '<ellipse cx="180" cy="120" rx="10" ry="9"/><ellipse cx="200" cy="120" rx="10" ry="9"/>') + R2('posterior', '<ellipse cx="178.5" cy="155" rx="8" ry="22"/><ellipse cx="201.5" cy="155" rx="8" ry="22"/>') + R2('panturrilha', '<ellipse cx="178.5" cy="205" rx="7" ry="16"/><ellipse cx="201.5" cy="205" rx="7" ry="16"/>');
   const list = GRP.filter(g => g[0] !== 'cardio').map(g => { const v = load[g[0]] || 0, h = last[g[0]] ? (Date.now() - last[g[0]]) / 36e5 : 999; return { k: g[0], n: g[1], v, st: !v ? 'Sem treino na semana' : h < 48 ? `Recuperando (${h < 1 ? "treinado agora" : "há " + Math.round(h) + "h"})` : 'Pronto para treinar' }; });
   return `<div class="card"><h3>Mapa muscular</h3><p class="mu sm" style="margin-bottom:8px">Séries dos últimos 7 dias. Quanto mais aceso, mais treinado.</p>
-    <svg class="mapa" viewBox="0 0 250 245" role="img" aria-label="Mapa dos músculos treinados">${front}${back}<text x="60" y="244" text-anchor="middle">Frente</text><text x="190" y="244" text-anchor="middle">Costas</text></svg>
+    <div class="atlas">${anatSVG({ load: musLoad() })}</div>
     <div class="mlist">${list.map(x => `<div><i style="opacity:${Math.max(.15, op(x.k))}"></i><b>${x.n}</b><span>${fmt(x.v, 1)} séries · ${x.st}</span></div>`).join('')}</div></div>`;
 }
 
@@ -2047,32 +2236,36 @@ function openDemo(name, opts = {}) {
   const mv = movementFor(name);
   demoPick = opts.pick || null;
   $('#demoT').textContent = name || 'Movimento';
-  $('#demoB').innerHTML = `<div class="dstage"><span class="corner a"></span><span class="corner b"></span>${demoSVG(name)}</div>
-    ${mv.m ? `<span class="lbl">Músculos alvo</span><p style="margin:4px 0 10px;font-weight:600">${esc(mv.m)}</p>` : ''}
+  const kb = kbFor(name);
+  $('#demoB').innerHTML = `${kb ? `<div class="dtabs"><button class="on" data-act="dtab" data-t="ex">Execução</button><button data-act="dtab" data-t="an">Anatomia e dicas</button></div>` : ''}<div class="dpane" data-p="an" hidden>${fichaHTML(name)}</div><div class="dpane" data-p="ex"><div class="dstage"><span class="corner a"></span><span class="corner b"></span>${demoSVG(name)}</div>
+    ${kb ? `<div class="mini-loc">${anatSVG({ p: kb.p, s: kb.s, mini: true })}<div><span class="lbl">Músculos alvo</span><p style="margin:4px 0 0;font-weight:600">${esc(kb.p.map(id => MUS[id][1]).join(', '))}</p>${kb.s.length ? `<p class="mu sm">Auxiliares: ${esc(kb.s.map(id => MUS[id][1]).join(', '))}</p>` : ''}<p class="sm" style="margin-top:6px;color:var(--ice)">${esc(kb.r)}</p></div></div>` : mv.m ? `<span class="lbl">Músculos alvo</span><p style="margin:4px 0 10px;font-weight:600">${esc(mv.m)}</p>` : ''}
     ${opts.plan ? `<span class="tag hot">Plano: ${esc(opts.plan)}</span>` : ''}
     <span class="lbl" style="display:block;margin-top:12px">${mv.generic ? 'Aviso' : 'Execução'}</span>
     <ol class="cues">${mv.c.map(c => `<li>${esc(c)}</li>`).join('')}</ol>
     <a class="btn ice wide" style="margin-bottom:6px" href="https://www.youtube.com/results?search_query=${encodeURIComponent((name || '') + ' execução correta')}" target="_blank" rel="noopener">${ICON.play} Ver vídeos da execução no YouTube</a>
-    <p class="sm mu" style="margin-bottom:12px">A animação é um guia rápido. Confira a técnica nos vídeos e com o seu personal.</p>
+    <p class="sm mu" style="margin-bottom:12px">A animação é um guia rápido. Confira a técnica nos vídeos e com o seu personal.</p></div>
     ${demoPick ? `<button class="btn hot wide" data-act="pickuse">Usar este exercício</button>` : `<button class="btn wide" data-act="democlose">Voltar</button>`}`;
   const ov = $('#demo'); ov.hidden = false;
   mountDemos($('#demoB'));
   buzz(8);
 }
 function closeDemo() { $('#demo').hidden = true; $('#demoB').innerHTML = ''; demoPick = null; }
-let libPick = null;
+let libPick = null, LIBDRAW = null;
 function openLib(pick) {
   libPick = pick || null;
   const names = [...new Set([...EXS, ...workouts().flatMap(w => (w.ex || []).map(x => x.nome))])];
+  let cap = '', qq = '';
   const draw = q => {
-    const n = norm(q || '');
-    const list = names.filter(x => !n || norm(x).includes(n));
-    $('#libList').innerHTML = list.length ? list.map(x => `<button class="li" data-act="libitem" data-ex="${esc(x)}">${demoSVG(x, 1)}<b>${esc(x)}</b><span>${esc(movementFor(x).m || 'Sem animação específica')}</span></button>`).join('') : `<p class="mu">Nada encontrado. ${pick ? `<button class="link" data-act="libtyped">Usar “${esc(q)}” mesmo assim</button>` : ''}</p>`;
+    if (q != null) qq = q;
+    const n = norm(qq);
+    const list = names.filter(x => (!n || norm(x).includes(n)) && (!cap || capOf(x) === cap));
+    $('#libCaps').innerHTML = [['', 'Todos'], ...CAPS].map(c => `<button class="chip2 ${cap === c[0] ? 'on' : ''}" data-act="libcap" data-c="${c[0]}">${esc(c[1])}</button>`).join('');
+    $('#libList').innerHTML = list.length ? list.map(x => { const k = kbFor(x); return `<button class="li" data-act="libitem" data-ex="${esc(x)}">${demoSVG(x, 1)}${k ? `<i class="loc">${anatSVG({ p: k.p, s: k.s, mini: true })}</i>` : ''}<b>${esc(x)}</b><span>${esc(k ? k.p.map(id => MUS[id][1]).join(' · ') : movementFor(x).m || 'Sem animação específica')}</span></button>`; }).join('') : `<p class="mu">Nada encontrado. ${pick ? `<button class="link" data-act="libtyped">Usar “${esc(q)}” mesmo assim</button>` : ''}</p>`;
     mountDemos($('#libList'));
   };
   $('#libT').textContent = pick ? 'Escolha o exercício' : 'Arsenal de movimentos';
-  $('#libB').innerHTML = `<p class="lead">${pick ? 'Veja o movimento e toque para usar no treino.' : 'Toque em um movimento para ver a execução em detalhes.'}</p><input id="libQ" placeholder="Buscar exercício" autocomplete="off" style="margin-bottom:12px"><div class="lib" id="libList"></div>`;
-  $('#lib').hidden = false; draw('');
+  $('#libB').innerHTML = `<p class="lead">${pick ? 'Veja o movimento e toque para usar no treino.' : 'Toque em um movimento para ver a execução em detalhes.'}</p><input id="libQ" placeholder="Buscar exercício" autocomplete="off" style="margin-bottom:8px"><div class="chips" id="libCaps"></div><div class="lib" id="libList"></div>`;
+  $('#lib').hidden = false; draw(''); LIBDRAW = c => { cap = c; draw(); };
   $('#libQ').oninput = e => draw(e.target.value);
 }
 function closeLib() { $('#lib').hidden = true; $('#libB').innerHTML = ''; libPick = null; }
@@ -2371,6 +2564,10 @@ const ACT = {
   tab: b => go(b.dataset.t),
   new: () => openBuilder(),
   config: () => openConfig(),
+  atlas: () => openAtlas(),
+  libcap: b => { if (LIBDRAW) LIBDRAW(b.dataset.c); },
+  dtab: b => { const box = b.closest('#demoB'); box.querySelectorAll('.dtabs button').forEach(x => x.classList.toggle('on', x === b)); box.querySelectorAll('.dpane').forEach(x => x.hidden = x.dataset.p !== b.dataset.t); box.scrollTop = 0; box.closest('.sh') && (box.closest('.sh').scrollTop = 0); buzz(6); },
+  mus: b => { const box = document.querySelector('#demoB #musInfo'); if (!box) return; box.innerHTML = musInfoHTML(b.dataset.mu); document.querySelectorAll('#demoB .anat path[data-mu]').forEach(x => x.classList.toggle('pick', x.dataset.mu === b.dataset.mu)); buzz(6); },
   rpe: async b => { const s0 = S.items.get(b.dataset.id); if (!s0) return; await put({ ...s0, rpe: +b.dataset.v }, true); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.v <= +b.dataset.v)); $('#rpeTxt').textContent = `Esforço ${b.dataset.v}/10 registrado.`; buzz(10); },
   ordem: async () => { const d = dkey(); await put({ id: 'od-' + d, kind: 'od', date: d, done: true }); buzz([30, 40, 30]); toast('Ordem do dia cumprida!'); },
   strava: () => { if (!AUTH) { toast('Entre na sua conta do app primeiro (Base › Conta)'); return; } location.href = API_URL + '/strava/connect?t=' + encodeURIComponent(AUTH.token); },
