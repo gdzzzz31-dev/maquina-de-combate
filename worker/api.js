@@ -25,6 +25,9 @@ export class Store extends DurableObject {
         }
         return J([...(await st.list({ prefix: 'i:' })).values()]);
       }
+      case '/kv/get': return J((await st.get('k:' + b.k)) ?? null);
+      case '/kv/set': await st.put('k:' + b.k, b.v); return J({ ok: true });
+      case '/kv/del': await st.delete('k:' + b.k); return J({ ok: true });
       case '/rank/put': await st.put('p:' + b.u, b); return J({ ok: true });
       case '/rank/list': return J([...(await st.list({ prefix: 'p:' })).values()].map(({ r, ...x }) => x));
       case '/rank/get': return J((await st.get('p:' + url.searchParams.get('u'))) || null);
@@ -70,6 +73,7 @@ export default {
       }
       if (path === '/ai' && req.method === 'POST') return ai(req, env, json);
       if (path === '/foto' && req.method === 'GET') return foto(url, json);
+      if (path.startsWith('/strava/')) return strava(path.slice(8), req, url, env, json, cors);
       return json({ error: 'not_found' }, 404);
     } catch (e) {
       return json({ error: 'server', detail: String(e && e.message || e).slice(0, 160) }, 500);
@@ -93,8 +97,8 @@ async function hmac(env, msg) {
   return b64u(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
 }
 async function makeToken(env, u) { const exp = Date.now() + 180 * 86400e3, p = `${u}.${exp}`; return `${p}.${await hmac(env, p)}`; }
-async function auth(req, env) {
-  const t = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''), parts = t.split('.');
+async function auth(req, env, tok) {
+  const t = tok || (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''), parts = t.split('.');
   if (parts.length !== 3 || !(+parts[1] > Date.now())) return null;
   return parts[2] === await hmac(env, `${parts[0]}.${parts[1]}`) ? parts[0] : null;
 }
@@ -179,4 +183,82 @@ async function foto(url, json) {
   const body = out;
   await cache.put(key, new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=604800' } }));
   return json(body);
+}
+
+/* ---------- Strava ---------- */
+const APP_URL = 'https://gdzzzz31-dev.github.io/maquina-de-combate/';
+const kvGet = (env, name, k) => call(env, name, '/kv/get', { k });
+const kvSet = (env, name, k, v) => call(env, name, '/kv/set', { k, v });
+const html = (t, body) => new Response(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t}</title><style>body{margin:0;background:#090b0e;color:#eef1f4;font:16px/1.5 system-ui,sans-serif;padding:24px;max-width:520px;margin:auto}h1{font-size:24px}input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;margin:6px 0 14px;background:#07090b;color:#eef1f4;border:1px solid #2c343e;border-radius:4px}button,a.b{display:block;text-align:center;width:100%;padding:14px;font-size:16px;font-weight:700;background:#e3262e;color:#fff;border:0;border-radius:4px;text-decoration:none}p{color:#b9c7d6}</style></head><body>${body}</body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+const escH = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function stravaToken(env, u) {
+  const cfg = await kvGet(env, 'cfg', 'strava'), t = await kvGet(env, 'u:' + u, 'strava');
+  if (!cfg || !t) return null;
+  if (t.expires_at * 1000 > Date.now() + 120000) return t;
+  const r = await fetch('https://www.strava.com/oauth/token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client_id: cfg.id, client_secret: cfg.secret, grant_type: 'refresh_token', refresh_token: t.refresh_token }) });
+  if (!r.ok) return null;
+  const j = await r.json(), nt = { ...t, access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at };
+  await kvSet(env, 'u:' + u, 'strava', nt); return nt;
+}
+const TIPO = { Run: 'corrida', TrailRun: 'corrida', VirtualRun: 'corrida', Walk: 'caminhada', Hike: 'caminhada', Ride: 'pedal', MountainBikeRide: 'pedal', GravelRide: 'pedal', EBikeRide: 'pedal', VirtualRide: 'pedal' };
+async function strava(sub, req, url, env, json, cors) {
+  const cfg = await kvGet(env, 'cfg', 'strava');
+  if (sub === 'setup') {
+    if (req.method === 'GET') {
+      if (url.searchParams.get('k') !== env.STRAVA_SETUP) return html('Acesso negado', '<h1>Link inválido</h1>');
+      return html('Configurar Strava', `<h1>Ligar o Strava ao Máquina de Combate</h1><p>${cfg ? 'Já existe uma configuração. Salvar de novo substitui.' : 'Cole aqui os dados do app que você criou em strava.com/settings/api.'}</p><form method="post"><input type="hidden" name="k" value="${escH(url.searchParams.get('k'))}"><label>Client ID</label><input name="id" inputmode="numeric" required><label>Client Secret</label><input name="secret" type="password" required autocomplete="off"><button>Salvar</button></form>`);
+    }
+    const f = await req.formData();
+    if (f.get('k') !== env.STRAVA_SETUP) return html('Acesso negado', '<h1>Link inválido</h1>');
+    const id = String(f.get('id') || '').trim(), secret = String(f.get('secret') || '').trim();
+    if (!/^\d{3,12}$/.test(id) || !/^[0-9a-f]{20,64}$/i.test(secret)) return html('Dados inválidos', '<h1>Confira os dados</h1><p>O Client ID tem só números e o Client Secret é um código de letras e números. Volte e tente de novo.</p>');
+    await kvSet(env, 'cfg', 'strava', { id, secret });
+    return html('Pronto', `<h1>Strava configurado</h1><p>Agora abra o app, vá em Campo e toque em Conectar com o Strava.</p><a class="b" href="${APP_URL}#campo">Abrir o app</a>`);
+  }
+  if (sub === 'connect') {
+    const u = await auth(req, env, url.searchParams.get('t') || '');
+    if (!u) return html('Entre no app', '<h1>Entre na sua conta do app primeiro</h1>');
+    if (!cfg) return html('Strava ainda não ativado', '<h1>O Strava ainda não foi ativado neste app</h1>');
+    const exp = Date.now() + 600000, st = `${u}.${exp}.${await hmac(env, 'strava.' + u + '.' + exp)}`;
+    const q = new URLSearchParams({ client_id: cfg.id, redirect_uri: url.origin + '/strava/callback', response_type: 'code', approval_prompt: 'auto', scope: 'read,activity:read', state: st });
+    return Response.redirect('https://www.strava.com/oauth/mobile/authorize?' + q, 302);
+  }
+  if (sub === 'callback') {
+    const [u, exp, sig] = String(url.searchParams.get('state') || '').split('.');
+    if (!u || !(+exp > Date.now()) || sig !== await hmac(env, 'strava.' + u + '.' + exp)) return html('Erro', '<h1>Link expirado. Tente conectar de novo pelo app.</h1>');
+    if (url.searchParams.get('error') || !url.searchParams.get('code')) return Response.redirect(APP_URL + '?strava=negado#campo', 302);
+    if (!/activity:read/.test(url.searchParams.get('scope') || '')) return Response.redirect(APP_URL + '?strava=semperm#campo', 302);
+    const r = await fetch('https://www.strava.com/oauth/token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client_id: cfg.id, client_secret: cfg.secret, code: url.searchParams.get('code'), grant_type: 'authorization_code' }) });
+    if (!r.ok) return Response.redirect(APP_URL + '?strava=erro#campo', 302);
+    const j = await r.json();
+    await kvSet(env, 'u:' + u, 'strava', { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at, athlete: { id: j.athlete && j.athlete.id, nome: [j.athlete && j.athlete.firstname, j.athlete && j.athlete.lastname].filter(Boolean).join(' ') } });
+    return Response.redirect(APP_URL + '?strava=ok#campo', 302);
+  }
+  const u = await auth(req, env); if (!u) return json({ error: 'sem_login' }, 401);
+  if (sub === 'status') { const t = await kvGet(env, 'u:' + u, 'strava'); return json({ ativo: !!cfg, conectado: !!t, atleta: t ? t.athlete : null }); }
+  if (sub === 'disconnect' && req.method === 'POST') {
+    const t = await stravaToken(env, u);
+    if (t) await fetch('https://www.strava.com/oauth/deauthorize', { method: 'POST', headers: { Authorization: 'Bearer ' + t.access_token } }).catch(() => {});
+    await call(env, 'u:' + u, '/kv/del', { k: 'strava' }); return json({ ok: true });
+  }
+  if (sub === 'sync' && req.method === 'POST') {
+    const t = await stravaToken(env, u); if (!t) return json({ error: 'nao_conectado' }, 400);
+    const b = await body(req, 10000), after = Math.max(0, Math.floor((+b.after || 0) / 1000)), skip = new Set((Array.isArray(b.ja) ? b.ja : []).map(String));
+    const r = await fetch(`https://www.strava.com/api/v3/athlete/activities?after=${after}&per_page=30`, { headers: { Authorization: 'Bearer ' + t.access_token } });
+    if (r.status === 429) return json({ error: 'limite_strava' }, 429);
+    if (!r.ok) return json({ error: 'strava_' + r.status }, 502);
+    const list = (await r.json()).filter(a => TIPO[a.sport_type || a.type] && !skip.has(String(a.id)) && !a.manual).slice(0, 12);
+    const out = [];
+    for (const a of list) {
+      const sr = await fetch(`https://www.strava.com/api/v3/activities/${a.id}/streams?keys=latlng,time&key_by_type=true`, { headers: { Authorization: 'Bearer ' + t.access_token } });
+      if (!sr.ok) continue;
+      const st = await sr.json(), ll = (st.latlng && st.latlng.data) || [], tm = (st.time && st.time.data) || [], t0 = Date.parse(a.start_date);
+      if (ll.length < 2 || tm.length !== ll.length) continue;
+      const step = Math.max(1, Math.ceil(ll.length / 4000));
+      const idx = []; for (let i = 0; i < ll.length; i += step) idx.push(i); if (idx[idx.length - 1] !== ll.length - 1) idx.push(ll.length - 1);
+      out.push({ id: String(a.id), nome: String(a.name || '').slice(0, 80), tipo: TIPO[a.sport_type || a.type], start: t0, pts: idx.map(i => [+(+ll[i][0]).toFixed(6), +(+ll[i][1]).toFixed(6), t0 + tm[i] * 1000]) });
+    }
+    return json({ atividades: out });
+  }
+  return json({ error: 'not_found' }, 404);
 }
