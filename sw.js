@@ -1,6 +1,6 @@
-const V = 'mdc-v14';
+const V = 'mdc-v15';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'mech.webp', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
-  ...Array.from({ length: 15 }, (_, i) => 'robots/r' + i + '.webp'),
+  ...Array.from({ length: 15 }, (_, i) => 'robots/r' + i + '.webp'), 'anat/front.webp', 'anat/front_g.webp', 'anat/back.webp', 'anat/back_g.webp',
   'idols/arnold.webp', 'idols/ronnie.webp', 'idols/dorian.webp', 'idols/cutler.webp', 'idols/cbum.webp', 'idols/holland.webp', 'idols/hemsworth.webp', 'idols/jackman.webp', 'idols/cavill.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));

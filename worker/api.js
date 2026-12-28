@@ -47,7 +47,7 @@ const obj = (env, name) => env.STORE.get(env.STORE.idFromName(name));
 const call = async (env, name, path, data) => (await obj(env, name).fetch('https://do' + path, data === undefined ? {} : { method: 'POST', body: JSON.stringify(data) })).json();
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const origin = req.headers.get('Origin') || '';
     const cors = {
       'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0],
@@ -73,6 +73,7 @@ export default {
       }
       if (path === '/ai' && req.method === 'POST') return ai(req, env, json);
       if (path === '/foto' && req.method === 'GET') return foto(url, json);
+      if (path === '/img' && req.method === 'GET') return img(url, req, ctx);
       if (path.startsWith('/strava/')) return strava(path.slice(8), req, url, env, json, cors);
       return json({ error: 'not_found' }, 404);
     } catch (e) {
@@ -154,8 +155,7 @@ async function ai(req, env, json) {
   const content = img ? [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url: `data:${/^image\/(jpeg|png|webp)$/.test(img.type) ? img.type : 'image/jpeg'};base64,${img.data}` } }] : prompt;
   const sys = 'Você responde somente com JSON válido, sem texto antes ou depois e sem blocos de código. Escreva em português do Brasil.';
   let out;
-  try { out = await env.AI.run(img ? VISION_MODEL : TEXT_MODEL, { messages: [{ role: 'system', content: sys }, { role: 'user', content }], max_tokens: 2500, temperature: 0.2 }); }
-  catch (e) { return json({ error: 'upstream' }, 502); }
+  for (let t = 0; t < 2 && !out; t++) { try { out = await env.AI.run(img ? VISION_MODEL : TEXT_MODEL, { messages: [{ role: 'system', content: sys }, { role: 'user', content }], max_tokens: 2500, temperature: 0.2 }); } catch (e) { if (t) return json({ error: 'upstream', detail: String(e && e.message || e).slice(0, 160) }, 502); } }
   let text = typeof out?.response === 'string' ? out.response : (out?.response ? JSON.stringify(out.response) : (out?.choices?.[0]?.message?.content || ''));
   text = String(text).replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
   const inc = await call(env, 'limits', '/count', { day, keys, inc: true });
@@ -261,4 +261,19 @@ async function strava(sub, req, url, env, json, cors) {
     return json({ atividades: out });
   }
   return json({ error: 'not_found' }, 404);
+}
+
+/* ---------- proxy de imagem da Wikimedia (com cache) ---------- */
+async function img(url, req, ctx) {
+  const u = url.searchParams.get('u') || '';
+  if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/[a-z]+\/thumb\/[^?#]+\.(jpe?g|png|webp)$/i.test(u)) return new Response('bad', { status: 400 });
+  const key = new Request('https://cache.mdc/img?u=' + encodeURIComponent(u)), cache = caches.default;
+  let r = await cache.match(key);
+  if (!r) {
+    let up = await fetch(u.replace('://upload.', '://thumb.'), { headers: { 'User-Agent': 'MaquinaDeCombate/1.0 (https://gdzzzz31-dev.github.io/maquina-de-combate/)' } });
+    if (!up.ok || !/^image\//.test(up.headers.get('content-type') || '')) return new Response('upstream', { status: 502 });
+    r = new Response(up.body, { headers: { 'content-type': up.headers.get('content-type'), 'cache-control': 'public, max-age=2592000', 'access-control-allow-origin': '*' } });
+    ctx && ctx.waitUntil ? ctx.waitUntil(cache.put(key, r.clone())) : await cache.put(key, r.clone());
+  }
+  return r;
 }

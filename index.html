@@ -288,7 +288,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .dossie i.c{position:absolute;z-index:2;width:14px;height:14px;border:2px solid var(--hot)}
 .dossie i.c1{top:10px;left:10px;border-right:0;border-bottom:0}.dossie i.c2{bottom:10px;right:10px;border-left:0;border-top:0}
 .dossie .serial{position:absolute;z-index:2;left:12px;bottom:12px;font:13px/1 var(--fh);color:#fff;background:rgba(0,0,0,.65);padding:4px 6px;letter-spacing:.06em}
-.dossie .stamp2{position:absolute;z-index:2;right:10px;top:16px;max-width:78%;font:13px/1.1 var(--fh);color:#ff5b55;border:2px solid var(--hot);padding:4px 6px;transform:rotate(7deg);background:rgba(0,0,0,.45);text-align:center}
+.dossie img.rem{filter:grayscale(1) contrast(1.12) brightness(.95)}.dossie .stamp2.lg{font-size:10px;max-width:66%}.dossie .stamp2{position:absolute;z-index:2;right:10px;top:16px;max-width:78%;font:13px/1.1 var(--fh);color:#ff5b55;border:2px solid var(--hot);padding:4px 6px;transform:rotate(7deg);background:rgba(0,0,0,.45);text-align:center}
 .idol:hover .dossie img,.idol:focus-visible .dossie img{filter:grayscale(.15) contrast(1.1) brightness(.95)}
 .idol{padding:12px 12px 14px}
 .idol b{margin-top:4px}
@@ -419,7 +419,7 @@ nav.tabs button{font-size:13px;letter-spacing:-.01em}
 .pwr{font:600 13px var(--fu);color:#fc4c02}
 .anat{width:100%;display:block}.anat .base{fill:#181d23;stroke:#262d35;stroke-width:1.2}
 .anat path[data-mu]{stroke:#07090b;stroke-width:1.1;stroke-linejoin:round;transition:opacity .2s}
-.anat path.on{filter:drop-shadow(0 0 3px var(--hot))}.anat path.sec{opacity:.5}.anat path.pick{stroke:#fff;stroke-width:2}
+.anat path.hit{fill:transparent;stroke:none;-webkit-tap-highlight-color:transparent}.anat path.hit.pick{fill:rgba(255,255,255,.07);stroke:#fff;stroke-width:3;stroke-dasharray:8 7}.anat text{font-size:34px!important}.anat path.sec{opacity:.5}.anat path.pick{stroke:#fff;stroke-width:2}
 .anat.tap path[data-mu]{cursor:pointer}.anat .ln{fill:none;stroke:#07090b;stroke-width:1.2;opacity:.8}.anat text{fill:var(--mu);font:600 13px var(--fu);letter-spacing:.08em;text-transform:uppercase}
 .atlas{max-width:380px;margin:0 auto;background:radial-gradient(ellipse at 50% 45%,rgba(227,38,46,.10),transparent 65%)}
 .alvo{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center}.alvo-fig{background:#07090b;padding:4px;border:1px solid var(--ln)}
@@ -480,6 +480,12 @@ nav.tabs button{font-size:13px;letter-spacing:-.01em}
 .fx-go{min-height:58px;font-size:18px;margin:14px 0 10px}
 .swap{margin:10px 0;padding:12px;background:#0d1115;border:1px solid var(--ice)}
 #rest small{display:block;font-size:12px;color:var(--mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isearch{position:relative}.isearch svg{position:absolute;left:12px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mu);pointer-events:none}.isearch input{padding-left:42px;min-height:50px;font-size:16px}
+.chip2 small{opacity:.7;font-weight:700;margin-left:2px}
+.idol.ok .dossie::after{content:"DESAFIO OK";position:absolute;right:6px;bottom:30px;font:700 11px var(--fu);letter-spacing:.1em;padding:3px 6px;background:var(--ok);color:#03120a;transform:rotate(-6deg)}
+.desafio{border-left:3px solid #d9a21b}.desafio.feito{border-left-color:var(--ok)}
+.aiask{border-left:3px solid var(--hot)}
+.idia{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;color:var(--ink);border-left:3px solid #d9a21b}.idia-f .dossie{margin:0}.idia-f .stamp2,.idia-f .serial{display:none}
 claude-share{--claude-color:#eef1f4;--claude-background:#1b2027;--claude-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.fly{display:none}#boot{display:none}}
 </style>
@@ -499,6 +505,8 @@ claude-share{--claude-color:#eef1f4;--claude-background:#1b2027;--claude-radius:
     <pattern id="fibD" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="5" style="fill:var(--hot)"/><path d="M1 0V5" stroke="#000" stroke-opacity=".32" stroke-width=".8"/><path d="M3.5 0V5" stroke="#fff" stroke-opacity=".12" stroke-width=".5"/></pattern>
     <pattern id="fibD2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="5" height="5" style="fill:var(--hot)"/><path d="M1 0V5" stroke="#000" stroke-opacity=".32" stroke-width=".8"/><path d="M3.5 0V5" stroke="#fff" stroke-opacity=".12" stroke-width=".5"/></pattern>
     <pattern id="fibG" width="4" height="6" patternUnits="userSpaceOnUse"><rect width="4" height="6" fill="#2a313a"/><path d="M1 0V6" stroke="#000" stroke-opacity=".25" stroke-width=".7"/></pattern>
+    <filter id="mblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="mglow" x="-8%" y="-8%" width="116%" height="116%"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" type="matrix" values="1.5 0 0 0 .15  0 .25 0 0 0  0 0 .25 0 0  0 0 0 1.3 0" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <linearGradient id="medG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#d9a21b"/><stop offset="1" stop-color="#8a5a00"/></linearGradient>
     <radialGradient id="gSpec"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -1011,6 +1019,231 @@ const IDOLS = [
       { nome: 'Aço funcional', foco: 'Corpo todo · Condicionamento', ex: [E('Levantamento terra',5,'5',180),E('Agachamento frontal',4,'6',150),E('Kettlebell swing',4,'20',60),E('Barra fixa',4,'máx',90),E('Caminhada do fazendeiro',4,'40 m',90),E('Remo ergômetro',4,'250 m',90)] }
     ] }
 ];
+const IDOLS_MAIS = [
+  { id: 'rock', cat: 'ator', nome: 'Dwayne “The Rock” Johnson', curto: 'The Rock', tag: 'Ator · ex-WWE', estilo: 'Volume alto, cardio em jejum de manhã',
+    bio: 'Ex-astro da luta livre e um dos atores mais bem pagos do mundo. Divulga treinos às 4h da manhã, com cardio antes e muito volume com cargas moderadas.',
+    des: 'Treinar antes das 7h da manhã em 3 dias da mesma semana',
+    rotinas: [
+      { nome: 'Costas', foco: 'Costas · Bíceps', ex: [E('Barra fixa',4,'máx',90),E('Puxada frente',4,'12',60),E('Remada unilateral com halter',4,'12',60),E('Remada baixa no cabo',4,'12',60),E('Pullover com halter',3,'12',60),E('Rosca martelo',3,'12',60)] },
+      { nome: 'Pernas', foco: 'Quadríceps · Posterior · Panturrilha', ex: [E('Leg press',4,'20-25',90),E('Agachamento hack',4,'12',90),E('Passada',3,'20 passos',60),E('Cadeira extensora',3,'15',60),E('Mesa flexora',4,'12',60),E('Panturrilha em pé',4,'15-20',45)] },
+      { nome: 'Peito e ombros', foco: 'Peito · Ombros · Tríceps', ex: [E('Supino inclinado com halteres',4,'10-12',90),E('Supino reto com halteres',3,'12',90),E('Crossover no cabo',3,'15',60),E('Desenvolvimento com halteres',4,'12',90),E('Elevação lateral',4,'15',45),E('Tríceps corda',3,'15',45)] }
+    ] },
+  { id: 'momoa', cat: 'ator', nome: 'Jason Momoa', curto: 'Momoa', tag: 'Aquaman', estilo: 'Força funcional e escalada',
+    bio: 'Prefere treinar ao ar livre: escalada, surfe e muita barra fixa. Para Aquaman juntou musculação pesada com exercícios funcionais.',
+    des: 'Fazer 50 barras fixas num mesmo treino (pode dividir em séries)',
+    rotinas: [
+      { nome: 'Puxar e escalar', foco: 'Costas · Antebraço · Core', ex: [E('Barra fixa',5,'máx',90),E('Remada curvada',4,'8-10',90),E('Rosca martelo',3,'12',60),E('Elevação de pernas',4,'12',60),E('Prancha',3,'60s',45)] },
+      { nome: 'Empurrar', foco: 'Peito · Ombros · Tríceps', ex: [E('Supino reto com barra',4,'8',120),E('Desenvolvimento militar',4,'8',120),E('Paralelas (mergulho)',3,'máx',90),E('Flexão de braço',3,'20',60),E('Tríceps testa',3,'10',60)] }
+    ] },
+  { id: 'mbj', cat: 'ator', nome: 'Michael B. Jordan', curto: 'Michael B.', tag: 'Creed', estilo: 'Treino de boxeador e hipertrofia',
+    bio: 'Para viver Adonis Creed juntou treinos de boxe, condicionamento intenso e musculação dividida por grupos, com dieta controlada.',
+    des: 'Fazer 5 rounds de 3 minutos de corda ou sombra sem parar',
+    rotinas: [
+      { nome: 'Peito e tríceps', foco: 'Peito · Tríceps', ex: [E('Supino reto com barra',4,'8-10',90),E('Supino inclinado com halteres',4,'10',90),E('Crucifixo com halteres',3,'12',60),E('Flexão de braço',3,'máx',60),E('Tríceps corda',4,'12',45)] },
+      { nome: 'Condicionamento de lutador', foco: 'Cardio · Core', ex: [E('Pular corda',5,'3 min',60),E('Burpee',4,'15',60),E('Abdominal supra',4,'20',30),E('Prancha',3,'60s',30),E('Agachamento livre',3,'20',60)] }
+    ] },
+  { id: 'evans', cat: 'ator', nome: 'Chris Evans', curto: 'Evans', tag: 'Capitão América', estilo: 'Básicos pesados e ginástica',
+    bio: 'Ganhou massa para viver Steve Rogers com exercícios compostos pesados (agachamento, terra, supino) e movimentos de ginástica.',
+    des: 'Fazer 100 flexões num treino',
+    rotinas: [
+      { nome: 'Peito e costas', foco: 'Peito · Costas', ex: [E('Supino reto com barra',5,'5',150),E('Barra fixa',5,'8',120),E('Supino inclinado com halteres',4,'8',90),E('Remada curvada',4,'8',90),E('Flexão de braço',3,'máx',60)] },
+      { nome: 'Pernas e ombros', foco: 'Pernas · Ombros', ex: [E('Agachamento livre',5,'5',180),E('Levantamento terra',3,'5',180),E('Desenvolvimento militar',4,'6',120),E('Elevação lateral',3,'12',45),E('Afundo',3,'10',60)] }
+    ] },
+  { id: 'efron', cat: 'ator', nome: 'Zac Efron', curto: 'Efron', tag: 'Baywatch', estilo: 'Circuitos e superséries',
+    bio: 'Para Baywatch treinou em circuitos com superséries e pouco descanso, chegando a um percentual de gordura muito baixo.',
+    des: 'Completar o circuito inteiro 3 vezes com no máximo 60 s de descanso',
+    rotinas: [
+      { nome: 'Circuito superior', foco: 'Peito · Costas · Braços', ex: [E('Supino reto com halteres',4,'10',30),E('Remada unilateral com halter',4,'10',30),E('Desenvolvimento com halteres',4,'10',30),E('Rosca direta com barra',3,'12',30),E('Tríceps pulley',3,'12',30),E('Paralelas (mergulho)',3,'máx',60)] },
+      { nome: 'Circuito inferior e core', foco: 'Pernas · Abdômen', ex: [E('Agachamento livre',4,'12',30),E('Afundo',3,'12',30),E('Stiff',3,'12',30),E('Elevação de pernas',4,'15',30),E('Abdominal oblíquo',3,'20',30),E('Burpee',3,'15',60)] }
+    ] },
+  { id: 'stallone', cat: 'ator', nome: 'Sylvester Stallone', curto: 'Stallone', tag: 'Rocky · Rambo', estilo: 'Volume alto e treino de boxe',
+    bio: 'Criador de Rocky e Rambo. Treinava pesado duas vezes ao dia nos anos 80, com foco em definição e muito trabalho de abdômen.',
+    des: 'Fazer 200 abdominais num dia',
+    rotinas: [
+      { nome: 'Peito, ombros e braços', foco: 'Peito · Ombros · Braços', ex: [E('Supino inclinado com halteres',4,'10',90),E('Supino reto com barra',4,'8',90),E('Crucifixo com halteres',3,'12',60),E('Desenvolvimento com halteres',4,'10',90),E('Rosca alternada',3,'10',60),E('Tríceps testa',3,'10',60)] },
+      { nome: 'Rocky: força e abdômen', foco: 'Corpo todo · Core', ex: [E('Barra fixa',4,'máx',90),E('Flexão de braço',4,'25',60),E('Agachamento livre',4,'15',90),E('Abdominal supra',5,'25',30),E('Elevação de pernas',4,'15',30),E('Pular corda',3,'3 min',60)] }
+    ] },
+  { id: 'vandamme', cat: 'ator', nome: 'Jean-Claude Van Damme', curto: 'Van Damme', tag: 'Músculos de Bruxelas', estilo: 'Artes marciais e flexibilidade',
+    bio: 'Campeão de caratê antes do cinema, famoso pelos espacates. Mistura musculação clássica com muita mobilidade e chutes.',
+    des: 'Alongar o corpo inteiro por 20 minutos em 5 dias seguidos',
+    rotinas: [
+      { nome: 'Pernas de lutador', foco: 'Quadríceps · Glúteos · Adutores', ex: [E('Agachamento livre',4,'10',90),E('Agachamento sumô',3,'12',60),E('Cadeira extensora',3,'15',45),E('Cadeira abdutora',3,'15',45),E('Cadeira adutora',3,'15',45),E('Panturrilha em pé',4,'20',30)] },
+      { nome: 'Tronco', foco: 'Peito · Costas · Ombros', ex: [E('Supino reto com barra',4,'8-10',90),E('Barra fixa',4,'máx',90),E('Desenvolvimento militar',4,'8-10',90),E('Remada baixa no cabo',3,'12',60),E('Abdominal supra',4,'20',30)] }
+    ] },
+  { id: 'brucelee', cat: 'luta', nome: 'Bruce Lee', curto: 'Bruce Lee', tag: 'Lenda das artes marciais', estilo: 'Força relativa, antebraço e abdômen',
+    bio: 'Criador do Jeet Kune Do. Era obcecado por abdômen e antebraços e treinava força com o peso do corpo, halteres e muita corrida.',
+    des: 'Segurar a prancha por 3 minutos',
+    rotinas: [
+      { nome: 'Abdômen e antebraço', foco: 'Abdômen · Antebraço', ex: [E('Abdominal supra',4,'20',30),E('Elevação de pernas',4,'15',30),E('Abdominal oblíquo',3,'20',30),E('Rosca punho',4,'15',30),E('Rosca inversa',3,'12',45),E('Prancha',3,'60s',30)] },
+      { nome: 'Força geral', foco: 'Corpo todo', ex: [E('Flexão de braço',4,'25',60),E('Barra fixa',3,'máx',90),E('Agachamento livre',3,'12',90),E('Desenvolvimento militar',3,'8',90),E('Rosca direta com barra',3,'8',60),E('Corrida na esteira',1,'20 min',0)] }
+    ] },
+  { id: 'pitt', cat: 'ator', nome: 'Brad Pitt', curto: 'Pitt', tag: 'Clube da Luta', estilo: 'Corpo seco, repetições altas',
+    bio: 'Para Clube da Luta buscou um físico seco e definido: musculação em divisão por grupos, repetições altas e cardio.',
+    des: 'Fazer 45 minutos de cardio em 3 dias da mesma semana',
+    rotinas: [
+      { nome: 'Peito e costas', foco: 'Peito · Costas', ex: [E('Supino inclinado com halteres',3,'15',60),E('Supino reto com barra',3,'12',60),E('Crucifixo com halteres',3,'15',45),E('Puxada frente',3,'15',60),E('Remada baixa no cabo',3,'15',60)] },
+      { nome: 'Ombros e braços', foco: 'Ombros · Braços', ex: [E('Desenvolvimento com halteres',3,'12',60),E('Elevação lateral',3,'15',45),E('Rosca direta com barra',3,'12',45),E('Tríceps pulley',3,'15',45),E('Abdominal supra',3,'25',30)] }
+    ] },
+  { id: 'gyllenhaal', cat: 'ator', nome: 'Jake Gyllenhaal', curto: 'Gyllenhaal', tag: 'Nocaute (Southpaw)', estilo: 'Treino de boxeador, duas vezes ao dia',
+    bio: 'Para viver um boxeador treinou como um: sessões duplas de boxe, corrida e circuitos com o peso do corpo.',
+    des: 'Fazer 2.000 polichinelos ou saltos de corda num dia',
+    rotinas: [
+      { nome: 'Circuito do boxeador', foco: 'Cardio · Core', ex: [E('Pular corda',6,'3 min',60),E('Burpee',4,'15',45),E('Flexão de braço',4,'20',45),E('Abdominal supra',4,'30',30),E('Prancha',3,'60s',30)] },
+      { nome: 'Força para o soco', foco: 'Corpo todo', ex: [E('Agachamento livre',4,'10',90),E('Barra fixa',4,'máx',90),E('Supino reto com halteres',4,'10',90),E('Remada curvada',3,'10',90),E('Abdominal oblíquo',3,'20',30)] }
+    ] },
+  { id: 'wahlberg', cat: 'ator', nome: 'Mark Wahlberg', curto: 'Wahlberg', tag: 'Rotina das 4h da manhã', estilo: 'Disciplina extrema, treino cedo',
+    bio: 'Ficou famoso pela agenda que acorda antes das 4h para treinar. Divide o treino por grupos com volume moderado e muito cardio.',
+    des: 'Treinar antes das 6h da manhã',
+    rotinas: [
+      { nome: 'Peito e tríceps', foco: 'Peito · Tríceps', ex: [E('Supino reto com barra',4,'8-10',90),E('Supino inclinado com halteres',3,'10',90),E('Crossover no cabo',3,'15',45),E('Paralelas (mergulho)',3,'máx',60),E('Tríceps corda',3,'12',45)] },
+      { nome: 'Costas e bíceps', foco: 'Costas · Bíceps', ex: [E('Barra fixa',4,'máx',90),E('Remada curvada',4,'8-10',90),E('Puxada frente',3,'12',60),E('Rosca direta com barra',3,'10',60),E('Rosca martelo',3,'12',45)] }
+    ] },
+  { id: 'zane', cat: 'fisic', nome: 'Frank Zane', curto: 'Zane', tag: '3× Mr. Olympia', estilo: 'Estética, simetria e controle',
+    bio: 'Venceu Arnold em 1968 e foi Mr. Olympia de 1977 a 1979. Treinava pela estética: cargas moderadas, execução perfeita e cintura fina.',
+    des: 'Fazer um treino inteiro com 3 segundos na descida de cada repetição',
+    rotinas: [
+      { nome: 'Puxar', foco: 'Costas · Bíceps', ex: [E('Puxada frente',4,'8-10',75),E('Remada baixa no cabo',4,'8-10',75),E('Pullover com halter',3,'12',60),E('Rosca concentrada',3,'10',45),E('Rosca alternada',3,'10',45)] },
+      { nome: 'Empurrar', foco: 'Peito · Ombros · Tríceps', ex: [E('Supino inclinado com halteres',4,'8-10',75),E('Crucifixo com halteres',3,'10',60),E('Elevação lateral',4,'10',45),E('Tríceps francês',3,'10',45),E('Abdominal infra',4,'25',30)] },
+      { nome: 'Pernas', foco: 'Pernas', ex: [E('Agachamento frontal',4,'8-10',120),E('Cadeira extensora',3,'12',45),E('Mesa flexora',3,'12',45),E('Panturrilha em pé',4,'15',30)] }
+    ] },
+  { id: 'haney', cat: 'fisic', nome: 'Lee Haney', curto: 'Haney', tag: '8× Mr. Olympia', estilo: '“Estimular, não aniquilar”',
+    bio: 'Oito títulos seguidos do Mr. Olympia (1984–1991). Defendia treinar pesado sem destruir o músculo, dando tempo de recuperar.',
+    des: 'Completar 4 semanas seguidas de treino sem faltar',
+    rotinas: [
+      { nome: 'Costas e ombros', foco: 'Costas · Ombros', ex: [E('Barra fixa',4,'8-10',90),E('Remada curvada',4,'8-10',90),E('Remada cavalinho',3,'10',90),E('Desenvolvimento militar',4,'8-10',90),E('Elevação lateral',3,'12',45)] },
+      { nome: 'Peito e braços', foco: 'Peito · Bíceps · Tríceps', ex: [E('Supino inclinado com halteres',4,'8-10',90),E('Supino reto com barra',4,'8-10',90),E('Crucifixo com halteres',3,'10',60),E('Rosca direta com barra',3,'8-10',60),E('Tríceps testa',3,'8-10',60)] }
+    ] },
+  { id: 'heath', cat: 'fisic', nome: 'Phil Heath', curto: 'Phil Heath', tag: '7× Mr. Olympia', estilo: 'Volume alto e “bombeamento” (FST-7)',
+    bio: 'Mr. Olympia de 2011 a 2017. Ficou conhecido por terminar cada grupo com 7 séries curtas e descanso mínimo para encher o músculo.',
+    des: 'Fazer 7 séries de um exercício com só 30 s de descanso',
+    rotinas: [
+      { nome: 'Braços', foco: 'Bíceps · Tríceps', ex: [E('Rosca direta com barra',4,'8-12',60),E('Rosca alternada',3,'10',60),E('Rosca Scott',3,'10',60),E('Tríceps testa',4,'10',60),E('Tríceps corda',7,'10-12',30,'Finalizador FST-7')] },
+      { nome: 'Peito', foco: 'Peito', ex: [E('Supino inclinado com halteres',4,'8-10',90),E('Supino reto com barra',4,'8-10',90),E('Peck deck',3,'12',60),E('Crossover no cabo',7,'10-12',30,'Finalizador FST-7')] }
+    ] },
+  { id: 'kai', cat: 'fisic', nome: 'Kai Greene', curto: 'Kai Greene', tag: '3× Arnold Classic', estilo: 'Conexão mente-músculo',
+    bio: 'Um dos fisiculturistas mais carismáticos dos anos 2010. Treina lento, com contrações longas e foco total no músculo trabalhado.',
+    des: 'Fazer um treino sem olhar o celular entre as séries',
+    rotinas: [
+      { nome: 'Pernas', foco: 'Quadríceps · Posterior', ex: [E('Cadeira extensora',4,'15-20',60),E('Agachamento livre',4,'10-12',120),E('Leg press',4,'15',90),E('Mesa flexora',4,'12',60),E('Stiff',3,'10',90)] },
+      { nome: 'Ombros e trapézio', foco: 'Ombros · Trapézio', ex: [E('Desenvolvimento com halteres',4,'10-12',90),E('Elevação lateral',4,'12-15',45),E('Crucifixo inverso',4,'12-15',45),E('Encolhimento',4,'12',60)] }
+    ] },
+  { id: 'dino', cat: 'fisic', nome: 'Ramon Dino', curto: 'Ramon Dino', tag: 'Classic Physique · Brasil', estilo: 'Volume alto e cardio diário',
+    bio: 'Fisiculturista acreano, um dos maiores nomes do Classic Physique. Mostra nas redes treinos longos, pesados e muito cardio.',
+    des: 'Fazer 30 minutos de cardio depois do treino de pernas',
+    rotinas: [
+      { nome: 'Costas', foco: 'Costas · Bíceps', ex: [E('Puxada frente',4,'10-12',75),E('Remada curvada',4,'8-10',90),E('Remada unilateral com halter',3,'10',75),E('Puxada pegada fechada',3,'12',60),E('Pullover com halter',3,'12',60),E('Rosca alternada',3,'12',45)] },
+      { nome: 'Pernas', foco: 'Quadríceps · Glúteos · Posterior', ex: [E('Agachamento livre',4,'8-10',150),E('Leg press',4,'12-15',90),E('Agachamento búlgaro',3,'10',90),E('Cadeira extensora',3,'15',45),E('Mesa flexora',4,'12',60),E('Panturrilha sentado',4,'15',30)] }
+    ] },
+  { id: 'ramy', cat: 'fisic', nome: 'Big Ramy', curto: 'Big Ramy', tag: '2× Mr. Olympia', estilo: 'Massa extrema, cargas pesadas',
+    bio: 'O egípcio Mamdouh Elssbiay venceu o Mr. Olympia em 2020 e 2021. Famoso pelo tamanho e por treinos pesados de volume moderado.',
+    des: 'Levantar 5 toneladas num único treino',
+    rotinas: [
+      { nome: 'Peito', foco: 'Peito · Tríceps', ex: [E('Supino inclinado com halteres',4,'8-10',120),E('Supino reto com barra',4,'6-8',150),E('Peck deck',3,'12',60),E('Paralelas (mergulho)',3,'10',90)] },
+      { nome: 'Costas', foco: 'Costas', ex: [E('Levantamento terra',3,'6-8',180),E('Remada curvada',4,'8',120),E('Puxada frente',4,'10',90),E('Remada baixa no cabo',3,'10',90)] }
+    ] },
+  { id: 'poatan', cat: 'luta', nome: 'Alex Pereira', curto: 'Poatan', tag: 'Campeão do UFC em 2 categorias', estilo: 'Força explosiva e condicionamento',
+    bio: 'Brasileiro campeão de kickboxing e do UFC nos médios e meio-pesados. Seus treinos misturam força, potência e muito trabalho de luta.',
+    des: 'Fazer 5 rounds de 5 minutos de sombra ou saco de pancada',
+    rotinas: [
+      { nome: 'Força do lutador', foco: 'Corpo todo', ex: [E('Levantamento terra',4,'5',150),E('Agachamento frontal',4,'6',120),E('Barra fixa',4,'máx',90),E('Desenvolvimento militar',3,'6',90),E('Abdominal oblíquo',3,'20',30)] },
+      { nome: 'Potência e cardio', foco: 'Cardio · Core · Pernas', ex: [E('Burpee',5,'12',45),E('Pular corda',5,'3 min',60),E('Afundo',3,'12',60),E('Prancha',3,'60s',30),E('Elevação de pernas',3,'15',30)] }
+    ] },
+  { id: 'anderson', cat: 'luta', nome: 'Anderson Silva', curto: 'Spider', tag: 'Lenda do UFC', estilo: 'Agilidade, mobilidade e reflexo',
+    bio: 'Dono do reinado mais longo do cinturão dos médios do UFC. Treina com foco em mobilidade, explosão e resistência, sem excesso de carga.',
+    des: 'Fazer 100 agachamentos e 100 flexões no mesmo dia',
+    rotinas: [
+      { nome: 'Funcional do Spider', foco: 'Corpo todo · Core', ex: [E('Agachamento livre',4,'15',60),E('Flexão de braço',4,'20',60),E('Barra fixa',3,'máx',90),E('Afundo',3,'12',60),E('Abdominal supra',4,'25',30),E('Prancha',3,'60s',30)] },
+      { nome: 'Cardio de luta', foco: 'Cardio', ex: [E('Pular corda',5,'3 min',60),E('Burpee',4,'15',45),E('Corrida na esteira',1,'20 min',0)] }
+    ] },
+  { id: 'mcgregor', cat: 'luta', nome: 'Conor McGregor', curto: 'McGregor', tag: 'Campeão duplo do UFC', estilo: 'Movimento natural e mobilidade',
+    bio: 'Primeiro a ter dois cinturões do UFC ao mesmo tempo. Popularizou um treino baseado em movimento, mobilidade e peso do corpo.',
+    des: 'Fazer 20 minutos de mobilidade antes do treino em 3 dias seguidos',
+    rotinas: [
+      { nome: 'Movimento', foco: 'Corpo todo', ex: [E('Agachamento livre',4,'15',60),E('Flexão de braço',4,'20',60),E('Barra fixa',4,'máx',90),E('Paralelas (mergulho)',3,'máx',90),E('Prancha',3,'60s',30)] },
+      { nome: 'Força e explosão', foco: 'Pernas · Core', ex: [E('Levantamento terra',3,'5',150),E('Agachamento búlgaro',3,'8',90),E('Burpee',4,'10',60),E('Abdominal oblíquo',3,'20',30)] }
+    ] },
+  { id: 'gsp', cat: 'luta', nome: 'Georges St-Pierre', curto: 'GSP', tag: 'Ex-campeão do UFC', estilo: 'Ginástica e atletismo',
+    bio: 'Campeão dos meio-médios e dos médios. Treinava com ginastas e velocistas para ganhar força, explosão e controle do corpo.',
+    des: 'Segurar 30 segundos em L (pernas estendidas) nas paralelas ou no chão',
+    rotinas: [
+      { nome: 'Ginástica', foco: 'Costas · Core · Ombros', ex: [E('Barra fixa',5,'máx',90),E('Paralelas (mergulho)',4,'máx',90),E('Elevação de pernas',4,'12',60),E('Flexão de braço',4,'20',45),E('Prancha',3,'60s',30)] },
+      { nome: 'Explosão', foco: 'Pernas · Cardio', ex: [E('Agachamento frontal',4,'5',150),E('Afundo',3,'10',60),E('Burpee',4,'12',45),E('Corrida na esteira',6,'30s forte',90)] }
+    ] },
+  { id: 'tyson', cat: 'luta', nome: 'Mike Tyson', curto: 'Tyson', tag: 'Campeão mundial dos pesados', estilo: 'Peso do corpo em volume enorme',
+    bio: 'O mais jovem campeão mundial dos pesos-pesados. Nos anos 80 contava treinar com centenas de agachamentos, flexões e abdominais por dia.',
+    des: 'Fazer 500 agachamentos livres num dia',
+    rotinas: [
+      { nome: 'Calistenia de Tyson', foco: 'Corpo todo', ex: [E('Agachamento livre',5,'50',60),E('Flexão de braço',5,'30',60),E('Paralelas (mergulho)',5,'20',60),E('Abdominal supra',5,'40',30),E('Encolhimento',3,'15',45)] },
+      { nome: 'Boxeador', foco: 'Cardio · Core', ex: [E('Pular corda',6,'3 min',60),E('Burpee',4,'15',45),E('Abdominal oblíquo',4,'25',30),E('Corrida na esteira',1,'30 min',0)] }
+    ] },
+  { id: 'dobronx', cat: 'luta', nome: 'Charles Oliveira', curto: 'do Bronx', tag: 'Ex-campeão peso-leve do UFC', estilo: 'Resistência e força na pegada',
+    bio: 'Brasileiro com mais finalizações na história do UFC. Treina resistência, força de pegada e muito jiu-jítsu.',
+    des: 'Ficar pendurado na barra fixa por 90 segundos',
+    rotinas: [
+      { nome: 'Pegada e puxada', foco: 'Costas · Antebraço', ex: [E('Barra fixa',5,'máx',90),E('Remada curvada',4,'8',90),E('Rosca martelo',3,'12',60),E('Rosca punho',3,'15',45),E('Levantamento terra',3,'5',150)] },
+      { nome: 'Core de jiu-jítsu', foco: 'Abdômen · Quadril', ex: [E('Elevação pélvica',4,'12',60),E('Elevação de pernas',4,'15',45),E('Abdominal oblíquo',4,'20',30),E('Prancha',3,'60s',30),E('Burpee',3,'12',45)] }
+    ] },
+  { id: 'cr7', cat: 'atleta', nome: 'Cristiano Ronaldo', curto: 'CR7', tag: '5 Bolas de Ouro', estilo: 'Explosão, core e recuperação',
+    bio: 'Um dos maiores atletas da história do futebol, famoso pela disciplina. Treina explosão de pernas, core forte e cuida muito da recuperação.',
+    des: 'Fazer 10 tiros de 30 metros em velocidade máxima',
+    rotinas: [
+      { nome: 'Pernas explosivas', foco: 'Pernas · Glúteos', ex: [E('Agachamento livre',4,'6-8',120),E('Agachamento búlgaro',3,'8',90),E('Mesa flexora',3,'12',60),E('Panturrilha em pé',4,'15',30),E('Corrida na esteira',8,'20s forte',60)] },
+      { nome: 'Core de atleta', foco: 'Abdômen · Oblíquos', ex: [E('Abdominal supra',4,'20',30),E('Abdominal oblíquo',4,'20',30),E('Elevação de pernas',3,'15',30),E('Prancha',3,'60s',30),E('Flexão de braço',3,'20',45)] }
+    ] },
+  { id: 'bolt', cat: 'atleta', nome: 'Usain Bolt', curto: 'Bolt', tag: 'Recordista dos 100 e 200 m', estilo: 'Velocidade, potência e core',
+    bio: 'O homem mais rápido da história. Sua preparação juntava tiros curtos, saltos, força de pernas e muito trabalho de core.',
+    des: 'Fazer 6 tiros de 60 metros com descanso completo',
+    rotinas: [
+      { nome: 'Potência de velocista', foco: 'Pernas · Glúteos', ex: [E('Agachamento livre',4,'5',150),E('Afundo',3,'8',90),E('Elevação pélvica',4,'10',60),E('Mesa flexora',3,'10',60),E('Panturrilha em pé',4,'12',45)] },
+      { nome: 'Core e mobilidade', foco: 'Abdômen · Lombar', ex: [E('Prancha',4,'45s',30),E('Elevação de pernas',3,'15',30),E('Abdominal oblíquo',3,'20',30),E('Hiperextensão lombar',3,'12',45)] }
+    ] },
+  { id: 'lebron', cat: 'atleta', nome: 'LeBron James', curto: 'LeBron', tag: '4× campeão da NBA', estilo: 'Força funcional e longevidade',
+    bio: 'Um dos maiores jogadores de basquete. Segue jogando em alto nível depois dos 40 com treino de força, mobilidade e recuperação.',
+    des: 'Fazer 15 minutos de alongamento depois de todos os treinos da semana',
+    rotinas: [
+      { nome: 'Força de quadra', foco: 'Pernas · Core', ex: [E('Agachamento frontal',4,'6',120),E('Afundo',3,'10',60),E('Elevação pélvica',3,'12',60),E('Panturrilha em pé',4,'15',30),E('Prancha',3,'60s',30)] },
+      { nome: 'Superior', foco: 'Peito · Costas · Ombros', ex: [E('Supino reto com halteres',4,'8',90),E('Barra fixa',4,'máx',90),E('Desenvolvimento com halteres',3,'10',75),E('Remada baixa no cabo',3,'12',60)] }
+    ] },
+  { id: 'goggins', cat: 'atleta', nome: 'David Goggins', curto: 'Goggins', tag: 'Ex-Navy SEAL · ultramaratonista', estilo: 'Resistência mental extrema',
+    bio: 'Ex-SEAL da Marinha americana e ultramaratonista. Já bateu o recorde de mais barras fixas em 24 horas. Seu lema: ninguém vai carregar as pedras por você.',
+    des: 'Correr 4 km a cada 4 horas, 3 vezes no mesmo dia',
+    rotinas: [
+      { nome: 'Barras sem fim', foco: 'Costas · Braços', ex: [E('Barra fixa',10,'máx',90),E('Flexão de braço',5,'25',60),E('Paralelas (mergulho)',4,'máx',60),E('Prancha',3,'90s',30)] },
+      { nome: 'Corrida e resistência', foco: 'Cardio · Pernas', ex: [E('Corrida na esteira',1,'40 min',0),E('Agachamento livre',4,'25',60),E('Afundo',3,'20',60),E('Burpee',4,'15',45)] }
+    ] },
+  { id: 'froning', cat: 'atleta', nome: 'Rich Froning', curto: 'Froning', tag: '4× o mais preparado do mundo', estilo: 'CrossFit: força + condicionamento',
+    bio: 'Venceu os CrossFit Games quatro vezes seguidas no individual (2011–2014). Mistura levantamentos pesados com circuitos intensos.',
+    des: 'Fazer o circuito “Cindy”: 20 minutos de 5 barras, 10 flexões e 15 agachamentos',
+    rotinas: [
+      { nome: 'Força', foco: 'Corpo todo', ex: [E('Agachamento livre',5,'5',150),E('Levantamento terra',5,'3',180),E('Desenvolvimento militar',4,'5',120),E('Barra fixa',4,'máx',90)] },
+      { nome: 'Metcon', foco: 'Cardio · Corpo todo', ex: [E('Burpee',5,'15',30),E('Barra fixa',5,'10',30),E('Flexão de braço',5,'15',30),E('Agachamento livre',5,'20',30),E('Pular corda',5,'1 min',30)] }
+    ] },
+  { id: 'gracyanne', cat: 'fisic', nome: 'Gracyanne Barbosa', curto: 'Gracyanne', tag: 'Musa fitness do Brasil', estilo: 'Pernas e glúteos com volume alto',
+    bio: 'Uma das mulheres mais conhecidas do fitness brasileiro. Mostra treinos longos de pernas e glúteos e uma rotina rígida de dieta.',
+    des: 'Fazer 100 agachamentos sumô num treino',
+    rotinas: [
+      { nome: 'Glúteos', foco: 'Glúteos · Posterior', ex: [E('Elevação pélvica',5,'12',90),E('Agachamento sumô',4,'12',90),E('Glúteo na polia',4,'15',45),E('Cadeira abdutora',4,'20',45),E('Stiff',4,'12',90)] },
+      { nome: 'Quadríceps', foco: 'Quadríceps · Panturrilha', ex: [E('Agachamento livre',5,'10',120),E('Leg press',4,'15',90),E('Afundo',4,'12',60),E('Cadeira extensora',4,'15',45),E('Panturrilha em pé',4,'20',30)] }
+    ] },
+  { id: 'rousey', cat: 'luta', nome: 'Ronda Rousey', curto: 'Rousey', tag: 'Primeira campeã do UFC', estilo: 'Judô, força e explosão',
+    bio: 'Medalhista olímpica no judô e primeira campeã feminina do UFC. Treinava força de pegada, quadril explosivo e muito condicionamento.',
+    des: 'Fazer 10 minutos de burpees com 1 por vez a cada 15 segundos',
+    rotinas: [
+      { nome: 'Força de judoca', foco: 'Costas · Quadril · Pegada', ex: [E('Levantamento terra',4,'5',150),E('Barra fixa',4,'máx',90),E('Remada curvada',4,'8',90),E('Elevação pélvica',3,'12',60),E('Rosca martelo',3,'12',45)] },
+      { nome: 'Condicionamento', foco: 'Cardio · Core', ex: [E('Burpee',5,'12',45),E('Pular corda',5,'2 min',45),E('Agachamento livre',4,'20',45),E('Abdominal oblíquo',4,'20',30),E('Prancha',3,'60s',30)] }
+    ] }
+];
+const IDFOTO = {"rock":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Dwayne_Johnson-1809_%28cropped%29.jpg/500px-Dwayne_Johnson-1809_%28cropped%29.jpg","titulo":"Dwayne Johnson","url":"https://pt.wikipedia.org/wiki/Dwayne_Johnson"},"momoa":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Jason_Momoa_by_Gage_Skidmore_2.jpg/500px-Jason_Momoa_by_Gage_Skidmore_2.jpg","titulo":"Jason Momoa","url":"https://pt.wikipedia.org/wiki/Jason_Momoa"},"mbj":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Michael_B_Jordan_-_Sinners_%28cropped%29.jpg/500px-Michael_B_Jordan_-_Sinners_%28cropped%29.jpg","titulo":"Michael B. Jordan","url":"https://pt.wikipedia.org/wiki/Michael_B._Jordan"},"evans":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chris_Evans_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg/500px-Chris_Evans_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg","titulo":"Chris Evans","url":"https://pt.wikipedia.org/wiki/Chris_Evans"},"efron":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Zac_Efron_at_the_Baywatch_Red_Carpet_Premiere_Sydney_Australia.jpg/500px-Zac_Efron_at_the_Baywatch_Red_Carpet_Premiere_Sydney_Australia.jpg","titulo":"Zac Efron","url":"https://en.wikipedia.org/wiki/Zac_Efron"},"stallone":{"img":"https://upload.wikimedia.org/wikipedia/commons/1/12/P20251206DT-0472_%283x4_cropped_on_Stallone_with_moderate_headroom%29.jpg","titulo":"Sylvester Stallone","url":"https://pt.wikipedia.org/wiki/Sylvester_Stallone"},"vandamme":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Jean-Claude_Van_Damme_2012.jpg/500px-Jean-Claude_Van_Damme_2012.jpg","titulo":"Jean-Claude Van Damme","url":"https://pt.wikipedia.org/wiki/Jean-Claude_Van_Damme"},"brucelee":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Bruce_Lee_1973.jpg/500px-Bruce_Lee_1973.jpg","titulo":"Bruce Lee","url":"https://pt.wikipedia.org/wiki/Bruce_Lee"},"pitt":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Brad_Pitt-69858.jpg/500px-Brad_Pitt-69858.jpg","titulo":"Brad Pitt","url":"https://pt.wikipedia.org/wiki/Brad_Pitt"},"gyllenhaal":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/JakeGyllenhaal-byPhilipRomano.jpg/500px-JakeGyllenhaal-byPhilipRomano.jpg","titulo":"Jake Gyllenhaal","url":"https://pt.wikipedia.org/wiki/Jake_Gyllenhaal"},"wahlberg":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Mark_Wahlberg_2021.jpg/500px-Mark_Wahlberg_2021.jpg","titulo":"Mark Wahlberg","url":"https://pt.wikipedia.org/wiki/Mark_Wahlberg"},"zane":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Frank_Zane_2011_Shankbone.JPG/500px-Frank_Zane_2011_Shankbone.JPG","titulo":"Frank Zane","url":"https://pt.wikipedia.org/wiki/Frank_Zane"},"haney":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Lee_Haney_2014_2.jpg/500px-Lee_Haney_2014_2.jpg","titulo":"Lee Haney","url":"https://en.wikipedia.org/wiki/Lee_Haney"},"heath":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Phil_Heath.JPG/500px-Phil_Heath.JPG","titulo":"Phil Heath","url":"https://pt.wikipedia.org/wiki/Phil_Heath"},"kai":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kai_greene_arnold_classic.jpg/500px-Kai_greene_arnold_classic.jpg","titulo":"Kai Greene","url":"https://pt.wikipedia.org/wiki/Kai_Greene"},"dino":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Ramon-rocha-queiroz.jpg/500px-Ramon-rocha-queiroz.jpg","titulo":"Ramon Dino","url":"https://pt.wikipedia.org/wiki/Ramon_Dino"},"ramy":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Big_Ramy2.png/500px-Big_Ramy2.png","titulo":"Mamdouh Elssbiay","url":"https://pt.wikipedia.org/wiki/Mamdouh_Elssbiay"},"poatan":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Freedom_250_press_conference_at_the_Lincoln_Memorial_on_June_12%2C_2026_-_26%28cropped%29.jpg/500px-Freedom_250_press_conference_at_the_Lincoln_Memorial_on_June_12%2C_2026_-_26%28cropped%29.jpg","titulo":"Alex Poatan","url":"https://pt.wikipedia.org/wiki/Alex_Poatan"},"anderson":{"img":"https://upload.wikimedia.org/wikipedia/commons/a/a2/Anderson_Silva.png","titulo":"Anderson Silva","url":"https://pt.wikipedia.org/wiki/Anderson_Silva"},"mcgregor":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Conor_McGregor_2025.jpeg/500px-Conor_McGregor_2025.jpeg","titulo":"Conor McGregor","url":"https://pt.wikipedia.org/wiki/Conor_McGregor"},"gsp":{"img":"https://upload.wikimedia.org/wikipedia/commons/9/95/Georges_St-Pierre.png","titulo":"Georges St. Pierre","url":"https://pt.wikipedia.org/wiki/Georges_St._Pierre"},"tyson":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Mike_Tyson_Photo_Op_GalaxyCon_Austin_2023.jpg/500px-Mike_Tyson_Photo_Op_GalaxyCon_Austin_2023.jpg","titulo":"Mike Tyson","url":"https://pt.wikipedia.org/wiki/Mike_Tyson"},"dobronx":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Charles_do_Bronxs_%28cropped%29.jpg/500px-Charles_do_Bronxs_%28cropped%29.jpg","titulo":"Charles Oliveira","url":"https://pt.wikipedia.org/wiki/Charles_Oliveira"},"cr7":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/500px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg","titulo":"Cristiano Ronaldo","url":"https://pt.wikipedia.org/wiki/Cristiano_Ronaldo"},"bolt":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Usain_Bolt_Rio_100m_final_2016k.jpg/500px-Usain_Bolt_Rio_100m_final_2016k.jpg","titulo":"Usain Bolt","url":"https://pt.wikipedia.org/wiki/Usain_Bolt"},"lebron":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/LeBron_James_%2851959977144%29_%28cropped2%29.jpg/500px-LeBron_James_%2851959977144%29_%28cropped2%29.jpg","titulo":"LeBron James","url":"https://pt.wikipedia.org/wiki/LeBron_James"},"goggins":{"img":"https://upload.wikimedia.org/wikipedia/commons/e/e3/DavidGogginsMay08.jpg","titulo":"David Goggins","url":"https://pt.wikipedia.org/wiki/David_Goggins"},"gracyanne":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Gracyanne_Barbosa_-_Mesacast_BBB_2025.png/500px-Gracyanne_Barbosa_-_Mesacast_BBB_2025.png","titulo":"Gracyanne Barbosa","url":"https://pt.wikipedia.org/wiki/Gracyanne_Barbosa"},"rousey":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Rousey_HOF_2018_%28cropped%29.jpg/500px-Rousey_HOF_2018_%28cropped%29.jpg","titulo":"Ronda Rousey","url":"https://pt.wikipedia.org/wiki/Ronda_Rousey"}};
+IDOLS_MAIS.forEach(d => { if (IDFOTO[d.id]) d.foto = IDFOTO[d.id]; });
+{ const C = { arnold: 'fisic', ronnie: 'fisic', dorian: 'fisic', cutler: 'fisic', cbum: 'fisic', holland: 'ator', hemsworth: 'ator', jackman: 'ator', cavill: 'ator' };
+  const D = { arnold: 'Treinar duas vezes no mesmo dia', ronnie: 'Agachar o seu peso corporal por 10 repetições', dorian: 'Levar uma série de cada exercício até a falha total', cutler: 'Treinar 5 dias na mesma semana', cbum: 'Andar 10 mil passos por dia durante uma semana', holland: 'Fazer 3 rounds de 10 burpees e 10 barras fixas', hemsworth: 'Fazer 20 minutos de treino com o peso do corpo sem parar', jackman: 'Levantar no terra 1,5 vez o seu peso corporal', cavill: 'Fazer 5 séries de 5 no agachamento livre' };
+  IDOLS.forEach(d => { d.cat = C[d.id] || 'ator'; d.des = D[d.id] || ''; }); }
+IDOLS.push(...IDOLS_MAIS);
+const ICATS = [['', 'Todos'], ['fisic', 'Fisiculturistas'], ['ator', 'Atores'], ['luta', 'Lutadores'], ['atleta', 'Atletas'], ['meus', 'Meus']];
+const idolCfg = () => S.items.get('idolcfg') || { id: 'idolcfg', kind: 'ic', hidden: [], done: [] };
+const customIdols = () => all('id').sort((a, b) => (b.created || 0) - (a.created || 0));
+function idolList() { const h = new Set(idolCfg().hidden || []); return [...customIdols(), ...IDOLS.filter(d => !h.has(d.id))]; }
+const findIdol = id => customIdols().find(d => d.id === id) || IDOLS.find(d => d.id === id);
 const initials = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
 const mono = (n, hot) => `<svg class="mono" viewBox="0 0 54 60" aria-hidden="true"><polygon points="27,2 52,15 52,45 27,58 2,45 2,15" fill="${hot ? '#e3262e' : '#1b2027'}" stroke="${hot ? '#ff5b55' : '#b9c7d6'}" stroke-width="2"/><polygon points="27,9 46,19 46,41 27,51 8,41 8,19" fill="none" stroke="${hot ? '#fff' : '#b9c7d6'}" stroke-opacity=".35"/><text x="27" y="37" text-anchor="middle" font-family="Black Ops One, Impact" font-size="19" fill="#fff">${esc(initials(n))}</text></svg>`;
 
@@ -1263,6 +1496,7 @@ function viewBase() {
     <div class="rings">${ring(wk.length, PREFS.metaSem || 4, 'Treinos semana', `${wk.length}/${PREFS.metaSem || 4}`)}${ring(aguaDoc().ml || 0, aguaMeta(), 'Água', fmt((aguaDoc().ml || 0) / 1000, 1) + ' L', 'ice')}${ring(ordemHoje().done ? 1 : 0, 1, 'Ordem do dia', ordemHoje().done ? 'OK' : '0/1', 'gold')}</div>
     <div class="week" style="margin-top:14px">${days}</div></div>
   ${ordemCard()}
+  ${idolDiaCard()}
   ${alvoCard()}
   ${ultimoCard(ss)}
   ${proxCard(r, ss)}
@@ -1288,17 +1522,27 @@ function viewTreinos() {
   <button class="atlascta" data-act="atlas"><span class="ac-fig">${anatSVG({ p: ['peit', 'delt', 'bic', 'abd', 'quad'], s: ['obl', 'antb', 'serr'], view: 'f', mini: true })}</span><span><small>Novo</small><b>Atlas anatômico</b><em>Cada músculo: nome, função e os melhores exercícios.</em></span>${ICON.chev || ''}</button>
   ${ws.length ? ws.map(wCard).join('') : `<div class="card empty">${SHEETART}<h3>Nenhum treino ainda</h3><p class="mu" style="margin:6px 0 14px">Tire uma foto da ficha (vale até escrita à mão) e o app monta o treino para você.</p><div class="row" style="justify-content:center"><button class="btn hot" data-act="plans">${ICON.grid} Planos prontos</button><button class="btn" data-act="scan">${ICON.cam} Escanear ficha</button></div></div>`}`;
 }
-function viewIdolos() {
-  return `<h2>Ídolos</h2><p class="lead">Rotinas que lendas do fisiculturismo e atores contaram em livros, revistas e entrevistas. Copie para o seu arsenal e ajuste as cargas ao seu nível.</p>
-  <div class="idols">${IDOLS.map((d, i) => `<button class="idol" data-act="idol" data-i="${i}">${dossie(d, i)}<b>${esc(d.nome)}</b><span>${esc(d.estilo)}</span></button>`).join('')}</div>
-  ${S.sample ? `<div class="card"><h3>Outro ídolo</h3><p class="mu sm" style="margin:4px 0 10px">Digite um nome (atleta, ator, lutador) e a IA monta a rotina com base no que foi divulgado publicamente.</p>
-    <form id="idolForm" class="row"><input id="idolQ" placeholder="Ex.: Frank Zane, Jason Momoa, Ramon Dino" autocomplete="off" style="flex:1 1 200px"><button class="btn hot" type="submit">Buscar</button></form><div id="idolOut"></div></div>` : ''}
-  <p class="note">São versões aproximadas do que foi publicado, não programas oficiais. Respeite seus limites e, se puder, mostre ao seu personal.</p>
-  <details class="card"><summary>Créditos das fotos</summary><div class="credit">${IDOLS.filter(d => CREDITS[d.id]).map(d => `<p style="margin:6px 0">${esc(d.nome)}: foto de ${esc(CREDITS[d.id].a)}, ${esc(CREDITS[d.id].l)}, via <a href="${esc(CREDITS[d.id].u)}" target="_blank" rel="noopener">Wikimedia Commons</a>. Imagem convertida para preto e branco.</p>`).join('')}</div></details>`;
+function idolGrid() {
+  const q = norm(S.idq || ''), cat = S.icat || '', cfg = idolCfg(), done = new Set(cfg.done || []);
+  const list = idolList().filter(d => (!cat || (cat === 'meus' ? d.kind === 'id' : d.cat === cat)) && (!q || norm([d.nome, d.curto, d.tag, d.estilo].join(' ')).includes(q)));
+  const raw = (S.idq || '').trim();
+  return (list.length ? `<div class="idols">${list.map((d, i) => `<button class="idol ${done.has(d.id) ? 'ok' : ''}" data-act="idol" data-id="${esc(d.id)}">${dossie(d, i)}<b>${esc(d.nome)}</b><span>${esc(d.estilo)}</span>${d.kind === 'id' ? '<span class="tag hot" style="margin-top:6px">Adicionado por você</span>' : ''}</button>`).join('')}</div>` : `<p class="mu" style="margin:6px 0 12px">Nenhum ídolo da lista com esse nome.</p>`)
+    + (raw.length > 1 && S.sample ? `<div class="card aiask"><p class="sm">${list.length ? 'Não é nenhum desses?' : 'Não está na lista?'} A IA procura a rotina pública de <b>${esc(raw)}</b> e coloca na sua lista.</p><button class="btn hot wide" data-act="idai" style="margin-top:10px">Buscar “${esc(raw.slice(0, 30))}” com IA</button><div id="idolOut"></div></div>` : '');
 }
+function viewIdolos() {
+  const cfg = idolCfg(), hid = (cfg.hidden || []).length, all0 = idolList(), dn = all0.filter(d => (cfg.done || []).includes(d.id)).length;
+  return `<h2>Ídolos</h2><p class="lead">Rotinas que lendas do fisiculturismo, atores, lutadores e atletas contaram em livros, revistas e entrevistas. Cada um tem um desafio para você cumprir.</p>
+  <div class="isearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="idolF" type="search" placeholder="Pesquisar ou adicionar ídolo (ex.: Poatan, Tyson)" value="${esc(S.idq || '')}" autocomplete="off" enterkeyhint="search"></div>
+  <div class="chips" style="margin:10px 0 12px">${ICATS.map(([k, n]) => { const c = k ? all0.filter(d => k === 'meus' ? d.kind === 'id' : d.cat === k).length : all0.length; return c || !k ? `<button class="chip2 ${(S.icat || '') === k ? 'on' : ''}" data-act="icat" data-c="${k}">${n} <small>${c}</small></button>` : ''; }).join('')}</div>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="mu sm">${all0.length} ídolos · ${dn} desafio${dn === 1 ? '' : 's'} cumprido${dn === 1 ? '' : 's'}</span>${hid ? `<button class="link" data-act="idrest">Restaurar ${hid} oculto${hid > 1 ? 's' : ''}</button>` : ''}</div>
+  <div id="idolGrid">${idolGrid()}</div>
+  <p class="note">São versões aproximadas do que foi publicado, não programas oficiais. Respeite seus limites e, se puder, mostre ao seu personal.</p>
+  <details class="card"><summary>Créditos das fotos</summary><div class="credit">${IDOLS.filter(d => CREDITS[d.id]).map(d => `<p style="margin:6px 0">${esc(d.nome)}: foto de ${esc(CREDITS[d.id].a)}, ${esc(CREDITS[d.id].l)}, via <a href="${esc(CREDITS[d.id].u)}" target="_blank" rel="noopener">Wikimedia Commons</a>. Imagem convertida para preto e branco.</p>`).join('')}<p style="margin:6px 0">Demais fotos: Wikipédia / Wikimedia Commons, somente imagens de licença livre, carregadas da página de cada pessoa.</p></div></details>`;
+}
+const pimg = u => !IN_CLAUDE && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(u || '') ? API_URL + '/img?u=' + encodeURIComponent(String(u).replace(/\?.*$/, '')) : u;
 function dossie(d, i) {
-  const cr = CREDITS[d.id], src = cr ? `idols/${d.id}.webp` : (d.foto && d.foto.img);
-  return `<div class="dossie">${src ? `<img src="${esc(src)}" alt="Foto de ${esc(d.nome)}" loading="lazy" draggable="false" referrerpolicy="no-referrer">` : `<div class="ph">${mono(d.nome, true)}</div>`}<i class="c c1"></i><i class="c c2"></i><span class="serial">Nº ${pad(i + 1)}</span><span class="stamp2">${esc(d.tag || 'Combatente')}</span></div>`;
+  const cr = CREDITS[d.id], src = cr ? `idols/${d.id}.webp` : (d.foto && pimg(d.foto.img));
+  return `<div class="dossie">${src ? `<img src="${esc(src)}" alt="Foto de ${esc(d.nome)}" loading="lazy" draggable="false" referrerpolicy="no-referrer" data-fb="1" ${cr ? '' : 'class="rem"'}>` : ''}<div class="ph" ${src ? 'hidden' : ''}>${mono(d.nome, true)}</div><i class="c c1"></i><i class="c c2"></i><span class="serial">Nº ${pad(i + 1)}</span><span class="stamp2 ${(d.tag || '').length > 18 ? 'lg' : ''}">${esc(d.tag || 'Combatente')}</span></div>`;
 }
 function viewEvolucao() {
   const ss = sessions(), rec = records(ss), wks = weekKeys(8);
@@ -1684,47 +1928,21 @@ const MUS = {
   pant: ['Tríceps sural (gastrocnêmio e sóleo)', 'Panturrilha', 'panturrilha', 'Fica na ponta dos pés: empurra o chão em cada passo e salto.', 'fibV'],
   tib: ['Tibial anterior', 'Canela', 'panturrilha', 'Levanta a ponta do pé e protege a canela na corrida.', 'fibV']
 };
-/* formas do lado esquerdo da figura (espelhadas para o outro lado), em viewBox 200×440 */
-const SHP = {
-  f: {
-    trap: 'M90 56 L72 70 L92 69 Z',
-    delt: 'M71 70 C57 70 47 80 46 96 C47 107 51 113 55 116 C58 101 64 89 77 80 Z',
-    peit: 'M98 77 L79 79 C67 85 60 96 60 109 C67 121 83 124 98 120 Z',
-    serr: 'M61 116 L71 121 L70 141 L63 138 C61 131 60 124 61 116 Z',
-    bic: 'M54 117 C45 126 43 141 46 156 C50 161 56 159 58 152 C61 139 60 126 57 118 Z',
-    antb: 'M45 160 C39 176 35 195 34 214 L43 216 C49 198 54 181 57 160 Z',
-    abd: 'M99 125 L85 125 C83 150 83 180 87 204 L99 211 Z',
-    obl: 'M83 125 L71 127 L72 143 C66 160 67 182 74 201 L86 206 C82 181 81 151 83 125 Z',
-    quad: 'M74 213 C63 240 59 271 65 306 C71 317 83 318 90 310 C94 281 94 251 91 230 Z',
-    adut: 'M92 229 C96 249 98 269 96 290 L99 291 L99 233 Z',
-    tib: 'M67 331 C61 351 61 381 67 411 L76 411 C80 381 82 351 80 331 Z'
-  },
-  b: {
-    trap: 'M100 54 L85 65 L67 73 L84 80 L100 122 Z',
-    deltp: 'M71 70 C57 70 47 80 46 96 C47 107 51 113 55 116 C58 101 64 89 77 80 Z',
-    mang: 'M79 83 C70 89 66 99 68 110 L86 104 L90 90 Z',
-    dors: 'M69 112 C65 131 70 160 84 186 L99 191 L99 130 L88 106 Z',
-    lomb: 'M99 158 L91 158 C89 175 89 193 93 204 L99 207 Z',
-    trc: 'M54 117 C45 126 44 142 47 158 L58 156 C61 140 60 125 57 118 Z',
-    antb: 'M45 160 C39 176 35 195 34 214 L43 216 C49 198 54 181 57 160 Z',
-    glmed: 'M75 203 C70 210 70 220 76 226 L87 213 Z',
-    glmax: 'M99 210 L87 210 C73 220 70 240 78 252 C86 258 96 256 99 250 Z',
-    isq: 'M75 258 C67 280 66 300 70 318 L94 318 C96 296 96 276 96 260 Z',
-    pant: 'M68 331 C62 350 64 370 70 385 C76 391 86 387 88 377 C90 360 88 344 84 331 Z'
-  }
-};
-const BODY_BASE = '<ellipse cx="100" cy="30" rx="17" ry="21"/><rect x="91" y="46" width="18" height="16" rx="4"/><path d="M72 68 L100 62 L128 68 L140 120 L134 212 L66 212 L60 120 Z"/>';
-const BODY_HALF = '<path d="M66 206 L100 206 L100 236 L97 250 L95 320 L91 418 L74 418 L72 336 L63 318 L61 250 Z"/><ellipse cx="78" cy="323" rx="12" ry="11"/><ellipse cx="38" cy="226" rx="7" ry="10"/><ellipse cx="80" cy="424" rx="12" ry="6"/>';
+/* regiões de cada músculo sobre a ilustração realista (lado esquerdo; o direito é espelhado), em 560×1300 */
+const ASHP = {"f":{"delt":[[150,236],[130,248],[119,275],[117,305],[122,335],[132,352],[148,335],[165,312],[176,288],[178,262],[172,240]],"trap":[[178,236],[200,222],[235,195],[255,185],[262,232],[215,236]],"peit":[[178,240],[215,236],[262,238],[272,250],[276,330],[262,352],[235,358],[205,352],[182,334],[170,312],[176,285]],"bic":[[130,352],[118,380],[108,420],[110,455],[125,478],[145,470],[158,440],[166,400],[170,360],[150,340]],"antb":[[102,445],[85,480],[66,530],[48,570],[36,592],[60,600],[80,575],[105,540],[130,505],[152,480],[156,465],[125,470]],"serr":[[178,345],[205,355],[212,395],[205,420],[190,410],[180,385]],"abd":[[226,355],[268,352],[280,355],[280,560],[262,570],[240,540],[230,480],[226,420]],"obl":[[185,410],[212,420],[228,425],[232,480],[238,540],[220,530],[195,505],[182,470],[178,440]],"quad":[[172,540],[200,552],[222,575],[248,622],[252,690],[250,760],[240,810],[222,832],[200,834],[186,815],[174,770],[166,700],[165,620]],"adut":[[250,622],[268,640],[276,660],[270,700],[258,745],[250,760],[252,690]],"tib":[[178,905],[170,950],[172,1010],[182,1080],[196,1150],[205,1150],[203,1060],[200,980],[198,930],[190,900]],"pant":[[225,915],[240,935],[250,990],[245,1060],[232,1110],[222,1080],[214,1010],[212,950]]},"b":{"trap":[[250,95],[280,95],[280,360],[262,330],[240,290],[215,262],[185,245],[155,240],[190,215],[225,190],[242,150]],"deltp":[[150,238],[128,250],[112,275],[106,305],[110,335],[122,350],[140,330],[158,305],[166,280],[162,255]],"mang":[[170,265],[200,262],[225,280],[240,305],[232,340],[205,352],[178,350],[165,320],[164,290]],"dors":[[168,350],[205,355],[235,345],[250,360],[252,420],[250,480],[242,525],[225,520],[200,480],[185,440],[172,400]],"lomb":[[255,420],[280,420],[280,575],[262,575],[250,540],[250,470]],"trc":[[110,335],[100,370],[98,410],[104,445],[118,460],[140,440],[158,400],[165,360],[160,330],[140,330],[122,350]],"antb":[[98,450],[80,490],[60,540],[40,585],[30,605],[55,612],[78,580],[100,540],[118,500],[126,470],[120,452]],"glmed":[[195,525],[220,515],[240,535],[235,570],[210,580],[195,560]],"glmax":[[205,560],[235,550],[262,560],[280,575],[280,655],[262,672],[232,668],[210,650],[198,620],[196,590]],"isq":[[178,675],[205,672],[235,680],[262,685],[262,760],[252,830],[245,880],[230,880],[220,840],[200,860],[188,880],[178,840],[172,770],[170,710]],"pant":[[[176,912],[195,915],[208,950],[212,1010],[205,1070],[190,1085],[175,1060],[168,1010],[170,950]],[[218,940],[232,940],[246,975],[250,1030],[240,1075],[225,1080],[216,1030]]]}};
+let ANAT_N = 0;
+const polyD = P => 'M' + P.map(q => q[0] + ' ' + q[1]).join('L') + 'Z';
+const shapeD = (pts, mir) => (Array.isArray(pts[0][0]) ? pts : [pts]).map(P => polyD(mir ? P.map(q => [560 - q[0], q[1]]) : P)).join('');
 function anatSVG(o = {}) {
-  const p = new Set(o.p || []), s = new Set(o.s || []), load = o.load || null, views = o.view === 'f' ? ['f'] : o.view === 'b' ? ['b'] : ['f', 'b'];
-  const fill = id => {
-    if (load) { const v = load[id] || 0; return v > 0 ? `fill="url(#${MUS[id][4]})" class="on" style="opacity:${v < 4 ? .45 : v < 10 ? .75 : 1}"` : 'fill="url(#fibG)"'; }
-    return p.has(id) ? `fill="url(#${MUS[id][4]})" class="on"` : s.has(id) ? `fill="url(#${MUS[id][4]})" class="on sec"` : 'fill="url(#fibG)"';
+  const uid = 'am' + (++ANAT_N), views = o.view === 'f' ? ['f'] : o.view === 'b' ? ['b'] : ['f', 'b'];
+  const lvl = id => { if (o.load) { const v = o.load[id] || 0; return v <= 0 ? 0 : v < 4 ? .45 : v < 10 ? .75 : 1; } return (o.p || []).includes(id) ? 1 : (o.s || []).includes(id) ? .45 : 0; };
+  const fig = (v, ox) => {
+    const S = ASHP[v], src = v === 'f' ? 'front' : 'back';
+    const mk = Object.entries(S).map(([id, pts]) => { const a = lvl(id); return a ? `<path d="${shapeD(pts)}${shapeD(pts, 1)}" fill="#fff" fill-opacity="${a}"/>` : ''; }).join('');
+    const hit = o.tap ? Object.entries(S).map(([id, pts]) => `<path class="hit" d="${shapeD(pts)}${shapeD(pts, 1)}" data-mu="${id}" data-act="mus"/>`).join('') : '';
+    return `<g transform="translate(${ox},0)"><image href="anat/${src}_g.webp" width="560" height="1300"/>${mk ? `<mask id="${uid}${v}" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="1300"><g filter="url(#mblur)">${mk}</g></mask><g${o.mini ? '' : ' filter="url(#mglow)"'}><image href="anat/${src}.webp" width="560" height="1300" mask="url(#${uid}${v})"/></g>` : ''}${hit}${o.mini ? '' : `<text x="280" y="1336" text-anchor="middle">${v === 'f' ? 'Frente' : 'Costas'}</text>`}</g>`;
   };
-  const half = v => Object.entries(SHP[v]).map(([id, d]) => `<path d="${d}" ${fill(id)} data-mu="${id}"${o.tap ? ' data-act="mus"' : ''}/>`).join('');
-  const fig = (v, ox) => `<g transform="translate(${ox},0)"><g class="base">${BODY_BASE}${BODY_HALF}<g transform="translate(200,0) scale(-1,1)">${BODY_HALF}</g></g>${half(v)}<g transform="translate(200,0) scale(-1,1)">${half(v)}</g>${v === 'f' ? '<path class="ln" d="M100 126 V208 M86 150 H114 M86 172 H114 M87 192 H113"/>' : '<path class="ln" d="M100 60 V206"/>'}${o.mini ? '' : `<text x="100" y="440" text-anchor="middle">${v === 'f' ? 'Frente' : 'Costas'}</text>`}</g>`;
-  const w = views.length * 200;
-  return `<svg class="anat ${o.mini ? 'mini' : ''} ${o.tap ? 'tap' : ''}" viewBox="0 0 ${w} ${o.mini ? 436 : 446}" role="img" aria-label="Mapa anatômico">${views.map((v, i) => fig(v, i * 200)).join('')}</svg>`;
+  return `<svg class="anat ${o.mini ? 'mini' : ''} ${o.tap ? 'tap' : ''}" viewBox="0 0 ${views.length * 560} ${o.mini ? 1300 : 1350}" role="img" aria-label="Mapa anatômico">${views.map((v, k) => fig(v, k * 560)).join('')}</svg>`;
 }
 /* ficha anatômica de cada exercício: músculos principais (p), secundários (s), respiração, erros comuns, variações e observação */
 const BR_EMP = 'Inspire na fase de descida e expire ao fazer força.';
@@ -1798,6 +2016,11 @@ function musInfoHTML(id) {
   const m = MUS[id]; if (!m) return '';
   const exs = [...new Set([...EXS, ...workouts().flatMap(w => (w.ex || []).map(x => x.nome))])].filter(x => { const k = kbFor(x); return k && k.p.includes(id); }).slice(0, 12);
   return `<div class="musc"><b>${esc(m[1])}</b><span class="mu sm">${esc(m[0])}</span><p>${esc(m[3])}</p>${exs.length ? `<span class="lbl">Melhores exercícios</span><div class="chips">${exs.map(x => `<button class="chip2" data-act="demo" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}</div>`;
+}
+function idolDiaCard() {
+  const L = idolList().filter(d => d.des); if (!L.length) return '';
+  const d = L[dayN() % L.length], ok = (idolCfg().done || []).includes(d.id);
+  return `<button class="card idia" data-act="idol" data-id="${esc(d.id)}"><div class="idia-f">${dossie(d, dayN() % L.length)}</div><div><span class="lbl">Ídolo do dia</span><h3 style="margin:4px 0 4px">${esc(d.nome)}</h3><p class="mu sm">${esc(d.estilo)}</p><p class="sm" style="margin-top:8px"><b style="color:${ok ? 'var(--ok)' : '#d9a21b'}">${ok ? 'Desafio cumprido' : 'Desafio'}:</b> ${esc(d.des)}</p></div></button>`;
 }
 function alvoCard() {
   const L = musLoad(), cand = ['peit', 'dors', 'delt', 'quad', 'isq', 'glmax', 'bic', 'trc', 'abd', 'deltp', 'pant'];
@@ -2038,7 +2261,7 @@ function openPasteBox() {
   S.sheetActs = {
     pasteimp: async b => {
       let d; try { d = JSON.parse($('#pasteBox').value); } catch (e) { toast('Esse texto não é um backup do app. Copie de novo.'); return; }
-      const its = (Array.isArray(d.items) ? d.items : []).filter(x => x && typeof x.id === 'string' && /^(w|s|g|b|p|st|n|at|h)$/.test(x.kind));
+      const its = (Array.isArray(d.items) ? d.items : []).filter(x => x && typeof x.id === 'string' && /^(w|s|g|b|p|st|n|at|h|id|ic|od)$/.test(x.kind));
       if (!its.length) { toast('Nenhum dado encontrado nesse texto'); return; }
       b.disabled = true; for (const x of its) await put(x, true);
       closeSheet(); S.anim = true; render(); buzz([30, 50, 30]); toast(`${its.length} registro(s) restaurados`);
@@ -2625,16 +2848,22 @@ function openIdol(d) {
   B.innerHTML = `<div class="dbig">${dossie(d, idx < 0 ? 99 : idx)}<div><span class="lbl">Ficha de combatente</span><h3 style="font:24px/1.05 var(--fh);margin:4px 0 8px">${esc(d.nome)}</h3><div class="fic"><p><b>Patente:</b> ${esc(d.tag || '—')}</p><p><b>Estilo:</b> ${esc(d.estilo)}</p><p><b>Rotinas:</b> ${d.rotinas.length}</p></div>${cr ? `<p class="credit">Foto: ${esc(cr.a)} · ${esc(cr.l)} · <a href="${esc(cr.u)}" target="_blank" rel="noopener">fonte</a></p>` : d.foto ? `<p class="credit">Foto: Wikipédia${d.foto.url ? ` · <a href="${esc(d.foto.url)}" target="_blank" rel="noopener">${esc(d.foto.titulo || 'fonte')}</a>` : ''}</p>` : ''}</div></div>
   <p style="margin-bottom:14px">${esc(d.bio)}</p>
   ${d.aviso ? `<p class="note">${esc(d.aviso)}</p>` : ''}
+  ${d.des ? `<div class="card desafio ${(idolCfg().done || []).includes(d.id) ? 'feito' : ''}"><span class="lbl">Desafio de ${esc(d.curto || d.nome)}</span><h3 style="margin:6px 0 10px">${esc(d.des)}</h3><button class="btn ${(idolCfg().done || []).includes(d.id) ? '' : 'hot'} wide" data-act="iddes">${(idolCfg().done || []).includes(d.id) ? 'Desafio cumprido ✓ (toque para desfazer)' : 'Cumpri o desafio'}</button></div>` : ''}
   ${d.rotinas.map((r, i) => `<div class="card"><h3>${esc(r.nome)}</h3><p class="mu sm">${esc(r.foco || '')}</p>${exList(r.ex)}<button class="btn hot wide" data-act="idadd" data-i="${i}">${ICON.plus} Adicionar ao meu arsenal</button></div>`).join('')}
   ${d.fontes?.length ? `<div class="src sm"><p class="mu">Fontes consultadas:</p>${d.fontes.map(f => `<p><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titulo || f.url)}</a></p>`).join('')}</div>` : ''}
-  <p class="note">Versão aproximada do que foi divulgado publicamente, adaptada para o app. Ajuste as cargas ao seu nível.</p>`;
+  <p class="note">Versão aproximada do que foi divulgado publicamente, adaptada para o app. Ajuste as cargas ao seu nível.</p>
+  ${d.foto && !cr ? `<p class="credit">Foto: ${esc(d.foto.titulo || d.nome)} · Wikipédia (licença livre)${d.foto.url ? ` · <a href="${esc(d.foto.url)}" target="_blank" rel="noopener">ver página</a>` : ''}</p>` : ''}
+  <button class="btn wide" style="margin-top:12px" data-act="idrm">${d.kind === 'id' ? 'Excluir este ídolo da lista' : 'Ocultar este ídolo da lista'}</button>`;
   S.sheetActs = {
+    iddes: async b => { const c = { ...idolCfg() }; const dn = new Set(c.done || []); const on = !dn.has(d.id); on ? dn.add(d.id) : dn.delete(d.id); c.done = [...dn]; await put(c, true); if (on) { burst(b, 20); buzz([30, 50, 30, 50, 90]); toast(`Desafio de ${d.curto || d.nome} cumprido!`); } openIdol(d); render(); },
+    idrm: async b => { if (!armed(b, 'Toque de novo para confirmar')) return; if (d.kind === 'id') await del(d.id); else { const c = { ...idolCfg() }; c.hidden = [...new Set([...(c.hidden || []), d.id])]; await put(c, true); } closeSheet(); render(); toast(`${d.curto || d.nome} saiu da sua lista`); },
     idadd: async b => { const r = d.rotinas[+b.dataset.i]; const w = { kind: 'w', id: nid(), created: Date.now(), nome: `${r.nome} · ${d.curto || d.nome}`, foco: r.foco || '', origem: d.curto || d.nome, ex: r.ex.map(x => ({ nome: x.nome, series: String(x.series ?? ''), reps: String(x.reps ?? ''), carga: '', descanso: String(x.descanso ?? ''), obs: x.obs || '' })) };
       if (await put(w)) { b.textContent = 'Adicionado ao arsenal'; b.disabled = true; burst(b, 16); buzz(20); toast('Treino adicionado'); } }
   };
   openSheet(d.curto || d.nome);
 }
 async function wikiPhoto(q) {
+  if (!IN_CLAUDE) { try { const f = await api('/foto?q=' + encodeURIComponent(q)); if (f && f.img && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(f.img)) return { img: f.img, titulo: String(f.titulo || ''), desc: String(f.desc || ''), url: /^https:\/\//.test(f.url || '') ? f.url : '' }; } catch (e) {} }
   for (const lang of ['pt', 'en']) {
     try {
       const u = `https://${lang}.wikipedia.org/w/api.php?` + new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: q, gsrlimit: '1', prop: 'pageimages|description|info', piprop: 'thumbnail', pithumbsize: '480', pilicense: 'free', inprop: 'url' });
@@ -2645,7 +2874,7 @@ async function wikiPhoto(q) {
   try { const f = await api('/foto?q=' + encodeURIComponent(q)); if (f && f.img && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(f.img)) return { img: f.img, titulo: String(f.titulo || ''), desc: String(f.desc || ''), url: /^https:\/\//.test(f.url || '') ? f.url : '' }; } catch (e) {}
   return null;
 }
-const fotoCard = (f, extra) => `<div class="fotocard"><img src="${esc(f.img)}" alt="Foto de ${esc(f.titulo)}" referrerpolicy="no-referrer"><div><span class="lbl">É essa pessoa?</span><b>${esc(f.titulo)}</b><p class="mu sm">${esc(f.desc)}</p>${extra || ''}<p class="credit">Foto: Wikipédia${f.url ? ` · <a href="${esc(f.url)}" target="_blank" rel="noopener">ver página</a>` : ''}</p></div></div>`;
+const fotoCard = (f, extra) => `<div class="fotocard"><img src="${esc(pimg(f.img))}" alt="Foto de ${esc(f.titulo)}" referrerpolicy="no-referrer"><div><span class="lbl">É essa pessoa?</span><b>${esc(f.titulo)}</b><p class="mu sm">${esc(f.desc)}</p>${extra || ''}<p class="credit">Foto: Wikipédia${f.url ? ` · <a href="${esc(f.url)}" target="_blank" rel="noopener">ver página</a>` : ''}</p></div></div>`;
 async function searchIdol(q) {
   const out = $('#idolOut'); if (!out || !S.sample) return;
   out.innerHTML = '<p class="mu" style="margin-top:12px"><span class="spin"></span> Rastreando a rotina…</p>';
@@ -2663,9 +2892,15 @@ No máximo 3 rotinas com até 8 exercícios cada.${S.web ? '' : ' Deixe "fontes"
     if (!rot.length) { out.innerHTML = `<p class="note">${esc(v.aviso || 'Não encontrei uma rotina pública para esse nome.')}</p>`; return; }
     const d = { nome: String(v.nome || q).slice(0, 60), curto: String(v.curto || v.nome || q).slice(0, 24), tag: String(v.tag || '').slice(0, 40), estilo: String(v.estilo || '').slice(0, 80), bio: String(v.bio || '').slice(0, 400), aviso: String(v.aviso || '').slice(0, 300), rotinas: rot, fontes: (Array.isArray(v.fontes) ? v.fontes : []).filter(f => f && /^https:\/\//.test(String(f.url || ''))).slice(0, 5).map(f => ({ titulo: String(f.titulo || '').slice(0, 120), url: String(f.url) })) };
     d.foto = (await fotoP) || (!IN_CLAUDE && norm(d.nome) !== norm(q) ? await wikiPhoto(d.nome) : null);
-    S.aiIdol = d; S.aiIdolDone = true;
+    S.aiIdolDone = true;
+    const ex0 = idolList().find(x => norm(x.nome) === norm(d.nome));
+    if (ex0) { S.aiIdol = ex0; out.innerHTML = `<p class="sm" style="margin-top:10px">${esc(ex0.nome)} já está na sua lista.</p><button class="btn hot wide" style="margin-top:8px" data-act="aiidol">Abrir ficha</button>`; return; }
+    Object.assign(d, { id: 'id-' + norm(d.nome).replace(/[^a-z0-9]+/g, '-').slice(0, 40) + '-' + Date.now().toString(36).slice(-4), kind: 'id', created: Date.now(), cat: 'meus' });
+    if (d.foto) d.foto = { img: d.foto.img, titulo: d.foto.titulo, url: d.foto.url };
+    await put(d, true); S.aiIdol = d; toast(`${d.curto || d.nome} entrou na sua lista de ídolos`);
     out.innerHTML = d.foto ? `${fotoCard(d.foto)}<button class="btn hot wide" style="margin-top:10px" data-act="aiidol">Ver a rotina de ${esc(d.curto || d.nome)}</button>`
       : `<button class="idol" style="width:100%;margin-top:12px;min-height:0" data-act="aiidol">${mono(d.nome, true)}<b>${esc(d.nome)}</b><span>${esc(d.estilo)}</span><span class="tag hot">Gerado pela IA · ver rotina</span></button>`;
+    out.insertAdjacentHTML('beforeend', '<p class="sm mu" style="margin-top:8px">Salvo na sua lista (filtro “Meus”).</p>');
   } catch (e) { S.aiIdolDone = true; out.innerHTML = `<p class="note">${esc(aiError(e))}</p>`; }
 }
 
@@ -2738,7 +2973,10 @@ const ACT = {
   start: b => { const w = getW(b.dataset.id); if (w) { burst(b, 16); startSession(w); } },
   resume: () => openSession(),
   codinome: () => openCodename(),
-  idol: b => openIdol(IDOLS[+b.dataset.i]),
+  idol: b => { const d = findIdol(b.dataset.id); if (d) openIdol(d); },
+  icat: b => { S.icat = b.dataset.c; render(); },
+  idrest: async () => { const c = { ...idolCfg(), hidden: [] }; await put(c); toast('Ídolos restaurados'); },
+  idai: () => { const q = (S.idq || '').trim().slice(0, 60); if (q.length > 1) searchIdol(q); },
   aiidol: () => S.aiIdol && openIdol(S.aiIdol),
   sdel: b => { if (armed(b)) del(b.dataset.id); },
   bdel: b => { if (armed(b)) del(b.dataset.id); },
@@ -2789,13 +3027,15 @@ document.addEventListener('click', e => {
   if (b.closest('#shB') && S.sheetActs[a]) { e.preventDefault(); S.sheetActs[a](b, e); return; }
   if (ACT[a]) { e.preventDefault(); ACT[a](b, e); }
 });
-document.addEventListener('input', e => { if (e.target.closest('#shB') && S.onInput) S.onInput(e); if (/^rm/.test(e.target.id)) calcRM(); if (/^pl/.test(e.target.id)) calcPlates(); });
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset.fb) { t.hidden = true; const ph = t.parentElement && t.parentElement.querySelector('.ph'); if (ph) ph.hidden = false; } }, true);
+document.addEventListener('keydown', e => { if (e.target.id === 'idolF' && e.key === 'Enter') { e.preventDefault(); const q = e.target.value.trim(); if (q.length > 1 && !idolList().some(d => norm([d.nome, d.curto].join(' ')).includes(norm(q))) && S.sample) searchIdol(q.slice(0, 60)); e.target.blur(); } });
+document.addEventListener('input', e => { if (e.target.id === 'idolF') { S.idq = e.target.value; const g = $('#idolGrid'); if (g) g.innerHTML = idolGrid(); } if (e.target.closest('#shB') && S.onInput) S.onInput(e); if (/^rm/.test(e.target.id)) calcRM(); if (/^pl/.test(e.target.id)) calcPlates(); });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.matches('[data-file]') && S.onFile) { S.onFile(t.files && t.files[0]); t.value = ''; }
   if (t.matches('[data-gpx]') && S.onGpx && t.files && t.files[0]) { S.onGpx(t.files[0]); t.value = ''; }
   if (t.id === 'plBar') calcPlates();
-  if (t.matches('[data-import]') && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; f.text().then(async txt => { let d; try { d = JSON.parse(txt); } catch (e) { toast('Arquivo de backup inválido'); return; } const its = (Array.isArray(d.items) ? d.items : []).filter(x => x && typeof x.id === 'string' && /^(w|s|g|b|p|st|n|at|h)$/.test(x.kind)); for (const x of its) await put(x); toast(`${its.length} registro(s) restaurados`); }); }
+  if (t.matches('[data-import]') && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; f.text().then(async txt => { let d; try { d = JSON.parse(txt); } catch (e) { toast('Arquivo de backup inválido'); return; } const its = (Array.isArray(d.items) ? d.items : []).filter(x => x && typeof x.id === 'string' && /^(w|s|g|b|p|st|n|at|h|id|ic|od)$/.test(x.kind)); for (const x of its) await put(x); toast(`${its.length} registro(s) restaurados`); }); }
   if (t.id === 'exSel') { S.chartEx = t.value; drawChart(); }
   if (t.dataset.nf) { const n = nutri(); n[t.dataset.nf] = t.value.trim(); put(n); }
   if (t.dataset.gcur) { const g = getW(t.dataset.gcur); if (g) put({ ...g, atual: t.value }); }
