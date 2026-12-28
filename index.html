@@ -459,6 +459,27 @@ nav.tabs button{font-size:13px;letter-spacing:-.01em}
 .relg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.relg div{background:var(--p2);padding:8px 4px;text-align:center}.relg b{display:block;font:700 19px var(--fu)}.relg span{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
 .prox{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0 2px}.prox+.prox{border-top:1px solid var(--ln);margin-top:10px}
 .prox b{display:block;font:700 17px var(--fu);margin:2px 0 6px}.prox .bar{margin-bottom:6px}.pe svg,.pe img{width:48px;height:auto}.pm .med{pointer-events:none;padding:0;background:none;border:0}.pm .med span,.pm .med small{display:none}.pm svg{width:48px}
+.shud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:center}
+.shud #clock{font:700 20px/1.1 var(--fu);text-shadow:none}.shud .hc{background:var(--p2);padding:6px 4px;text-align:center}.shud .hc b{display:block;font:700 20px/1.1 var(--fu)}.shud .hc span{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.sprog{display:flex;gap:4px;margin:0 0 14px}.sprog button{flex:1;height:10px;padding:0;border:0;background:#1f252c;position:relative;overflow:hidden}.sprog button i{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}.sprog button.cur{outline:2px solid var(--hot);outline-offset:1px}
+.fxn{font-size:26px;line-height:1.15;margin:4px 0 4px}
+.fx-stage{position:relative;display:block;width:100%;margin:12px 0 6px;padding:0;background:#06080a;border:1px solid rgba(185,199,214,.35);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.fx-stage svg.demo{width:100%;height:auto;display:block}.fx-stage .loc{position:absolute;right:8px;top:8px;width:46px;background:rgba(6,8,10,.85);padding:3px}
+.fx-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mu)}
+.fx-br{font-size:14px;color:var(--ice);margin:4px 0 6px}
+.frow{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 48px;gap:6px;align-items:center;margin-top:8px}
+.frow.hd{margin-top:14px}.frow.hd span{font:600 12px var(--fu);color:var(--mu);text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.frow .fn{font:700 18px var(--fu);text-align:center;color:var(--mu)}
+.stepr{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;border:1px solid var(--ln);background:#07090b;height:48px}
+.stepr button{border:0;background:var(--p2);color:var(--ink);font:700 20px var(--fu)}.stepr button:active{background:var(--p3)}
+.stepr input{border:0;background:none;text-align:center;font:700 18px var(--fu);padding:0;min-width:0;height:100%}
+.frow.next .stepr{border-color:var(--hot)}.frow.next .fn{color:var(--hot2)}
+.frow.done .stepr{border-color:var(--ok)}.frow.done input{color:var(--ok)}.frow.done .ck{background:var(--ok);border-color:var(--ok);color:#03120a;animation:popk .35s cubic-bezier(.2,1.6,.4,1)}
+.frow.pr .stepr{border-color:#d9a21b;box-shadow:0 0 12px rgba(217,162,27,.5)}.frow.pr .fn{color:#d9a21b}
+.frow .ck{height:48px}
+.fx-go{min-height:58px;font-size:18px;margin:14px 0 10px}
+.swap{margin:10px 0;padding:12px;background:#0d1115;border:1px solid var(--ice)}
+#rest small{display:block;font-size:12px;color:var(--mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 claude-share{--claude-color:#eef1f4;--claude-background:#1b2027;--claude-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.fly{display:none}#boot{display:none}}
 </style>
@@ -631,7 +652,7 @@ claude-share{--claude-color:#eef1f4;--claude-background:#1b2027;--claude-radius:
 <div id="sheet" class="ov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><header><b id="shT"></b><button class="btn sm" data-act="close">Fechar</button></header><div id="shB" class="shb"></div></div></div>
 <div id="lib" class="ov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="libT"><header><b id="libT">Arsenal de movimentos</b><button class="btn sm" data-act="libclose">Fechar</button></header><div id="libB" class="shb"></div></div></div>
 <div id="demo" class="ov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="demoT"><header><b id="demoT"></b><button class="btn sm" data-act="democlose">Fechar</button></header><div id="demoB" class="shb" style="padding-bottom:calc(24px + env(safe-area-inset-bottom))"></div></div></div>
-<div id="rest" hidden><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#252c35" stroke-width="6"/><circle id="restRing" cx="30" cy="30" r="25" fill="none" stroke="#e3262e" stroke-width="6" stroke-dasharray="157.1" stroke-dashoffset="0" transform="rotate(-90 30 30)" filter="url(#glow)"/></svg><div class="t"><span class="lbl">Descanso</span><b id="restT">01:30</b></div><button class="btn sm" data-act="rest15">+15s</button><button class="btn sm" data-act="restskip">Pular</button></div>
+<div id="rest" hidden><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#252c35" stroke-width="6"/><circle id="restRing" cx="30" cy="30" r="25" fill="none" stroke="#e3262e" stroke-width="6" stroke-dasharray="157.1" stroke-dashoffset="0" transform="rotate(-90 30 30)" filter="url(#glow)"/></svg><div class="t"><span class="lbl">Descanso</span><b id="restT">01:30</b><small id="restN"></small></div><button class="btn sm" data-act="restm15">−15s</button><button class="btn sm" data-act="rest15">+15s</button><button class="btn sm" data-act="restskip">Pular</button></div>
 <div id="toast" hidden role="status"></div>
 <datalist id="exlist"></datalist>
 
@@ -2390,28 +2411,85 @@ function openSession() {
   const phR = p => { const r = num(p.reps); return r > 0 ? String(r) : 'reps'; };
   const sug = {}; d.entries.forEach(e => { sug[norm(e.nome)] = suggestLoad(e.nome, e.plan || {}); });
   S.onInput = e => { const t = e.target; if (!t.dataset.s) return; const [i, j] = t.dataset.s.split('.').map(Number); d.entries[i].sets[j][t.dataset.f] = t.value; saveDraft(); };
+  d.view = d.view || 'foco';
+  if (d.cur == null) { const k = d.entries.findIndex(e => e.sets.some(x => !x.done)); d.cur = k < 0 ? 0 : k; }
+  const REC0 = records();
+  const tot = () => d.entries.reduce((t, e) => t + e.sets.length, 0), dn = () => d.entries.reduce((t, e) => t + e.sets.filter(x => x.done).length, 0);
+  const liveVol = () => d.entries.reduce((t, e) => t + e.sets.filter(x => x.done).reduce((a, x) => a + num(x.kg) * num(x.reps), 0), 0);
+  const hud = () => `<div class="stop shud"><div class="hc"><b id="clock">00:00</b><span>tempo</span></div><div class="hc"><b id="hSets">${dn()}/${tot()}</b><span>séries</span></div><div class="hc"><b id="hVol">${fmt(liveVol() / 1000, 2)}</b><span>toneladas</span></div><button class="btn sm" data-act="sview">${d.view === 'foco' ? 'Ver lista' : 'Modo foco'}</button></div>
+    <div class="sprog">${d.entries.map((e, i) => `<button data-act="sgo" data-i="${i}" class="${i === d.cur && d.view === 'foco' ? 'cur' : ''}" aria-label="${esc(e.nome)}"><i style="width:${e.sets.length ? e.sets.filter(x => x.done).length / e.sets.length * 100 : 0}%"></i></button>`).join('')}</div>`;
+  const upHud = () => { const a = $('#hSets'), b = $('#hVol'); if (a) a.textContent = `${dn()}/${tot()}`; if (b) b.textContent = fmt(liveVol() / 1000, 2); B.querySelectorAll('.sprog button').forEach((x, i) => { const e = d.entries[i]; x.firstChild.style.width = (e.sets.length ? e.sets.filter(y => y.done).length / e.sets.length * 100 : 0) + '%'; }); };
+  const foot = `<div class="g2" style="margin-top:16px"><button class="btn" data-act="sdiscard">Descartar</button><button class="btn hot" data-act="sfinish">Finalizar missão</button></div>`;
+  const stepper = (i, j, f, val, ph) => `<div class="stepr"><button data-act="sstep" data-s="${i}.${j}" data-f="${f}" data-d="-1" aria-label="Menos">−</button><input inputmode="${f === 'kg' ? 'decimal' : 'numeric'}" data-s="${i}.${j}" data-f="${f}" value="${esc(val)}" placeholder="${esc(ph)}" aria-label="${f === 'kg' ? 'Carga' : 'Repetições'} série ${j + 1}"><button data-act="sstep" data-s="${i}.${j}" data-f="${f}" data-d="1" aria-label="Mais">+</button></div>`;
+  const drawFoco = () => {
+    const i = d.cur, e = d.entries[i], p = e.plan || {}, lp = last.get(norm(e.nome)), kb = kbFor(e.nome), sg = sug[norm(e.nome)], nx = e.sets.findIndex(x => !x.done), lastEx = i === d.entries.length - 1;
+    const base = sg || lp;
+    return `<div class="fx">
+      <div class="row" style="justify-content:space-between"><span class="lbl">Exercício ${i + 1} de ${d.entries.length}</span><button class="link" data-act="sswap">Trocar exercício</button></div>
+      <h2 class="fxn">${esc(e.nome)}</h2>
+      <p class="mu sm">${planTxt(p)}${lp ? `${planTxt(p) ? ' · ' : ''}Última: ${fmt(lp.kg, 1)} kg × ${esc(lp.reps)}` : ''}</p>
+      ${i === 0 && base && base.kg >= 20 && !e.sets.some(x => x.done) ? `<p class="warm">Aquecimento: 1×10 com ${fmt(Math.round(base.kg * .5 / 2.5) * 2.5, 1)} kg e 1×5 com ${fmt(Math.round(base.kg * .7 / 2.5) * 2.5, 1)} kg</p>` : ''}
+      ${sg && sg.up ? `<p class="sugg">Sobrecarga: tente ${fmt(sg.kg, 1)} kg hoje. Você fechou todas as repetições da última vez.</p>` : ''}
+      ${p.obs ? `<p class="obs">${esc(p.obs)}</p>` : ''}
+      <button class="fx-stage" data-act="demo" data-ex="${esc(e.nome)}" data-plan="${esc([p.series, p.reps].filter(Boolean).join(' × '))}">${demoSVG(e.nome)}${kb ? `<i class="loc">${anatSVG({ p: kb.p, s: kb.s, mini: true })}</i>` : ''}<span class="fx-hint">Toque para ver execução e anatomia</span></button>
+      ${kb ? `<p class="fx-br"><b>Respiração:</b> ${esc(kb.r)}</p>` : ''}
+      <div id="swapBox"></div>
+      <div class="frow hd"><span>Série</span><span>Carga (kg)</span><span>Repetições</span><span></span></div>
+      ${e.sets.map((x, j) => `<div class="frow ${x.done ? 'done' : ''} ${j === nx ? 'next' : ''}"><span class="fn">${j + 1}</span>${stepper(i, j, 'kg', x.kg, (j && e.sets[j - 1].kg) || phKg(p, lp, e))}${stepper(i, j, 'reps', x.reps, (j && e.sets[j - 1].reps) || phR(p))}<button class="ck" data-act="sck" data-s="${i}.${j}" aria-label="Concluir série ${j + 1}">${ICON.ck}</button></div>`).join('')}
+      <button class="link" data-act="sadd" data-i="${i}">+ série</button>
+      <button class="btn hot wide fx-go" data-act="snext">${nx >= 0 ? `${ICON.ck} Concluir série ${nx + 1}` : lastEx ? 'Finalizar missão' : `Próximo: ${esc(d.entries[i + 1].nome)}`}</button>
+      <div class="g2"><button class="btn" data-act="sprev" ${i === 0 ? 'disabled' : ''}>Anterior</button><button class="btn" data-act="sfwd" ${lastEx ? 'disabled' : ''}>Pular para o próximo</button></div>
+    </div>`;
+  };
   const draw = () => {
-    B.innerHTML = `<div class="stop"><span id="clock">00:00</span><button class="btn sm" data-act="sdiscard">Descartar</button><button class="btn hot sm" data-act="sfinish">Finalizar</button></div>` +
-    d.entries.map((e, i) => { const p = e.plan || {}, lp = last.get(norm(e.nome)); return `<div class="sx"><div class="sxh"><button class="dm" data-act="demo" data-ex="${esc(e.nome)}" data-plan="${esc([p.series, p.reps].filter(Boolean).join(' × '))}" aria-label="Ver movimento de ${esc(e.nome)}">${demoSVG(e.nome, 1)}</button><div><h3>${esc(e.nome)}</h3><p class="mu sm">${planTxt(p)}${lp ? `${planTxt(p) ? ' · ' : ''}Última: ${fmt(lp.kg, 1)} kg × ${esc(lp.reps)}` : ''}</p>${i === 0 && (sug[norm(e.nome)] || lp) && (sug[norm(e.nome)] || lp).kg >= 20 ? `<p class="warm">Aquecimento: 1×10 com ${fmt(Math.round((sug[norm(e.nome)] || lp).kg * .5 / 2.5) * 2.5, 1)} kg e 1×5 com ${fmt(Math.round((sug[norm(e.nome)] || lp).kg * .7 / 2.5) * 2.5, 1)} kg</p>` : ''}${sug[norm(e.nome)] && sug[norm(e.nome)].up ? `<p class="sugg">Sobrecarga: tente ${fmt(sug[norm(e.nome)].kg, 1)} kg hoje. Você fechou todas as repetições da última vez.</p>` : ''}${p.obs ? `<p class="obs">${esc(p.obs)}</p>` : ''}</div></div>
+    B.innerHTML = hud() + (d.view === 'foco' ? drawFoco() : d.entries.map((e, i) => { const p = e.plan || {}, lp = last.get(norm(e.nome)); return `<div class="sx"><div class="sxh"><button class="dm" data-act="demo" data-ex="${esc(e.nome)}" data-plan="${esc([p.series, p.reps].filter(Boolean).join(' × '))}" aria-label="Ver movimento de ${esc(e.nome)}">${demoSVG(e.nome, 1)}</button><div><h3>${esc(e.nome)}</h3><p class="mu sm">${planTxt(p)}${lp ? `${planTxt(p) ? ' · ' : ''}Última: ${fmt(lp.kg, 1)} kg × ${esc(lp.reps)}` : ''}</p>${i === 0 && (sug[norm(e.nome)] || lp) && (sug[norm(e.nome)] || lp).kg >= 20 ? `<p class="warm">Aquecimento: 1×10 com ${fmt(Math.round((sug[norm(e.nome)] || lp).kg * .5 / 2.5) * 2.5, 1)} kg e 1×5 com ${fmt(Math.round((sug[norm(e.nome)] || lp).kg * .7 / 2.5) * 2.5, 1)} kg</p>` : ''}${sug[norm(e.nome)] && sug[norm(e.nome)].up ? `<p class="sugg">Sobrecarga: tente ${fmt(sug[norm(e.nome)].kg, 1)} kg hoje. Você fechou todas as repetições da última vez.</p>` : ''}${p.obs ? `<p class="obs">${esc(p.obs)}</p>` : ''}</div></div>
       <div class="srow hd"><span>Série</span><span style="text-align:center">kg</span><span style="text-align:center">Reps</span><span></span></div>
       ${e.sets.map((s, j) => `<div class="srow ${s.done ? 'done' : ''}"><span>${j + 1}</span><input inputmode="decimal" data-s="${i}.${j}" data-f="kg" value="${esc(s.kg)}" placeholder="${esc(phKg(p, lp, e))}" aria-label="Carga série ${j + 1}"><input inputmode="numeric" data-s="${i}.${j}" data-f="reps" value="${esc(s.reps)}" placeholder="${esc(phR(p))}" aria-label="Repetições série ${j + 1}"><button class="ck" data-act="sck" data-s="${i}.${j}" aria-label="Concluir série ${j + 1}">${ICON.ck}</button></div>`).join('')}
-      <button class="link" data-act="sadd" data-i="${i}">+ série</button></div>`; }).join('') +
-    `<button class="btn hot wide" data-act="sfinish">Finalizar missão</button>`;
+      <button class="link" data-act="sadd" data-i="${i}">+ série</button></div>`; }).join('')) + foot;
     mountDemos(B); tick();
   };
+  const redraw = () => { draw(); B.scrollTop = 0; };
+  const nextTxt = (i, j) => { const e = d.entries[i], k = e.sets.findIndex((x, q) => q > j && !x.done); if (k >= 0) { const x = e.sets[k]; return `Próxima: série ${k + 1}${x.kg || e.sets[j].kg ? ` · ${x.kg || e.sets[j].kg} kg` : ''}`; } const ne = d.entries.slice(i + 1).find(z => z.sets.some(x => !x.done)); return ne ? `Próximo exercício: ${ne.nome}` : 'Última série feita. Finalize a missão!'; };
   const tick = () => { const c = $('#clock'); if (c) c.textContent = mmss((Date.now() - d.start) / 1000); };
   S.sheetActs = {
     sck: b => {
-      const [i, j] = b.dataset.s.split('.').map(Number), e = d.entries[i], s = e.sets[j], row = b.closest('.srow');
+      const [i, j] = b.dataset.s.split('.').map(Number), e = d.entries[i], s = e.sets[j], row = b.closest('.srow, .frow');
       s.done = !s.done;
       if (s.done) {
         const [ik, ir] = row.querySelectorAll('input');
         if (!s.kg && num(ik.placeholder) > 0) { s.kg = ik.placeholder.replace(/\./g, '').replace(',', '.'); ik.value = s.kg; }
         if (!s.reps && num(ir.placeholder) > 0) { s.reps = ir.placeholder; ir.value = s.reps; }
-        startRest(num(e.plan?.descanso) > 0 ? num(e.plan.descanso) : (+PREFS.descanso || 90)); if (PREFS.som) beep(990, 70);
+        startRest(num(e.plan?.descanso) > 0 ? num(e.plan.descanso) : (+PREFS.descanso || 90), nextTxt(i, j)); if (PREFS.som) beep(990, 70);
         burst(b); buzz(15);
+        const kg = num(s.kg), r = num(s.reps), rc = REC0.get(norm(e.nome));
+        if (kg > 0 && r > 0 && rc) { const e1 = r === 1 ? kg : kg * (1 + r / 30); if (e1 > rc.e1 + .01) { rc.e1 = e1; row.classList.add('pr'); toast(`Novo recorde em ${e.nome}!`); buzz([40, 40, 120]); if (PREFS.som) setTimeout(() => beep(1320, 120), 150); } }
       }
-      row.classList.toggle('done', s.done); saveDraft();
+      row.classList.toggle('done', s.done); saveDraft(); upHud();
+      if (d.view === 'foco') { const top = B.scrollTop; if (s.done && e.sets.every(x => x.done) && i < d.entries.length - 1) { setTimeout(() => { if (S.draft !== d) return; d.cur = i + 1; saveDraft(); redraw(); toast('Próximo exercício: ' + d.entries[i + 1].nome); }, 700); } else { draw(); B.scrollTop = top; } }
+    },
+    sstep: b => {
+      const [i, j] = b.dataset.s.split('.').map(Number), f = b.dataset.f, st = d.entries[i].sets[j], inp = b.parentElement.querySelector('input');
+      let v = num(inp.value) || num(inp.placeholder) || 0; const stp = f === 'kg' ? (v < 10 ? 1 : 2.5) : 1;
+      v = Math.max(0, Math.round((v + stp * +b.dataset.d) * 10) / 10); st[f] = String(v); inp.value = st[f];
+      for (let q = j + 1; q < d.entries[i].sets.length; q++) { const nx = d.entries[i].sets[q]; if (!nx.done && !nx[f]) { const ni = B.querySelector(`input[data-s="${i}.${q}"][data-f="${f}"]`); if (ni) ni.placeholder = st[f]; } }
+      saveDraft(); buzz(5);
+    },
+    snext: () => { const i = d.cur, e = d.entries[i], j = e.sets.findIndex(x => !x.done); if (j >= 0) { const el = B.querySelector(`[data-act=sck][data-s="${i}.${j}"]`); if (el) S.sheetActs.sck(el); } else if (i < d.entries.length - 1) { d.cur = i + 1; saveDraft(); redraw(); } else S.sheetActs.sfinish(); },
+    sgo: b => { d.cur = +b.dataset.i; d.view = 'foco'; saveDraft(); redraw(); buzz(6); },
+    sprev: () => { if (d.cur > 0) { d.cur--; saveDraft(); redraw(); } },
+    sfwd: () => { if (d.cur < d.entries.length - 1) { d.cur++; saveDraft(); redraw(); } },
+    sview: () => { d.view = d.view === 'foco' ? 'lista' : 'foco'; saveDraft(); redraw(); },
+    sswap: () => {
+      const e = d.entries[d.cur], kb = kbFor(e.nome), box = $('#swapBox'); if (!box) return;
+      if (box.innerHTML) { box.innerHTML = ''; return; }
+      const alts = [...new Set([...EXS, ...workouts().flatMap(w => (w.ex || []).map(x => x.nome))])].filter(x => norm(x) !== norm(e.nome) && (kb ? (kbFor(x) || { p: [] }).p[0] === kb.p[0] : groupsOf(x)[0] === groupsOf(e.nome)[0]));
+      box.innerHTML = `<div class="swap"><span class="lbl">Aparelho ocupado? Troque por um que trabalha o mesmo músculo</span><div class="chips">${alts.slice(0, 10).map(x => `<button class="chip2" data-act="sswapto" data-ex="${esc(x)}">${esc(x)}</button>`).join('') || '<span class="mu sm">Nenhuma alternativa encontrada.</span>'}</div></div>`;
+    },
+    sswapto: b => {
+      const e = d.entries[d.cur], nome = b.dataset.ex;
+      if (e.sets.some(x => x.done)) { d.entries.splice(d.cur + 1, 0, { nome, plan: { ...e.plan, carga: '' }, sets: e.sets.filter(x => !x.done).map(() => ({ kg: '', reps: '', done: false })) }); e.sets = e.sets.filter(x => x.done); d.cur++; }
+      else { e.nome = nome; e.plan = { ...e.plan, nome, carga: '' }; e.sets.forEach(x => { x.kg = ''; }); }
+      sug[norm(nome)] = suggestLoad(nome, e.plan || {}); saveDraft(); redraw(); toast('Trocado por ' + nome);
     },
     sadd: b => { const e = d.entries[+b.dataset.i]; const l = e.sets[e.sets.length - 1] || {}; e.sets.push({ kg: l.kg || '', reps: l.reps || '', done: false }); saveDraft(); const top = B.scrollTop; draw(); B.scrollTop = top; },
     sdiscard: b => { if (!armed(b)) return; S.draft = null; saveDraft(); stopRest(); closeSheet(); render(); toast('Missão descartada'); },
@@ -2438,13 +2516,14 @@ function openSession() {
       countUp(B); S.anim = true; render();
     }
   };
-  openSheet(d.nome); draw();
+  openSheet(d.nome); draw(); wakeOn();
   clearInterval(S.clockT); S.clockT = setInterval(tick, 1000);
 }
 
 /* ================= descanso ================= */
 let restT, restEnd = 0, restLen = 90;
-function startRest(sec) {
+function startRest(sec, nxt) {
+  const rn = $('#restN'); if (rn) rn.textContent = nxt || '';
   restLen = sec; restEnd = Date.now() + sec * 1000;
   const el = $('#rest'); el.hidden = false; el.classList.remove('end');
   clearInterval(restT); restT = setInterval(upRest, 200); upRest();
@@ -2455,7 +2534,7 @@ function upRest() {
   $('#restRing').setAttribute('stroke-dashoffset', (157.1 * (1 - clamp(left / restLen))).toFixed(1));
   if (left <= 0) {
     clearInterval(restT); $('#rest').classList.add('end'); $('#restT').textContent = 'Vai!'; $('#restRing').setAttribute('stroke', '#5fd68a');
-    buzz([200, 100, 200]);
+    buzz([200, 100, 200]); if (PREFS.som) { beep(880, 120); setTimeout(() => beep(1180, 220), 180); }
     setTimeout(() => { if (restEnd <= Date.now()) stopRest(); }, 4000);
   } else $('#restRing').setAttribute('stroke', '#e3262e');
 }
@@ -2666,6 +2745,7 @@ const ACT = {
   gnew: () => openGoal(null),
   gedit: b => { const g = getW(b.dataset.id); if (g) openGoal(g); },
   gdel: b => { if (armed(b)) del(b.dataset.id); },
+  restm15: () => { restEnd = Math.max(Date.now() + 1000, restEnd - 15000); upRest(); },
   rest15: () => { restEnd += 15000; restLen += 15; $('#rest').classList.remove('end'); clearInterval(restT); restT = setInterval(upRest, 200); upRest(); },
   restskip: () => stopRest(),
   install: () => doInstall(),
